@@ -1,0 +1,2 @@
+# Caches Python : recréés au premier lancement des scripts.
+__pycache__/

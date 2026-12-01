@@ -1,0 +1,234 @@
+# Motifs des tics d'écriture d'IA en français, lus par detecter_tics.py.
+# Ce fichier est la seule liste de mots et de tournures repérés automatiquement.
+#
+# Origine : la page « Wikipedia:Signs of AI writing » de Wikipédia en anglais ne liste que
+# des tics de l'anglais. Les tournures françaises ci-dessous en sont une transposition,
+# pas une liste publiée par Wikipédia. Les catégories « cliche-lettre » et
+# « accroche-video » sont des ajouts, absents de la page. Licence : voir ../LICENCE.md.
+#
+# Le texte est normalisé avant la recherche : toutes les apostrophes deviennent ',
+# les espaces insécables deviennent des espaces. Les motifs ignorent la casse.
+# Chaque motif est une expression régulière Python, écrite entre ''' ''' pour garder
+# les apostrophes telles quelles.
+
+version = 1
+
+[[categorie]]
+nom = "formule-de-chat"
+conseil = "Reste de la conversation avec l'IA, que le destinataire ne doit pas lire : tu la supprimes."
+motifs = [
+  '''j'esp[eè]re que (cela|ça|ceci) (vous |t')?(aide|aidera|convient|conviendra|r[ée]pond)''',
+  '''\b(bien s[uû]r|certainement|absolument|excellente question|tr[eè]s bonne question)\s*!''',
+  '''\b(vous avez|tu as) (tout à fait|enti[eè]rement|absolument) raison''',
+  '''\bvoici (une|un|la|le|les|votre|ta|ton) (version|proposition|lettre|texte|r[ée]sum[ée]|exemple|brouillon|script)''',
+  '''\b(souhaitez-vous|voulez-vous|veux-tu|souhaites-tu) que je\b''',
+  '''\bn'h[ée]site[zs]? pas à me (dire|demander|faire savoir|le dire) si''',
+  '''\b(dites|dis)-moi si (vous|tu|cela|ça)''',
+  '''\ben tant qu'(ia|intelligence artificielle|assistant|mod[eè]le de langage)''',
+  '''\b(pense[zs]? à|n'oublie[zs]? pas de) (v[ée]rifier|relire|adapter|personnaliser)\b.{0,60}\bavant (de l'envoyer|d'envoyer|de publier|l'envoi|la publication)''',
+]
+
+[[categorie]]
+nom = "trou-a-remplir"
+conseil = "Trou laissé à remplir : tu mets le vrai mot, ou tu demandes l'information à la personne pour qui tu écris. Tu n'inventes jamais ce qui manque."
+motifs = [
+  '''\[[^\]\n]{1,60}\](?!\()''',
+  '''\{[^}\n]{1,40}\}''',
+  '''<[^>\n]{1,40}>''',
+  '''\b(XX+|AAAA)\b''',
+  '''\b(à compl[ée]ter|si disponible|à adapter selon|ins[ée]rer ici)\b''',
+  '''\b(example|exemple)\.(com|org|fr)\b|INSERT_''',
+]
+
+[[categorie]]
+nom = "markdown"
+conseil = "Mise en forme Markdown : elle s'affiche en symboles bruts hors d'un éditeur et signe un copier-coller depuis une IA. Tu l'enlèves."
+motifs = [
+  '''\*\*[^*\n]+\*\*''',
+  '''__[^_\n]+__''',
+  '''^[ \t]{0,3}#{1,6}[ \t]''',
+  '''^[ \t]*(-{3,}|\*{3,}|_{3,})[ \t]*$''',
+  '''\[[^\]\n]+\]\([^)\n]+\)''',
+  '''```''',
+]
+
+[[categorie]]
+nom = "liste-a-titre"
+conseil = "Liste dont chaque ligne commence par un mini-titre suivi de deux-points : présentation typique des IA. Tu l'écris en phrases."
+motifs = [
+  '''^[ \t]*([-•*–]|\d+[.)])[ \t]+[A-ZÀ-Ýa-zà-ÿ][^:\n]{0,40}[ \t]?:[ \t]''',
+]
+
+[[categorie]]
+nom = "emoji"
+conseil = "Émoji : tu l'enlèves. Dans une légende de publication, il peut rester s'il n'est pas posé en puce devant chaque ligne."
+motifs = [
+  '''[\U0001F300-\U0001FAFF☀-➿⭐⬆↔-⇿]''',
+]
+
+[[categorie]]
+nom = "tiret-long"
+conseil = "Tiret long : les IA en mettent bien plus que les humains. Tu mets une virgule, un point ou des parenthèses à la place, sauf s'il est vraiment le meilleur choix."
+motifs = [
+  '''—''',
+]
+
+[[categorie]]
+nom = "guillemets-anglais"
+conseil = "Guillemets anglais courbes : en français, tu écris « … »."
+motifs = [
+  '''[“”]''',
+]
+
+[[categorie]]
+nom = "importance-gonflee"
+conseil = "Tu gonfles l'importance au lieu de donner le fait. Tu donnes le fait précis, ou tu supprimes la phrase."
+motifs = [
+  '''\bt[ée]moign(e|ent|ait|aient|ant) (de|d')''',
+  '''\b(joue|jouent|jouait|jouer|a jou[ée]|ont jou[ée]) un r[ôo]le (cl[ée]|crucial|essentiel|central|majeur|d[ée]terminant|important|pr[ée]pond[ée]rant|moteur)''',
+  '''\bs'inscri(t|vent|vait|re) (dans|parfaitement)''',
+  '''\bmarqu(e|ent|ait|ant|é) un (tournant|jalon|virage)''',
+  '''\b(laisse|laissé|laisser) (une|son|sa) (empreinte|marque)''',
+  '''\bsoulign(e|ent|ait|ant) (l'importance|la place|le r[ôo]le)''',
+  '''\b(dans|à) (un monde|une [ée]poque|l'[èe]re) (o[ùu]|en constante|en perp[ée]tuelle|du num[ée]rique)''',
+  '''\bplus que jamais\b''',
+  '''\ben (constante|perp[ée]tuelle) [ée]volution\b''',
+  '''\ben pleine mutation\b''',
+  '''\b(v[ée]ritable|r[ée]el|vrai) (atout|levier|pilier|moteur|vecteur|tremplin|catalyseur)''',
+  '''\bau c(œ|oe)ur (de|du|des)\b''',
+  '''\b(fer de lance|pierre angulaire|cl[ée] de vo[uû]te)\b''',
+  '''\b(incarn|symbolis)(e|ent|ait|aient|ant)\b''',
+  '''\bdepuis la nuit des temps\b''',
+  '''\bn'a jamais [ée]t[ée] aussi\b''',
+]
+
+[[categorie]]
+nom = "analyse-creuse"
+conseil = "Commentaire qui interprète au lieu d'informer, souvent collé en fin de phrase. Tu le coupes, ou tu le remplaces par un fait."
+motifs = [
+  ''',\s+(soulignant|illustrant|t[ée]moignant|refl[ée]tant|renfor[cç]ant|contribuant|favorisant|garantissant|assurant|consolidant|mettant en (lumi[eè]re|avant|valeur|exergue))\b''',
+  '''\bmet(tent|tait|tre)? en (lumi[eè]re|exergue)\b''',
+]
+
+[[categorie]]
+nom = "vocabulaire-ia"
+conseil = "Mot que les IA surutilisent. Un seul peut passer ; plusieurs dans le même texte signent l'IA. Tu dis la chose concrète à la place, pas un synonyme."
+motifs = [
+  '''\b(crucia(l|le|les|ux)|primordia(l|le|les|ux)|incontournables?|ind[ée]niables?|ind[ée]niablement|ind[ée]fectibles?|in[ée]gal(é|ée|és|ées))\b''',
+  '''\b(unique en son genre|sans pr[ée]c[ée]dent|v[ée]ritables?)\b''',
+  '''\b(tapisserie|mosa[iï]que|myriade|pl[ée]thore|foisonnante?s?|synergies?|catalyseurs?|holistiques?)\b''',
+  '''\briches? (palette|panel|patrimoine|tapisserie|mosa[iï]que)\b''',
+  '''\b(m[ée]ticuleu(x|se|ses)|m[ée]ticuleusement|novat(eur|rice|eurs|rices)|r[ée]volutionnaires?|captivante?s?|fascinante?s?)\b''',
+  '''\bpassionn[ée]e?s? (par|de)\b''',
+  '''\b(plonger|plongeons|plongez|se plonger|naviguer|d[ée]crypter|sublimer|fa[cç]onner|fa[cç]onne|fa[cç]onnent|propulser|booster|tirer parti)\b''',
+  '''(^|[.!?]\s+)(en outre|de plus|par ailleurs|qui plus est|de surcro[iî]t),''',
+]
+
+[[categorie]]
+nom = "precaution"
+conseil = "Précaution creuse : elle annonce au lieu de dire. Tu la supprimes et tu gardes l'information, ou tu cherches la vraie réponse."
+motifs = [
+  '''\bil (est|semble) (important|essentiel|crucial|int[ée]ressant|utile|bon) de (noter|souligner|rappeler|pr[ée]ciser|mentionner|garder à l'esprit)''',
+  '''\bil convient de (noter|souligner|rappeler|pr[ée]ciser)''',
+  '''\bil (est|faut) (à )?noter que\b''',
+  '''\b(notons|soulignons|rappelons) que\b''',
+  '''\b(selon|d'apr[eè]s) les (informations|donn[ée]es|sources) (disponibles|accessibles)''',
+  '''\bpeu d'informations (sont|existent)''',
+  '''\b(peu|pas|mal) (largement |publiquement )?document[ée]e?s?\b''',
+  '''\b(publiquement|largement) (disponibles?|document[ée]e?s?|connue?s?)\b''',
+  '''\bgarde (un profil bas|sa vie priv[ée]e)\b|\breste discr[eè]te? sur\b''',
+  '''\bdans l'[ée]tat actuel (des|de nos) connaissances\b''',
+  '''\bne (permet|suffit) pas,? à (lui|elle) seule?,? (de|à) (conclure|[ée]tablir|affirmer)''',
+  '''\bne doi(t|vent) pas [êe]tre confondue?s?''',
+  '''\bdoi(t|vent) [êe]tre (consid[ée]r|lu|interpr[ée]t|pris)[ée]?e?s? (comme|avec)\b.{0,60}\bplut[ôo]t que\b''',
+]
+
+[[categorie]]
+nom = "attribution-floue"
+conseil = "Attribution floue : qui, exactement ? Tu nommes la source, ou tu supprimes l'affirmation."
+motifs = [
+  '''\b(les|des|de nombreux|de nombreuses|plusieurs|certains|certaines|beaucoup d') (experts?|sp[ée]cialistes?|observateurs?|analystes?|critiques?|chercheurs?|[ée]tudes|professionnels) (s'accordent|estiment|affirment|soulignent|consid[eè]rent|pensent|notent|montrent|ont montr[ée])''',
+  '''\bselon (les |certains |de nombreux )?(experts|sp[ée]cialistes|observateurs|[ée]tudes)\b''',
+  '''\b(il est|c'est) (largement |g[ée]n[ée]ralement |unanimement )?(reconnu|admis|consid[ée]r[ée]) (que|comme)\b''',
+  '''\bon (dit|estime|consid[eè]re) (souvent |g[ée]n[ée]ralement )?que\b''',
+]
+
+[[categorie]]
+nom = "conclusion-formatee"
+conseil = "Conclusion toute faite. Tu finis sur le dernier fait utile, ou sur la demande concrète."
+motifs = [
+  '''(^|[.!?]\s+)(en (somme|r[ée]sum[ée]|conclusion|d[ée]finitive|bref)|pour (conclure|r[ée]sumer)|au final|somme toute|tout compte fait|globalement),''',
+  '''\bmalgr[ée] (ces|les|tous ces|ses) (d[ée]fis|obstacles|difficult[ée]s)\b''',
+  '''\b(relever|rel[eè]ve|relev[ée]) (les|ces|ce|des|un|un nouveau|de nouveaux|de nombreux|de beaux) d[ée]fis?\b''',
+  '''\bl'avenir (s'annonce|semble|est) (prometteur|radieux|brillant)''',
+  '''\b(d[ée]fis et perspectives|perspectives d'avenir)\b''',
+]
+
+[[categorie]]
+nom = "parallelisme"
+conseil = "Construction « pas seulement X, mais Y » : elle corrige une idée que personne n'a eue. Tu dis Y directement."
+motifs = [
+  '''\bnon seulement\b.{0,120}?\bmais (aussi|[ée]galement|encore)\b''',
+  '''\bpas (seulement|uniquement|simplement|juste)\b.{0,100}?\b(mais|c'est|il s'agit)\b''',
+  '''\b(ce n'est|il ne s'agit) pas (une?|d'une?|de|qu'|seulement|juste|simplement)\b.{0,80}?[,;:.]\s*(c'est|il s'agit|mais)\b''',
+  '''\bne se limit(e|ent|ait) pas (à|au|aux)\b.{0,100}?\b(c'est|mais|il s'agit)\b''',
+  '''\b(bien plus qu'une?|plus qu'une? simple)\b''',
+  '''\bloin d'[êe]tre\b''',
+]
+
+[[categorie]]
+nom = "connexion-vague"
+conseil = "Lien vague : tu dis quel lien exactement (« a dirigé », « a travaillé chez », « vend »)."
+motifs = [
+  '''\bassoci[ée]e?s? (à|au|aux)\b''',
+  '''\ben (lien|relation|connexion) avec\b''',
+]
+
+[[categorie]]
+nom = "etre-evite"
+conseil = "Tournure qui évite « est » ou « a » pour faire solennel. Tu essaies « est », « a » ou « fait » : si c'est plus clair, tu le gardes."
+motifs = [
+  '''\b(se positionne|s'impose|se pr[ée]sente|se d[ée]finit|s'affirme|se r[ée]v[eè]le) comme\b''',
+  '''\bse veu(t|lent)\b''',
+  '''\bfai(t|saient|sait) office (de\b|d')''',
+  '''\bse distingu(e|ent|ait) par\b''',
+  '''\b(se targue|peut se targuer|jouit d'une?)\b''',
+]
+
+[[categorie]]
+nom = "ton-publicitaire"
+conseil = "Ton de prospectus : tu le remplaces par un fait vérifiable."
+motifs = [
+  '''\bnich[ée]e?s? (au c(œ|oe)ur|dans|entre)\b''',
+  '''\b(idyllique|enchanteu(r|resse)|[ée]poustouflante?s?|à couper le souffle|vibrante?s?|sans [ée]gal|d'exception|de premier (plan|ordre))\b''',
+  '''\bexp[ée]rience (unique|inoubliable|immersive|exceptionnelle)\b''',
+  '''\b(renomm[ée]e?s?|r[ée]put[ée]e?s?) (pour|dans)\b''',
+]
+
+[[categorie]]
+nom = "accroche-video"
+conseil = "Accroche toute faite de vidéo courte, que les IA proposent par défaut. Tu ouvres sur ce que l'image montre ou sur le fait le plus surprenant."
+motifs = [
+  '''\bet si je (vous|te) disais\b''',
+  '''\b(vous|tu) n'(allez|vas) (jamais |pas )?(le )?croire\b''',
+  '''\breste[zs]? (bien )?jusqu'à la fin\b''',
+  '''\ble saviez-vous\b''',
+  '''\bce que personne ne (vous|te) dit\b''',
+]
+
+[[categorie]]
+nom = "cliche-lettre"
+conseil = "Formule de lettre toute faite, que les recruteurs lisent à longueur de journée et que les IA produisent par défaut. Tu la remplaces par un fait réel de la personne, ou tu la coupes."
+motifs = [
+  '''\bc'est avec (un |une )?(grand|vif|r[ée]el|immense|profond|grande|vive|r[ée]elle) (int[ée]r[eê]t|enthousiasme|plaisir|motivation)''',
+  '''\bje me permets de vous (adresser|soumettre|proposer|faire parvenir)''',
+  '''\bforte?s? (de |d')(mon|ma|mes|plus de|une?|\w+ (ann[ée]es|ans))\b''',
+  '''\b(saura|sauront|pourra|pourront|r[ée]pondr[ae]i?t?) (pleinement )?(r[ée]pondre )?à vos attentes\b''',
+  '''\b(motiv[ée]e?|dynamique|rigoureu(x|se)|polyvalente?|s[ée]rieu(x|se)|impliqu[ée]e?|ponctuel(le)?|autonome),? (motiv[ée]e?|dynamique|rigoureu(x|se)|polyvalente?|s[ée]rieu(x|se)|impliqu[ée]e?|ponctuel(le)?|autonome) et (motiv[ée]e?|dynamique|rigoureu(x|se)|polyvalente?|s[ée]rieu(x|se)|impliqu[ée]e?|ponctuel(le)?|autonome)\b''',
+  '''\bmotivation et (d[ée]termination|rigueur|enthousiasme)\b''',
+  '''\b(rejoindre|int[ée]grer) (votre|une) (dynamique|belle|prestigieuse|formidable) (équipe|entreprise|structure|soci[ée]t[ée])''',
+  '''\b(votre|une) (équipe|entreprise|structure) (dynamique|prestigieuse|innovante)''',
+  '''\b(convaincue?|persuad[ée]e?) que (mon profil|mes comp[ée]tences|mon exp[ée]rience|ma candidature|mes qualit[ée]s)''',
+  '''\bmettre\b.{0,50}\bau service de\b''',
+  '''\b(atout majeur|valeur ajout[ée]e)\b''',
+]
