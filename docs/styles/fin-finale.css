@@ -1,0 +1,131 @@
+/* La dernière image de la page, celle de la vidéo : la pastille « GIVE ME MORE », la carte « le lien » ouverte avec le
+   bouton du dépôt, et les tuiles d'outils autour d'elle, deux de chaque côté et trois dessous (reference/suite-fin.jpg).
+   Les mouvements sont dans js/fin/finale.js ; ici, la place finale de chaque objet. Jetons --fin-* en tête de fin.css. */
+
+.fin__scene {
+	display: grid;
+	justify-items: center;
+	gap: 26px;
+	width: 100%;
+	margin-top: 40px;
+}
+
+/* La pastille de l'ouverture : un bouton épais. Sa tranche est dessous, fixe ; sa face s'y enfonce quand on l'appuie
+   (--appui, de 0 à 1, posé par js/fin/finale.js). */
+.fin__pastille {
+	position: relative;
+	width: min(86%, var(--fin-pastille-largeur));
+	padding-bottom: var(--fin-tranche);
+	will-change: transform;
+}
+
+.fin__pastille::before {
+	content: '';
+	position: absolute;
+	inset: var(--fin-tranche) 0 0;
+	border-radius: calc(var(--fin-pastille-hauteur) / 2);
+	background: var(--accent-sombre);
+	box-shadow: var(--fin-ombre-pastille);
+}
+
+.fin__pastille-corps {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: var(--fin-pastille-hauteur);
+	border-radius: calc(var(--fin-pastille-hauteur) / 2);
+	background: linear-gradient(to bottom, var(--accent-clair), var(--accent) 46%);
+	color: var(--blanc);
+	white-space: nowrap;
+	transform: translateY(calc(var(--appui, 0) * var(--fin-tranche)));
+}
+
+.fin__pastille-corps > span {
+	font-family: var(--police-cogne);
+	font-size: calc(var(--fin-pastille-hauteur) * 0.56);
+	line-height: 1;
+	text-shadow: 0 0.04em 0.06em var(--voile-encre-fort);
+}
+
+/* Le socle : une colonne de tuiles de chaque côté de la carte, une rangée dessous. Sa hauteur est celle de la carte
+   dépliée (--fin-carte-hauteur, posée par finale.js), réservée d'emblée. */
+.fin__socle {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--fin-outil) auto var(--fin-outil);
+	column-gap: var(--fin-outil-ecart);
+	padding-bottom: calc(var(--fin-outil) * 1.2 + var(--fin-outil-ecart));
+}
+
+.fin__carte {
+	grid-column: 2;
+	display: grid;
+	align-content: start;
+	justify-items: center;
+	min-height: var(--fin-carte-hauteur, auto);
+}
+
+.fin__carte .carte-lien {
+	font-size: min(var(--fin-carte-police-max), (100vw - 2 * var(--marge) - 2 * (var(--fin-outil) + var(--fin-outil-ecart))) / var(--carte-lien-largeur));
+	transform-origin: 50% 0;
+	will-change: transform;
+}
+
+/* Le bouton du dépôt, dans le corps de la carte : sa taille est la sienne, pas celle de la carte. */
+.fin__carte .carte-lien__pied {
+	display: flex;
+}
+
+.fin__outils {
+	position: absolute;
+	inset: 0;
+}
+
+/* Le milieu de chaque tuile, comme dans js/entete/composition.js (forme « haute ») : côtés au quart et aux trois
+   quarts de la carte, trois dessous, celle du milieu un peu plus bas. */
+.fin__outil {
+	position: absolute;
+	width: var(--fin-outil);
+	height: var(--fin-outil);
+	margin: calc(var(--fin-outil) / -2) 0 0 calc(var(--fin-outil) / -2);
+	will-change: transform;
+}
+
+.fin__outil .tuile-outil {
+	--cote: var(--fin-outil);
+}
+
+.fin__outil:nth-child(odd) {
+	left: calc(var(--fin-outil) / 2);
+}
+
+.fin__outil:nth-child(even) {
+	left: calc(100% - var(--fin-outil) / 2);
+}
+
+.fin__outil:nth-child(1),
+.fin__outil:nth-child(2) {
+	top: calc(var(--fin-carte-hauteur, 0px) * 0.27);
+}
+
+.fin__outil:nth-child(3),
+.fin__outil:nth-child(4) {
+	top: calc(var(--fin-carte-hauteur, 0px) * 0.73);
+}
+
+.fin__outil:nth-child(n + 5) {
+	top: calc(var(--fin-carte-hauteur, 0px) + var(--fin-outil-ecart) + var(--fin-outil) / 2);
+}
+
+.fin__outil:nth-child(5) {
+	left: calc(50% - var(--fin-outil) * 1.45);
+}
+
+.fin__outil:nth-child(6) {
+	left: calc(50% + var(--fin-outil) * 1.45);
+}
+
+.fin__outil:nth-child(7) {
+	left: 50%;
+	top: calc(var(--fin-carte-hauteur, 0px) + var(--fin-outil-ecart) + var(--fin-outil) * 0.65);
+}

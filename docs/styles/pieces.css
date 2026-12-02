@@ -1,0 +1,72 @@
+/* Les pièces communes : les objets que plusieurs scènes posent, dessinés une seule fois (js/pieces). Chaque pièce se
+   mesure en em de sa propre taille de police : la scène qui la pose lui donne sa taille par font-size, et sa largeur
+   s'il le faut. Une scène ne redessine aucune de ces pièces. Une feuille par pièce : celle-ci porte le logo et les
+   icônes au trait ; les cartes, le badge, le compteur et la vidéo ont chacun la leur (pieces-*.css, reliées juste
+   après celle-ci), et les écrans sont dans fenetres.css. */
+
+/* Le logo d'un outil : son vrai tracé dans sa couleur ; sans logo publié, un pictogramme en volume (js/pieces/pictos.js)
+   ou, pour une police, son initiale écrite dans cette police. Taille : font-size. */
+.logo {
+	display: block;
+	flex: none;
+	width: 1em;
+	height: 1em;
+}
+
+.logo--picto {
+	overflow: visible;
+}
+
+.logo--police {
+	display: grid;
+	place-items: center;
+	line-height: 1;
+	color: var(--encre);
+}
+
+/* La tranche de la lettre, un ton plus sombre sous elle, comme celle des pictogrammes. */
+.logo--police > span {
+	font-size: 0.82em;
+	letter-spacing: -0.01em;
+	text-shadow: 0 0.05em 0 var(--accent), 0 0.12em 0.08em var(--voile-encre-fort);
+}
+
+.logo--police-cogne {
+	font-family: var(--police-cogne);
+}
+
+/* Droite, pas en italique : un « I » penché se lirait comme la barre « / » des skills. */
+.logo--police-pose {
+	font-family: var(--police-pose);
+	color: var(--accent);
+}
+
+.logo--police-pose > span {
+	font-size: 1em;
+	text-shadow: 0 0.04em 0 var(--accent-sombre), 0 0.1em 0.08em var(--voile-encre-fort);
+}
+
+.logo--police-detail {
+	font-family: var(--police-detail);
+	font-weight: 700;
+}
+
+.logo--police-detail > span {
+	font-size: 0.7em;
+}
+
+.logo--sur-sombre.logo--police {
+	color: var(--texte-carte);
+}
+
+/* Une icône au trait (js/pieces/element.js) : chevron, flèche de lien sortant. Taille : font-size. */
+.icone {
+	flex: none;
+	width: 1.15em;
+	height: 1.15em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

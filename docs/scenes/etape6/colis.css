@@ -1,0 +1,94 @@
+/* Étape 6 : la vidéo et l'étiquette de son adresse (colis.js). */
+
+/* ——— La vidéo et l'étiquette de son adresse ——— */
+
+.s6-colis__dos {
+	left: -13.5em;
+	top: -24em;
+	width: 27em;
+	height: 48em;
+	border-radius: 3.45em;
+	background: var(--papier-bord);
+	box-shadow: inset 0 0 0 0.14em var(--voile-encre);
+	transform: translateZ(-1.1em);
+}
+
+.s6-colis__face {
+	left: -13.5em;
+	top: -24em;
+}
+
+.s6-colis__face .video {
+	font-size: 3em;
+}
+
+/* Le disque est à 1,5 em du bord de l'étiquette : son milieu (5,5 em) est le point autour duquel elle se colle, et
+   vers lequel sa bande se roule (colis.js). */
+/* Sa largeur est celle de son texte : sans elle, le colis (sans largeur) la ferait rétrécir. */
+.s6-etiquette {
+	left: -50.5em;
+	top: -22em;
+	width: max-content;
+	transform-origin: 5.5em 5.5em;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s6-etiquette__bande {
+	display: grid;
+	align-content: center;
+	gap: 0.5em;
+	height: 11em;
+	padding: 0 2.8em 0 11em;
+	border-radius: 5.5em;
+	border: 0.14em solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-carte);
+	white-space: nowrap;
+	transform-origin: 5.5em 50%;
+	will-change: transform, opacity;
+}
+
+.s6-etiquette__disque {
+	position: absolute;
+	left: 1.5em;
+	top: 1.5em;
+	display: grid;
+	place-items: center;
+	width: 8em;
+	height: 8em;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: var(--ombre-pastille);
+	color: var(--blanc);
+}
+
+.s6-etiquette__maillon {
+	font-size: 4.2em;
+}
+
+.s6-etiquette__titre {
+	font-family: var(--police-pose);
+	font-size: 5.2em;
+	color: var(--encre);
+}
+
+.s6-etiquette__detail {
+	font-family: var(--police-detail);
+	font-weight: 600;
+	color: var(--encre-douce);
+}
+
+.s6-etiquette__detail .s6-mot__encre {
+	display: flex;
+	align-items: center;
+	gap: 0.9em;
+}
+
+.s6-etiquette__detail .logo {
+	font-size: 3em;
+}
+
+.s6-etiquette__detail .s6-mot__encre > span {
+	font-size: 3.5em;
+}

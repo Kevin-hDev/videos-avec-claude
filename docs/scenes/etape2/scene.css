@@ -1,0 +1,265 @@
+/* Étape 2 : le mur de vidéos et sa toise, dans un espace en perspective. En em de la scène (carré de 100).
+   Les nombres de mise en place (sol, tige, ligne, taille d'une vidéo) sont ceux de mur.js et de mesure.js. */
+
+.s2-espace,
+.s2-camera,
+.s2-mur {
+	position: absolute;
+	inset: 0;
+}
+
+.s2-espace {
+	perspective: 300em;
+	perspective-origin: 50% 45%;
+}
+
+/* Ni opacité ni rognage sur ces deux-là : le navigateur aplatirait tout l'espace. */
+.s2-camera,
+.s2-mur {
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+/* Le mur bascule autour du sol. */
+.s2-mur {
+	transform-origin: 50% 93em;
+}
+
+/* Une vidéo : son point d'attache est le milieu de son bord bas. Elle est dessinée à sa plus grande taille, celle
+   du paquet, et réduite ailleurs : une carte agrandie par transform serait floue. */
+.s2-carte,
+.s2-carte__coin {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+}
+
+.s2-carte {
+	will-change: transform;
+}
+
+.s2-carte__cadre {
+	position: absolute;
+	left: -4.5em;
+	top: -16em;
+	font-size: 2em;
+}
+
+.s2-carte__coin {
+	left: 8em;
+	top: -31em;
+}
+
+.s2-carte__coche {
+	position: absolute;
+	left: -0.5em;
+	top: -0.5em;
+	font-size: 7em;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-tige {
+	position: absolute;
+	top: 23em;
+	width: 1em;
+	height: 70em;
+	margin-left: -0.5em;
+	border-radius: 0.5em;
+	overflow: hidden;
+	background: linear-gradient(to right, var(--trait), var(--papier-bord));
+	transform-origin: 50% 100%;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-tige__pleine {
+	position: absolute;
+	inset: 0;
+	background: var(--accent);
+	transform-origin: 50% 100%;
+	will-change: transform;
+}
+
+.s2-sol {
+	position: absolute;
+	left: 1em;
+	width: 98em;
+	height: 3.4em;
+	border-radius: 1.2em;
+	border: 0.12em solid var(--papier-bord);
+	background: linear-gradient(to bottom, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-panneau);
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-toise {
+	position: absolute;
+	left: 2em;
+	width: 6.5em;
+	border-radius: 1.4em 1.4em 0.5em 0.5em;
+	border: 0.12em solid var(--papier-bord);
+	background: linear-gradient(to right, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-panneau);
+	transform-origin: 50% 100%;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-toise__cran {
+	position: absolute;
+	right: 0;
+	width: 1.8em;
+	height: 0.24em;
+	margin-bottom: -0.12em;
+	background: var(--trait);
+}
+
+.s2-toise__cran--fort {
+	width: 3.6em;
+	height: 0.36em;
+	margin-bottom: -0.18em;
+	background: var(--encre-douce);
+}
+
+.s2-ligne {
+	position: absolute;
+	left: 8.5em;
+	width: 90.5em;
+	height: 0.5em;
+	margin-top: -0.25em;
+	border-radius: var(--rayon-pastille);
+	transform-origin: 0 50%;
+	will-change: transform;
+}
+
+.s2-ligne--mediane {
+	background: var(--encre);
+	opacity: 0;
+}
+
+.s2-ligne--seuil {
+	top: 0;
+	background: var(--accent);
+}
+
+/* Le curseur d'une ligne : la pince qui la tient sur la toise. */
+.s2-curseur {
+	position: absolute;
+	left: 1.2em;
+	width: 8.1em;
+	height: 2.4em;
+	border-radius: 0.7em;
+	box-shadow: var(--ombre-pastille);
+}
+
+.s2-curseur--mediane {
+	background: var(--encre);
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-curseur--seuil {
+	top: -1.2em;
+	background: var(--accent);
+}
+
+.s2-seuil {
+	position: absolute;
+	left: 0;
+	width: 100em;
+	height: 0;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-etiquette {
+	position: absolute;
+	right: 2em; /* la ligne finit à 99 em : l'étiquette s'aligne sur son bout */
+	display: grid;
+	justify-items: end;
+	padding: 0.6em 1.2em 0.9em 1.1em;
+	border-radius: 1.6em;
+	border: 0.12em solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-pastille);
+	font-family: var(--police-pose);
+	white-space: nowrap;
+	color: var(--encre);
+	transform-origin: 100% 100%;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s2-etiquette__fort {
+	font-size: 5.2em;
+	font-style: italic;
+	line-height: 0.92;
+	color: var(--accent-sombre);
+}
+
+.s2-etiquette__suite {
+	font-size: 4em;
+	line-height: 1;
+}
+
+/* left et top en em de la pastille : 1,55 em font 10,2 em de la scène, le bord de la toise. */
+.s2-pastille {
+	position: absolute;
+	left: 1.55em;
+	top: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.16em;
+	height: 1.3em;
+	padding: 0 0.34em 0 0.3em;
+	border-radius: 0.34em;
+	background: var(--accent);
+	box-shadow: var(--ombre-pastille);
+	font-family: var(--police-cogne);
+	font-size: 6.6em;
+	line-height: 1;
+	color: var(--blanc);
+	transform-origin: 0 50%;
+	will-change: transform;
+}
+
+/* Anton dessine un signe « fois » trop maigre pour se lire sur un téléphone : celui de JetBrains Mono, au plus gras.
+   0,8 em de la pastille font 5,3 em de scène. */
+.s2-pastille__fois {
+	font-family: var(--police-detail);
+	font-size: 0.8em;
+	font-weight: 800;
+}
+
+.s2-balai {
+	position: absolute;
+	left: 0;
+	width: 0.5em;
+	margin-left: -0.25em;
+	border-radius: var(--rayon-pastille);
+	background: var(--accent);
+	transform-origin: 50% 100%;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+/* Le tampon : posé à cheval sur le bas de la dernière vidéo gardée. left et top donnent son centre. */
+.s2-tampon {
+	position: absolute;
+	left: 73.5em;
+	top: 41.5em;
+	display: flex;
+	border-radius: var(--rayon-pastille);
+	box-shadow: var(--ombre-pastille);
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+/* Un badge prend sa taille en rem : ici il suit l'em de la scène. */
+.s2-tampon .badge {
+	font-size: 3.8em;
+}

@@ -1,0 +1,174 @@
+/* Étape 1 : le carton en volume, les tuiles qui y tombent, le terminal, le badge. En em de la scène (carré de 100). */
+
+.s1-espace,
+.s1-tuile,
+.s1-terminal,
+.s1-badge,
+.s1-ombre {
+	position: absolute;
+}
+
+/* Les deux moitiés du carton partagent le même point de vue : même place, même perspective. */
+.s1-espace {
+	left: 50em;
+	top: 69em;
+	width: 0;
+	height: 0;
+	perspective: 230em;
+}
+
+.s1-pivot {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	transform-style: preserve-3d;
+	transform-origin: 0 13em;
+	will-change: transform;
+}
+
+.s1-face {
+	position: absolute;
+	transform-style: preserve-3d;
+}
+
+.s1-face--avant {
+	display: grid;
+	place-items: center;
+	background: linear-gradient(to bottom, var(--carton-face), var(--carton-flanc) 160%);
+	box-shadow: inset 0 0 0 0.18em var(--voile-encre-faible);
+}
+
+.s1-face--flanc {
+	background: var(--carton-flanc);
+}
+
+.s1-face--dos {
+	background: linear-gradient(to bottom, var(--carton-dedans), var(--carton-fond));
+}
+
+.s1-face--dedans {
+	background: linear-gradient(to left, var(--carton-dedans), var(--carton-fond));
+}
+
+.s1-face--sol {
+	background: var(--carton-fond);
+}
+
+.s1-rabat {
+	transform-origin: 50% 100%;
+	background: var(--carton-rabat-dedans);
+	box-shadow: inset 0 0 0 0.14em var(--voile-encre);
+	will-change: transform;
+}
+
+.s1-rabat__dessus {
+	position: absolute;
+	inset: 0;
+	background: var(--carton-rabat-dessus);
+	box-shadow: inset 0 0 0 0.14em var(--voile-encre);
+}
+
+.s1-face--bande {
+	display: grid;
+}
+
+.s1-bande {
+	background: var(--papier);
+	box-shadow: inset 0 0 0 0.12em var(--papier-bord);
+	opacity: 0.92;
+	transform-origin: 0 0;
+	will-change: transform;
+}
+
+/* Le tampon de la face avant : combien d'outils sont dans le carton. */
+.s1-tampon {
+	display: grid;
+	justify-items: center;
+	gap: 0.6em;
+	color: var(--carton-tampon);
+	transform: rotate(-3deg);
+}
+
+.s1-tampon__compte {
+	font-family: var(--police-cogne);
+	font-size: 10.5em;
+	line-height: 1;
+	letter-spacing: 0.02em;
+}
+
+.s1-tampon__unite {
+	font-family: var(--police-detail);
+	font-size: 3.7em;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.s1-ombre {
+	left: 17em;
+	top: 84em;
+	width: 66em;
+	height: 13em;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--voile-encre-fort), transparent);
+	will-change: transform;
+}
+
+/* L'ombre du terminal, sur le dessus du carton fermé. */
+.s1-ombre--terminal {
+	left: 24em;
+	top: 49.5em;
+	width: 52em;
+	height: 9em;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s1-tuile {
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s1-tuile .tuile-outil {
+	--cote: 15.5em;
+	position: absolute;
+	left: -7.75em;
+	top: -7.75em;
+	font-size: 1em;
+}
+
+.s1-terminal {
+	left: 7em;
+	top: 4em;
+	width: 86em;
+	opacity: 0;
+	transform-origin: 50% 0;
+	will-change: transform, opacity;
+}
+
+.s1-terminal .terminal {
+	font-size: 4.3em;
+}
+
+.s1-terminal .terminal__curseur {
+	opacity: 0;
+}
+
+.s1-badge {
+	right: 5em;
+	top: 46em;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s1-badge .badge {
+	font-size: 4em;
+	box-shadow: var(--ombre-pastille);
+}

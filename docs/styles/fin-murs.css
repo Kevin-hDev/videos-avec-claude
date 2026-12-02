@@ -1,0 +1,144 @@
+/* Ce qui est gratuit et ce qui se paie : un mur de tuiles par prix (js/fin/piles.js). Le grand mur des gratuits prend
+   toute la largeur d'un téléphone, sept tuiles par rangée, les trois autres prix côte à côte dessous ; sur grand écran,
+   les quatre se tiennent sur une ligne, le grand mur à gauche. Chaque prix occupe quatre rangées partagées avec ses
+   voisins (nombre, mur, prix, outils) : les murs d'une même rangée se posent sur le même sol. Jetons --fin-* en tête
+   de fin.css. */
+
+.fin__tarifs {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px 12px;
+	width: 100%;
+	min-height: 300px; /* les murs arrivent avec les données : la page ne saute pas d'autant */
+	align-content: start;
+}
+
+.fin__repli {
+	grid-column: 1 / -1;
+}
+
+.tarif {
+	display: grid;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	justify-items: center;
+	align-items: start;
+	min-width: 0;
+	padding-bottom: 26px;
+	text-align: center;
+}
+
+.tarif--grand {
+	grid-column: 1 / -1;
+}
+
+/* Le nombre et son unité montent de derrière ce cache quand leur mur commence à tomber (js/fin/piles.js). */
+.tarif__nombre {
+	overflow: hidden;
+	align-self: end;
+	font-family: var(--police-cogne);
+	font-size: clamp(2.6rem, 12vw, 4.2rem);
+	line-height: 1;
+}
+
+.tarif__nombre-encre {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.tarif__unite {
+	font-family: var(--police-detail);
+	font-size: max(0.8125rem, var(--taille-detail));
+	font-weight: 600;
+	color: var(--encre-douce);
+}
+
+/* Un mur se remplit par le bas : la première rangée est la plus basse, la rangée incomplète coiffe le mur, centrée.
+   Son haut est la ligne d'où tombent les tuiles ; les côtés et le bas laissent passer leurs ombres. */
+.tarif__mur {
+	--par-rangee: min(var(--n), 2);
+	position: relative;
+	display: flex;
+	flex-wrap: wrap-reverse;
+	justify-content: center;
+	align-self: end;
+	gap: var(--fin-mur-ecart);
+	width: calc(var(--par-rangee) * var(--fin-tuile) + (var(--par-rangee) - 1) * var(--fin-mur-ecart));
+	padding-bottom: 6px;
+	clip-path: inset(0 -24px -30px -24px);
+}
+
+.tarif--grand .tarif__mur {
+	--par-rangee: 7;
+}
+
+.tarif__tuile {
+	flex: none;
+	width: var(--fin-tuile);
+	height: var(--fin-tuile);
+	will-change: transform;
+}
+
+.tarif__tuile .tuile-outil {
+	--cote: var(--fin-tuile);
+}
+
+.tarif .badge {
+	margin-top: 10px;
+}
+
+/* Sur un téléphone, trois prix côte à côte : « Gratuit limité » ne tient pas sur une ligne dans sa colonne, son badge
+   passe sur deux plutôt que d'être coupé. */
+@media (max-width: 959px) {
+	.tarif:not(.tarif--grand) .badge {
+		height: auto;
+		min-height: 1.9em;
+		padding-block: 0.35em;
+		line-height: 1.2;
+		white-space: normal;
+		text-align: left;
+	}
+}
+
+.tarif__outils {
+	display: grid;
+	gap: 2px;
+}
+
+/* Des liens en liste : JetBrains Mono, un pixel au-dessus de --taille-detail (14 px sur téléphone, 15 sur grand écran).
+   À 14 px tout juste, un nom court comme « Treg » se mesurait 13,9 px : sa largeur arrondie au pixel le rapetisse. */
+.tarif__outils a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	font-family: var(--police-detail);
+	font-size: calc(var(--taille-detail) + 1px);
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.tarif .bouton {
+	margin-top: 6px;
+}
+
+@media (min-width: 960px) {
+	.fin__tarifs {
+		grid-template-columns: auto repeat(3, minmax(0, 1fr));
+		column-gap: 32px;
+		max-width: 1160px;
+		min-height: 420px;
+	}
+
+	.tarif--grand {
+		grid-column: auto;
+	}
+
+	.tarif__mur {
+		--par-rangee: min(var(--n), 3);
+	}
+
+	.tarif--grand .tarif__mur {
+		--par-rangee: 8;
+	}
+}

@@ -1,0 +1,167 @@
+/* Étape 5 : ce que porte chaque couche (couches.js). */
+
+/* L'image : un aplat d'accent, un astre et une colline. */
+.s5-aplat {
+	position: absolute;
+	left: 0.8em;
+	right: 0.8em;
+	top: 5.3em;
+	height: 5.4em;
+	overflow: hidden;
+	border-radius: 0.7em;
+	background: var(--accent);
+}
+
+.s5-aplat__astre {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 2.5em;
+	height: 2.5em;
+	margin: -1.25em 0 0 -1.25em;
+	border-radius: 50%;
+	background: var(--papier);
+	will-change: transform;
+}
+
+.s5-aplat__colline {
+	position: absolute;
+	left: -25%;
+	right: -25%;
+	top: 64%;
+	height: 70%;
+	border-radius: 50% 50% 0 0;
+	background: var(--accent-sombre);
+	will-change: transform;
+}
+
+/* Le titre, dans les polices de la vidéo : Anton pour les mots qui cognent, Instrument Serif en italique d'accent
+   pour le mot fort. Chaque mot monte derrière son cache. */
+.s5-titre {
+	position: absolute;
+	left: 0.8em;
+	right: 0.3em;
+	top: 0.95em;
+	display: grid;
+	gap: 0.12em;
+}
+
+.s5-titre__ligne {
+	display: flex;
+	gap: 0.3em;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.s5-titre__ligne--cogne {
+	font-family: var(--police-cogne);
+	font-size: 1.42em;
+	text-transform: uppercase;
+	color: var(--encre);
+}
+
+.s5-titre__ligne--pose {
+	font-family: var(--police-pose);
+	font-size: 1.95em;
+	font-style: italic;
+	color: var(--accent);
+}
+
+.s5-mot {
+	position: relative;
+	display: inline-block;
+	overflow: hidden;
+	padding: 0.14em 0.09em 0.12em;
+	margin: -0.14em -0.09em -0.12em;
+}
+
+.s5-mot__encre {
+	display: inline-block;
+	will-change: transform;
+}
+
+/* Le trait qui tient la place du mot tant que la feuille est trop petite pour qu'il se lise (couches.js). */
+.s5-mot__trace {
+	position: absolute;
+	left: 0.12em;
+	right: 0.12em;
+	top: 0.32em;
+	bottom: 0.28em;
+	border-radius: 0.15em;
+	background: currentColor;
+	opacity: 0;
+}
+
+.s5-logos {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 9.7em;
+	display: flex;
+	justify-content: center;
+	gap: 0.5em;
+}
+
+.s5-logos__tuile {
+	will-change: transform;
+}
+
+.s5-logos .tuile-outil {
+	--cote: 2.05em;
+	font-size: 1em;
+}
+
+.s5-soustitres {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 12.5em;
+	display: flex;
+	justify-content: center;
+	gap: 0.36em;
+}
+
+.s5-soustitres__mot {
+	position: relative;
+	width: 2.3em;
+	height: 0.66em;
+	overflow: hidden;
+	border-radius: 0.33em;
+	background: var(--trait);
+}
+
+.s5-soustitres__mot:nth-child(2) {
+	width: 1.2em;
+}
+
+.s5-soustitres__mot:nth-child(3) {
+	width: 2.7em;
+}
+
+.s5-soustitres__plein {
+	position: absolute;
+	inset: 0;
+	background: var(--encre);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+.s5-egaliseur {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 13.85em;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 0.17em;
+	height: 1.3em;
+}
+
+.s5-egaliseur > span {
+	width: 0.2em;
+	height: 100%;
+	border-radius: 0.1em;
+	background: var(--encre-douce);
+	transform-origin: 50% 100%;
+}

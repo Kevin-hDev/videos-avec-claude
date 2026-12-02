@@ -1,6 +1,6 @@
 # Étape 1 : installer les outils
 
-Tu installes ici la base dont toutes les étapes ont besoin. Les outils de la voix (étape 4) et de la publication (étape 6) s'installent dans leur étape.
+Tu installes ici la base dont toutes les étapes ont besoin. Les outils de la voix (étape 4), du calage et de la musique (étape 5), de la publication (étape 6) et de l'envoi du lien ([page 7](07-envoyer-le-lien.md)) s'installent dans leur page.
 
 La chaîne a été montée et utilisée sous **Windows 11**, et les commandes ci-dessous sont écrites pour PowerShell. Les commandes d'installation viennent de la documentation officielle de chaque outil, lue le 1er décembre 2026 ; celles qui rangent un outil dans son dossier (yt-dlp, Treg) ont été écrites pour ce guide. Pour macOS et Linux, le guide donne la différence quand la documentation officielle l'écrit. Ailleurs, les commandes PowerShell ne marchent pas telles quelles et leur version macOS ou Linux n'a pas été vérifiée : demande à Claude de les adapter à ton système. Ce guide n'a encore jamais été suivi pas à pas sur un ordinateur neuf : si une étape ne se passe pas comme écrit, la documentation officielle de l'outil fait foi.
 
@@ -151,7 +151,7 @@ La date de la version s'affiche. Si yt-dlp t'avertit qu'il lui manque un moteur 
 
 Treg lit pour Claude les vidéos et les chiffres des comptes TikTok et Instagram (étape 2), et peut héberger un fichier à une adresse publique (étape 6).
 
-**Le compte.** Sur https://treg.to, tu te connectes avec GitHub, Google ou un code reçu par e-mail : la première connexion crée le compte. Au 1er décembre 2026, Treg offre 1 $ une seule fois aux nouveaux comptes vérifiés, puis chaque appel se paie sur un solde que tu recharges, à quelques fractions de centime l'appel, sans abonnement. Le prix s'affiche avant chaque appel.
+**Le compte.** Sur https://treg.to, tu te connectes avec GitHub, Google ou un code reçu par e-mail : la première connexion crée le compte. Au 1er décembre 2026, Treg offre 1 $ une seule fois aux nouveaux comptes vérifiés, puis chaque appel se paie sur un solde que tu recharges, à quelques fractions de centime l'appel, sans abonnement. Le prix s'affiche avant chaque appel, et c'est lui qui compte : celui de [outils.md](outils.md) n'est qu'un ordre de grandeur.
 
 **La commande `treg`.** Tu l'installes dans un Python à part, pour qu'elle ne gêne rien d'autre :
 
@@ -183,7 +183,7 @@ Treg a aussi un installateur officiel en une ligne ; sa documentation dit qu'il 
 
 Le numéro de version, puis ton solde, s'affichent.
 
-**Relier ton compte TikTok ou Instagram** se fait depuis le tableau de bord de treg.to. Ce n'est pas obligatoire pour l'étape 2 : tu peux donner à Claude le nom de ton compte. La marche à suivre n'est pas écrite dans la documentation de Treg lue pour ce guide ; tu suis ce que propose l'écran.
+**Relier ton compte TikTok ou Instagram** à Treg est facultatif, et se fait au début de l'[étape 2](02-trouver-son-style.md), partie 1. Tu le relies alors avec le seul droit de lecture, `--capability read` : sans ce réglage, Treg reçoit le droit de publier sur TikTok et de gérer ton compte Instagram.
 
 ## 8. Ton dossier de projet et son fichier CLAUDE.md
 
@@ -208,7 +208,8 @@ Tu installes dans `.claude/skills/` de ton dossier de projet :
 
 - `anti-slop` et `style-video-courte`, recopiées depuis le dossier [skills/](../skills/README.md) de ce dépôt ;
 - `outliers`, `steal` et `studio-script`, recopiées depuis [skills/melvynx/](../skills/melvynx/README.md), avec leur fichier `LICENSE` ;
-- les skills Remotion, depuis leur source, en suivant [skills/remotion/](../skills/remotion/README.md).
+- les skills Remotion, depuis leur source, en suivant [skills/remotion/](../skills/remotion/README.md) ;
+- si tu veux partir de styles déjà définis, Lemo-Opuscar, depuis sa source, en suivant [skills/lemo-opuscar/](../skills/lemo-opuscar/README.md). C'est facultatif.
 
 ## 10. Tout vérifier d'un coup
 
@@ -218,4 +219,4 @@ Tu ouvres un terminal dans ton dossier de projet, tu tapes `claude`, puis tu lui
 
 Claude te rend une version par outil et la liste des skills. Un outil qui manque se réinstalle avec la partie correspondante de cette page.
 
-Étape suivante : [trouver ton style](02-trouver-son-style.md).
+Étape suivante : [trouver les vidéos qui marchent](02-trouver-son-style.md).

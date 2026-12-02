@@ -1,0 +1,21 @@
+/* Le pied de page : les mentions, sous la dernière image de la page. En JetBrains Mono, comme toutes les mentions ; ce
+   sont des phrases, donc 16 px au moins. */
+
+.pied {
+	display: grid;
+	gap: 10px;
+	max-width: calc(var(--largeur-max) + 2 * var(--marge));
+	margin: 0 auto;
+	padding: 20px var(--marge) calc(28px + env(safe-area-inset-bottom, 0px));
+	border-top: 1px solid var(--trait);
+	font-family: var(--police-detail);
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var(--encre-douce);
+}
+
+@media (min-width: 960px) {
+	.pied {
+		text-align: center;
+	}
+}

@@ -1,0 +1,122 @@
+/* Étape 3 : le plateau, la planche de vignettes et le relevé des coupes. Tout se mesure en em de la scène (carré de
+   100). Ce que le script déplace part du coin de la scène (.s3-pose) et se place par transform ; ce qui porte une
+   taille de police propre reste donc un enfant de l'élément déplacé. Les cotes, la commande et le fichier du style ont
+   chacun leur feuille voisine (cotes.css, commande.css, fichier.css), reliée juste après celle-ci. */
+
+.s3-plateau {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100em;
+	height: 100em;
+	transform-origin: 50em 50em;
+	will-change: transform;
+}
+
+.s3-pose {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-origin: 0 0;
+	will-change: transform, opacity;
+}
+
+/* La feuille, en deux moitiés. Chacune coupe son ombre sur la pliure, pour qu'elle ne tombe pas sur l'autre. */
+.s3-feuilles {
+	position: absolute;
+	will-change: transform, opacity;
+}
+
+.s3-feuille {
+	position: absolute;
+	top: 0;
+	width: 50%;
+	height: 100%;
+	border: 0.12em solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+}
+
+.s3-feuille--gauche {
+	left: 0;
+	border-right-color: var(--trait);
+	border-radius: 1.6em 0 0 1.6em;
+	clip-path: inset(-30em 0 -30em -30em);
+}
+
+.s3-feuille--droite {
+	left: 50%;
+	border-left: 0;
+	border-radius: 0 1.6em 1.6em 0;
+	clip-path: inset(-30em -30em -30em 0);
+}
+
+.s3-case {
+	position: absolute;
+	border-radius: 1em;
+	background: var(--voile-encre-faible);
+	box-shadow: inset 0 0.12em 0.3em var(--voile-encre);
+}
+
+.s3-spectre {
+	position: absolute;
+	overflow: visible;
+	fill: none;
+	stroke: var(--trait);
+	stroke-width: 0.3;
+	stroke-linecap: round;
+}
+
+/* Une carte vidéo, posée par son milieu. --corps : sa taille de police, donnée par le script. */
+.s3-carte .video {
+	position: absolute;
+	left: -4.5em;
+	top: -8em;
+	font-size: calc(var(--corps) * 1em);
+	box-shadow: var(--ombre-pastille);
+}
+
+.s3-socle {
+	width: 32em;
+	height: 7em;
+	margin: -3.5em 0 0 -16em;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--voile-encre-fort), transparent);
+	transform-origin: 16em 3.5em;
+}
+
+/* Le relevé : le trait d'une coupe, sa tête, son pic dans le spectre, et les quatre équerres du viseur. */
+.s3-coupe {
+	width: 0.34em;
+	margin-left: -0.17em;
+	border-radius: 0.17em;
+	background: var(--encre);
+	transform-origin: 0.17em 0;
+}
+
+.s3-coupe__tete {
+	width: 1.3em;
+	height: 1.3em;
+	margin: -0.65em 0 0 -0.65em;
+	border-radius: 0.2em;
+	background: var(--accent);
+	box-shadow: 0 0 0 0.22em var(--papier);
+	transform-origin: 0.65em 0.65em;
+}
+
+.s3-pic {
+	width: 0.6em;
+	height: 4em;
+	margin: -4em 0 0 -0.3em;
+	border-radius: 0.3em;
+	background: var(--accent);
+	transform-origin: 0.3em 4em;
+}
+
+.s3-viseur {
+	width: 2.4em;
+	height: 2.4em;
+	border-top: 0.42em solid var(--encre);
+	border-left: 0.42em solid var(--encre);
+	border-top-left-radius: 0.7em;
+}

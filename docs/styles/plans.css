@@ -1,0 +1,295 @@
+/* Les plans de la page : l'en-tête, les six étapes, le portail du catalogue.
+   À plat (sans JavaScript, ou « moins de mouvement ») : des sections qui se suivent, complètes.
+   Sous .vivant (posée avant la première image, voir index.html) : chaque plan est épinglé sur toute la hauteur visible,
+   et son conteneur chevauche le suivant d'un volet et d'un écran. Pendant ce chevauchement les deux plans sont fixes,
+   et js/plans fait monter la couture entre eux par clip-path, le chiffre géant à cheval dessus. */
+
+.plan {
+	position: relative;
+	padding: calc(var(--rail-hauteur) + 30px) var(--marge) 44px;
+}
+
+.plan__plateau {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 22px;
+	max-width: var(--largeur-max);
+	margin: 0 auto;
+}
+
+.plan__tete {
+	display: grid;
+	gap: 14px;
+	justify-items: start;
+}
+
+.plan__scene {
+	display: grid;
+	place-items: center;
+	min-height: 0;
+}
+
+/* Une scène se dessine en em, dans un carré de 100 em de côté, quelle que soit la taille de l'écran. */
+.scene {
+	position: relative;
+	flex: none;
+	width: calc(var(--scene-largeur) * 1em);
+	height: calc(var(--scene-hauteur) * 1em);
+	font-size: var(--u);
+	line-height: 1;
+}
+
+.scene:empty {
+	display: none;
+}
+
+.plan__pied {
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+	min-width: 0;
+}
+
+/* L'ancre d'un plan (« #etape-3 ») mène là où il est posé, pas au début de son volet : la marge négative déplace
+   l'arrivée, si bien que le navigateur y va seul, à l'ouverture d'une adresse comme au clic. js/plans/plans.js lit
+   cette marge pour le rail et le clavier, il ne la recalcule pas. */
+.vivant .plan {
+	--duree: var(--duree-etape);
+	--repos: var(--repos-etape);
+	height: calc((var(--duree) + 2 * var(--volet) + 100) * var(--hv));
+	padding: 0;
+	pointer-events: none;
+	scroll-margin-top: calc((var(--volet) + var(--repos) * var(--duree)) * -1 * var(--hv));
+}
+
+.vivant .plan + .plan {
+	margin-top: calc((var(--volet) + 100) * -1 * var(--hv));
+}
+
+/* Le premier plan n'a pas de volet d'entrée, le dernier pas de volet de sortie : il part avec la page. */
+.vivant .plan--entete {
+	--duree: var(--duree-entete);
+	height: calc((var(--duree) + var(--volet) + 100) * var(--hv));
+	scroll-margin-top: 0;
+}
+
+.vivant .plan--portail {
+	--duree: var(--duree-portail);
+	--repos: var(--repos-portail);
+	height: calc((var(--duree) + var(--volet) + 100) * var(--hv));
+}
+
+.vivant .plan__plateau {
+	position: sticky;
+	top: 0;
+	height: calc(100 * var(--hv));
+	max-width: none;
+	padding: calc(var(--rail-hauteur) + env(safe-area-inset-top, 0px) + 12px) var(--marge) 14px;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	gap: 12px;
+	pointer-events: auto;
+}
+
+/* Hors de sa plage, un plan est entièrement rogné : il ne se peint pas, mais ses liens restent atteignables au
+   clavier (js/plans ramène alors la page sur lui). visibility: hidden les retirerait de l'ordre de tabulation. */
+.vivant .plan--hors .plan__plateau {
+	clip-path: inset(100%);
+}
+
+.vivant .plan--proche .plan__plateau {
+	will-change: clip-path;
+}
+
+/* Sur grand écran, l'en-tête et le portail mettent le texte d'un côté et la scène de l'autre ; les six étapes, elles,
+   s'empilent au centre (plus bas). */
+@media (min-width: 960px) {
+	.plan__plateau,
+	.vivant .plan__plateau {
+		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+		grid-template-rows: auto auto;
+		column-gap: clamp(32px, 5vw, 96px);
+		row-gap: 22px;
+		align-content: center;
+	}
+
+	.plan__tete {
+		grid-column: 1;
+		align-self: end;
+	}
+
+	.plan__pied {
+		grid-column: 1;
+		align-self: start;
+	}
+
+	.plan__scene {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: stretch;
+	}
+
+	.plan--portail .plan__tete {
+		align-self: center;
+		grid-row: 1 / span 2;
+	}
+
+	/* Épinglé : deux rangées souples encadrent le texte et le tiennent au milieu de l'écran ; la scène les couvre
+	   toutes les quatre et prend toute la hauteur. « contain: size » l'empêche de peser en retour sur les rangées,
+	   dont elle tire sa propre taille. */
+	.vivant .plan__plateau {
+		grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+		align-content: stretch;
+		padding-left: max(var(--marge), calc((100vw - var(--largeur-max)) / 2));
+		padding-right: max(var(--marge), calc((100vw - var(--largeur-max)) / 2));
+	}
+
+	.vivant .plan__tete {
+		grid-row: 2;
+	}
+
+	.vivant .plan__pied {
+		grid-row: 3;
+	}
+
+	.vivant .plan__scene {
+		grid-row: 1 / -1;
+		contain: size;
+	}
+
+	.vivant .plan--portail .plan__tete {
+		grid-row: 2 / span 2;
+	}
+
+	/* Une étape se lit de haut en bas, comme la vidéo : le titre en haut sur une ligne, la scène centrée dessous, puis
+	   la phrase et la ligne des liens. La phrase est écrite dans la tête du plan (sous le titre sur un téléphone) : la
+	   tête s'efface ici de la mise en page (display: contents) pour que la phrase prenne sa rangée sous la scène. Ni le
+	   titre ni la phrase ne sont transformés eux-mêmes (seuls leurs mots, ou la phrase entière), ce qui le permet. */
+	.plan--etape .plan__plateau,
+	.vivant .plan--etape .plan__plateau {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto auto auto;
+		justify-items: center;
+		row-gap: var(--ecart-etape);
+	}
+
+	.vivant .plan--etape .plan__plateau {
+		grid-template-rows: auto minmax(0, 1fr) auto auto;
+		align-content: stretch;
+		padding-left: var(--marge);
+		padding-right: var(--marge);
+	}
+
+	.plan--etape .plan__tete {
+		display: contents;
+	}
+
+	.plan--etape .titre--plan {
+		grid-row: 1;
+		max-width: 100%;
+		font-size: var(--taille-titre-etape);
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	.plan--etape .titre--plan .ligne {
+		display: inline;
+	}
+
+	.plan--etape .plan__scene,
+	.vivant .plan--etape .plan__scene {
+		grid-column: 1;
+		grid-row: 2;
+		justify-self: stretch;
+		align-self: stretch;
+	}
+
+	/* À plat, le cadre n'a pas de hauteur propre : sa largeur seule fait la taille de la scène, bornée ici. */
+	html:not(.vivant) .plan--etape .plan__scene {
+		justify-self: center;
+		width: min(100%, var(--scene-plat-max));
+	}
+
+	.plan--etape .plan__tete > .etape__phrase {
+		grid-row: 3;
+		max-width: min(100%, 48em);
+		font-size: var(--taille-phrase-etape);
+		text-align: center;
+	}
+
+	.plan--etape .plan__pied,
+	.vivant .plan--etape .plan__pied {
+		grid-column: 1;
+		grid-row: 4;
+		justify-self: center;
+	}
+}
+
+/* Les volets (js/plans/volet.js) : le chiffre d'étape en Anton géant, ou le cadenas vers le catalogue, dans une
+   couche fixe au-dessus des plans et sous le rail. Le moteur place le milieu de leur encre en (0, 0) puis les déplace ;
+   leur taille, leur position et le flou de leurs copies sont posés à la mesure, d'après l'écran. */
+.volets {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.volet {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	visibility: hidden;
+}
+
+.volet--actif {
+	visibility: visible;
+	will-change: transform;
+}
+
+/* Le chiffre : un aplat orange, sans contour ni ombre. Ses deux copies floues (bords, traîne) restent éteintes tant
+   qu'il ne bouge pas. */
+.volet__glyphe,
+.volet__flou,
+.volet__traine {
+	position: absolute;
+	font-family: var(--police-cogne);
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--accent);
+}
+
+.volet__flou,
+.volet__traine {
+	opacity: 0;
+}
+
+.volet--actif .volet__glyphe,
+.volet--actif .volet__flou,
+.volet--actif .volet__traine {
+	will-change: transform, opacity;
+}
+
+.volet__ligne {
+	display: inline-block;
+	width: 0;
+	height: 0;
+	vertical-align: baseline;
+}
+
+.volet__cadenas {
+	position: absolute;
+	overflow: visible;
+	filter: var(--filtre-cadenas-geant);
+}
+
+.cadenas-geant__lustre {
+	stroke: var(--reflet);
+}
+
+.cadenas-geant__bord {
+	fill: none;
+	stroke: var(--papier-bord);
+}

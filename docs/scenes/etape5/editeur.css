@@ -1,0 +1,161 @@
+/* Étape 5 : la fenêtre de code (editeur.js). */
+
+/* ——— La fenêtre de code. Son em : 3,3 em de la scène. Elle ne descend jamais sous l'échelle 1 (scene.js, EDITEUR) :
+   ses mots (1,15 em, soit 3,8 em de la scène) gardent 12 px sur un téléphone de 360. ——— */
+
+.s5-editeur {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 47em;
+	transform-origin: 0 0;
+	will-change: transform;
+}
+
+.s5-editeur__taille {
+	font-size: 3.3em;
+}
+
+/* Le nom du fichier, sur la barre de la fenêtre, après les trois feux. 3,8 em : 12,5 px sur un téléphone de 360. */
+.s5-editeur__fichier {
+	position: absolute;
+	left: 13.4em;
+	top: 0.4em;
+}
+
+.s5-editeur__fichier > span {
+	display: block;
+	padding: 0.25em 0.75em;
+	border-radius: var(--rayon-pastille);
+	background: var(--papier);
+	box-shadow: var(--ombre-pastille);
+	font-family: var(--police-detail);
+	font-size: 3.8em;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: var(--encre);
+}
+
+/* À cheval sur le coin de la barre : plus haut, elle sortait du cadre quand l'éditeur monte pour laisser place au
+   terminal ; plus à gauche, elle mordait le « s » de « src/index.ts », agrandi à 3,8 em. */
+.s5-editeur__auteur {
+	position: absolute;
+	right: -6.8em;
+	top: -5.2em;
+	will-change: transform;
+}
+
+.s5-editeur__auteur .tuile-outil {
+	--cote: 9.6em;
+	font-size: 1em;
+}
+
+.s5-code {
+	display: grid;
+	gap: 0.25em;
+	padding: 0.6em 0.7em 0.8em 0.45em;
+}
+
+.s5-ligne {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	height: 1.6em;
+}
+
+.s5-ligne__bande {
+	position: absolute;
+	left: -0.45em;
+	right: -0.7em;
+	top: 0;
+	bottom: 0;
+	background: var(--voile-encre);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+.s5-ligne__rang {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.4em;
+	height: 1.4em;
+	line-height: 1;
+	color: var(--encre-douce);
+}
+
+/* 1,15 em : 12,5 px sur un téléphone de 360. */
+.s5-ligne__rang > span:first-child {
+	font-size: 1.15em;
+	opacity: 0.75;
+}
+
+.s5-ligne__pastille {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: var(--ombre-pastille);
+	font-family: var(--police-cogne);
+	font-size: 1.15em;
+	color: var(--encre);
+	transform: scale(0);
+	will-change: transform;
+}
+
+.s5-ligne__texte {
+	position: relative;
+	display: inline-block;
+}
+
+.s5-ligne__cache {
+	display: block;
+	overflow: hidden;
+}
+
+.s5-ligne__encre {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	height: 1.6em;
+	white-space: nowrap;
+}
+
+.s5-trait {
+	flex: none;
+	height: 0.5em;
+	border-radius: 0.25em;
+	background: var(--trait);
+}
+
+.s5-trait + .s5-trait {
+	background: var(--accent-clair);
+}
+
+.s5-ligne__mot {
+	font-size: 1.15em;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--accent-sombre);
+}
+
+.s5-ligne__front {
+	position: absolute;
+	inset: 0;
+}
+
+.s5-ligne__barre {
+	position: absolute;
+	left: 100%;
+	top: 50%;
+	width: 0.5em;
+	height: 1.1em;
+	margin: -0.55em 0 0 0.18em;
+	background: var(--accent);
+	opacity: 0;
+}

@@ -1,0 +1,96 @@
+/* Étape 4 : la piste de la voix, dos de la feuille (piste.js). */
+
+/* ——— La piste, puis le fichier de la voix ——— */
+
+.s4-piste {
+	will-change: transform, opacity;
+}
+
+/* L'onglet dépasse du haut de la carte : il porte le nom du fichier, celui du script puis celui de la voix. */
+.s4-etiquette {
+	position: absolute;
+	left: calc(var(--l) / -2 + 3.2em);
+	top: calc(var(--h) / -2 - 7.6em);
+	height: 9.6em;
+	padding: 0.9em 2.2em 0;
+	border-radius: 2.4em 2.4em 0 0;
+	background: var(--papier);
+	box-shadow: inset 0 0 0 0.2em var(--papier-bord), var(--ombre-panneau);
+	will-change: transform;
+}
+
+/* Les deux noms se superposent dans la même case, chacun derrière le cache : l'un sort quand l'autre monte. */
+.s4-nom {
+	display: grid;
+	overflow: hidden;
+}
+
+.s4-nom__encre {
+	grid-area: 1 / 1;
+	will-change: transform;
+}
+
+.s4-nom__encre + .s4-nom__encre {
+	transform: translate3d(0, 132%, 0);
+}
+
+/* La coche, à cheval sur le coin de la carte. */
+.s4-valide {
+	position: absolute;
+	left: calc(var(--l) / 2 - 9.6em);
+	top: calc(var(--h) / -2 - 4.6em);
+	border-radius: 50%;
+	box-shadow: var(--ombre-pastille);
+	transform: scale(0);
+}
+
+.s4-valide .coche {
+	font-size: 9em;
+}
+
+.s4-sillon {
+	position: absolute;
+	left: var(--bord);
+	right: var(--bord);
+	top: var(--creux);
+	bottom: var(--creux);
+	border-radius: 2.2em;
+	background: var(--fond);
+	box-shadow: var(--ombre-creux);
+}
+
+.s4-barre {
+	position: absolute;
+	top: 50%;
+	width: var(--barre-l);
+	height: var(--barre-h);
+	margin: calc(var(--barre-h) / -2) 0 0 calc(var(--barre-l) / -2);
+	border-radius: calc(var(--barre-l) / 2);
+	background: var(--accent);
+	transform: scaleY(0);
+}
+
+.s4-lecture {
+	position: absolute;
+	left: 0;
+	top: -1em;
+	bottom: -1em;
+	width: 0.56em;
+	margin-left: -0.28em;
+	border-radius: 0.28em;
+	background: var(--encre);
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s4-lecture::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: -1.3em;
+	width: 2.2em;
+	height: 2em;
+	margin-left: -1.1em;
+	border-radius: 0.5em 0.5em 1.1em 1.1em;
+	background: var(--encre);
+}

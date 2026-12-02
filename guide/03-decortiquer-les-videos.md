@@ -9,7 +9,8 @@ Tu choisis 1 ou 2 vidéos parmi celles de l'étape 2, et Claude les mesure avec 
 - ffmpeg et yt-dlp ([étape 1](01-installer-les-outils.md)) ;
 - les liens des 1 ou 2 vidéos choisies ;
 - si tu veux, la skill `steal` ([skills/melvynx/](../skills/melvynx/README.md)), qui fait ces mesures dans un ordre déjà écrit ;
-- la skill `style-video-courte` de ce dépôt, qui sert de point de départ.
+- la skill `style-video-courte` de ce dépôt, qui sert de point de départ ;
+- si tu veux comparer avec d'autres directions, la galerie de Lemo-Opuscar : 99 styles vidéo déjà définis, chacun avec un petit film de démonstration ([skills/lemo-opuscar/](../skills/lemo-opuscar/README.md)). Ses styles sont écrits pour l'écran large : tu demandes le format vertical dès ta première phrase.
 
 Les vidéos que tu télécharges appartiennent à leurs auteurs : tu t'en sers pour les étudier, tu ne les republies pas.
 
@@ -35,7 +36,7 @@ ffmpeg -v error -i video.mp4 -vf "fps=2,scale=270:480,tile=8x3" planche-%02d.jpg
 
 > À partir de ces mesures et de la skill style-video-courte, pose-moi des questions une par une pour arrêter mon style : couleurs, polices, façon dont les mots arrivent, transitions, rythme. Propose chaque fois ton choix en premier, avec sa raison.
 
-Tu réponds, tu demandes des essais (« montre-moi une image fixe de l'ouverture avec ces couleurs »), tu changes d'avis. Tu t'arrêtes quand tu peux dire « c'est ça ».
+Tu réponds, tu demandes des essais (« montre-moi une image fixe de l'ouverture avec ces couleurs »), tu changes d'avis. Si un style de la galerie de Lemo-Opuscar te plaît, tu donnes son nom à Claude et tu lui demandes ce qu'il garderait de ce style. Tu t'arrêtes quand tu peux dire « c'est ça ».
 
 ## 3. Fais écrire le style dans un fichier
 

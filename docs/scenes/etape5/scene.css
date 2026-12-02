@@ -1,0 +1,9 @@
+/* Étape 5 : la caméra. Chaque objet a sa feuille voisine (editeur, pile, couches, table, rendu), reliée juste après
+   celle-ci dans index.html. En em de la scène (carré de 100), sauf dans une pièce ou un plan qui pose sa propre
+   taille de police : ses mesures sont alors dans son em à lui, comme celles des pièces communes. */
+
+.s5-camera {
+	position: absolute;
+	inset: 0;
+	will-change: transform;
+}

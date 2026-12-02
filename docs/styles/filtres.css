@@ -1,0 +1,252 @@
+/* Les filtres du catalogue (js/catalogue/filtres.js, menu.js) : des tuiles en relief, comme les tuiles d'application,
+   en lettres de code. Une tuile choisie s'enfonce de 2 px et passe à l'orange (au vert pour « Gratuit »). À partir de
+   768 px de large, elles tiennent sur deux lignes dans la barre collée sous le rail ; en dessous, la barre ne garde
+   qu'un bouton « Filtres », et les tuiles passent dans la feuille qui monte du bas (feuille-filtres.css). Les menus
+   (catégorie, étape) sont posés dans la couche fixe de la page pour n'être jamais coupés. */
+
+:root {
+	--filtres-tranche: 0 3px 0 var(--trait); /* l'épaisseur d'une tuile, vue par son bord bas */
+	--filtres-tranche-orange: 0 1px 0 var(--accent-sombre); /* tuile choisie : enfoncée, il ne reste qu'un pixel d'épaisseur */
+	--filtres-tranche-vert: 0 1px 0 var(--vert-sombre);
+	--filtres-enfonce: 2px; /* ce dont s'enfonce une tuile choisie : l'épaisseur qu'elle perd */
+	--filtres-rayon: 12px;
+	--filtres-pas: 12px; /* marge intérieure d'une tuile, de chaque côté */
+	--filtres-ecart: 8px; /* entre deux tuiles */
+}
+
+.catalogue__barre {
+	position: sticky;
+	top: calc(var(--rail-hauteur) + env(safe-area-inset-top, 0px));
+	z-index: 30;
+	margin: 0 calc(-1 * var(--marge));
+	background: linear-gradient(to bottom, var(--fond) 82%, rgba(242, 240, 234, 0));
+}
+
+.filtres {
+	display: flex;
+	align-items: center;
+	padding: 8px var(--marge) 14px;
+}
+
+.filtres__tuiles {
+	display: grid;
+	gap: 10px;
+}
+
+.filtres__ligne,
+.filtres__menus,
+.filtres__groupe {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--filtres-ecart);
+}
+
+.filtres__ligne {
+	column-gap: 18px;
+}
+
+.filtres__terme {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-etiquette);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--encre-douce);
+}
+
+/* ——— Les tuiles ——— */
+
+.filtre-menu,
+.pastille,
+.filtre-remise,
+.filtres__ouvrir {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var(--cible-tactile);
+	margin-bottom: var(--filtres-enfonce);
+	padding: 0 var(--filtres-pas);
+	border-radius: var(--filtres-rayon);
+	border: 1px solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--filtres-tranche), var(--ombre-pastille);
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-detail);
+	font-weight: 500;
+	white-space: nowrap;
+	color: var(--encre);
+}
+
+:is(.filtre-menu, .pastille, .filtre-remise, .filtres__ouvrir):hover {
+	background: var(--blanc);
+}
+
+/* Choisie : la tuile s'enfonce et prend la couleur ; son ombre se resserre à mesure qu'elle se rapproche du fond. */
+.pastille[aria-pressed='true'],
+.filtre-menu[data-choisi] {
+	transform: translateY(var(--filtres-enfonce));
+	border-color: var(--accent-sombre);
+	background: var(--accent);
+	box-shadow: var(--filtres-tranche-orange);
+}
+
+.pastille--vert[aria-pressed='true'] {
+	border-color: var(--vert-sombre);
+	background: var(--vert);
+	box-shadow: var(--filtres-tranche-vert);
+	color: var(--vert-encre);
+}
+
+.filtre-menu__terme {
+	color: var(--encre-douce);
+}
+
+.filtre-menu[data-choisi] .filtre-menu__terme {
+	color: var(--encre);
+}
+
+.filtre-menu__valeur:empty {
+	display: none;
+}
+
+/* Le choix en cours suit le nom du filtre, séparé par un point médian dessiné. */
+.filtre-menu__valeur::before {
+	content: '· ';
+}
+
+.filtre-menu__chevron {
+	width: 16px;
+	height: 16px;
+	flex: none;
+}
+
+.filtre-menu[aria-expanded='true'] .filtre-menu__chevron {
+	transform: rotate(180deg);
+}
+
+.filtre-remise {
+	color: var(--accent-sombre);
+	font-weight: 600;
+}
+
+/* ——— Le bouton « Filtres », sur un téléphone ——— */
+
+.filtres__curseurs {
+	width: 18px;
+	height: 18px;
+	flex: none;
+}
+
+.filtres__nombre {
+	display: inline-grid;
+	place-items: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	border-radius: var(--rayon-pastille);
+	background: var(--accent);
+	font-size: var(--catalogue-etiquette);
+	font-weight: 700;
+	color: var(--encre);
+}
+
+@media (min-width: 768px) {
+	.filtres__ouvrir {
+		display: none;
+	}
+}
+
+/* Entre 768 et 960 px, chaque ligne doit tenir dans la largeur : les tuiles se serrent un peu. */
+@media (min-width: 768px) and (max-width: 959.98px) {
+	:root {
+		--filtres-pas: 9px;
+		--filtres-ecart: 6px;
+	}
+
+	.filtres__ligne {
+		column-gap: 12px;
+	}
+}
+
+/* Sur un très grand écran, les deux lignes tiennent côte à côte : la barre collée prend moins de hauteur. */
+@media (min-width: 1600px) {
+	.filtres__tuiles {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 18px;
+	}
+}
+
+/* ——— Le menu flottant, dans la couche fixe de la page ——— */
+
+.couche {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	pointer-events: none;
+}
+
+.menu {
+	position: absolute;
+	display: grid;
+	gap: 2px;
+	width: min(340px, calc(100vw - 16px));
+	padding: 6px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-radius: var(--rayon-carte);
+	border: 1px solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+	pointer-events: auto;
+	will-change: transform, clip-path;
+}
+
+.menu__option {
+	display: grid;
+	grid-template-columns: 22px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	min-height: var(--cible-tactile);
+	padding: 6px 12px 6px 8px;
+	border-radius: 12px;
+	text-align: left;
+}
+
+.menu__option:hover,
+.menu__option:focus-visible {
+	background: var(--voile-encre);
+}
+
+.menu__option:focus-visible {
+	outline-offset: -3px;
+}
+
+.menu__coche {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px var(--trait);
+}
+
+.menu__option[aria-checked='true'] .menu__coche {
+	background: var(--accent);
+	box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 9px var(--papier);
+}
+
+.menu__nom {
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-texte);
+	line-height: 1.15;
+}
+
+.menu__option[aria-checked='true'] .menu__nom {
+	color: var(--accent-sombre);
+}
+
+.menu__detail {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-detail);
+	color: var(--encre-douce);
+}

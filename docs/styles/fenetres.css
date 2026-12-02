@@ -1,0 +1,230 @@
+/* Les pièces communes qui montrent un écran (js/pieces/fenetres.js, saisie.js) : le terminal, la fenêtre
+   d'application, le champ de saisie, le téléphone, le curseur. Comme toute pièce, chacune se dimensionne par sa taille
+   de police. */
+
+/* Les trois feux d'une fenêtre. */
+.feux {
+	display: flex;
+	gap: 0.5em;
+}
+
+.feux > span {
+	width: 0.66em;
+	height: 0.66em;
+	border-radius: 50%;
+	background: var(--feu-rouge);
+}
+
+.feux > span:nth-child(2) {
+	background: var(--feu-orange);
+}
+
+.feux > span:nth-child(3) {
+	background: var(--feu-vert);
+}
+
+/* La carte sombre : une fenêtre de terminal, façon bureau. Une commande s'y montre en gros, en JetBrains Mono. */
+.terminal {
+	overflow: hidden;
+	border-radius: 0.85em;
+	border: 1px solid var(--carte-sombre-bord);
+	background: var(--carte-sombre);
+	box-shadow: var(--ombre-carte);
+	color: var(--texte-carte);
+	font-family: var(--police-detail);
+	line-height: 1.35;
+	text-align: left;
+}
+
+.terminal__barre {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	padding: 0.75em 0.95em 0.25em;
+}
+
+/* Tout texte d'une pièce mesure au moins 1 em de la pièce : une scène qui la pose à 3,7 em de scène (12 px sur un
+   téléphone) la rend lisible en entier. Le titre se distingue par sa couleur, pas par sa taille. */
+.terminal__titre {
+	color: var(--discret-carte);
+}
+
+.terminal__corps {
+	display: grid;
+	gap: 0.3em;
+	padding: 0.5em 1em 0.95em;
+}
+
+.terminal__ligne {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	min-height: 1.35em;
+	white-space: pre;
+}
+
+.terminal__invite {
+	color: var(--accent-clair);
+}
+
+.terminal__curseur {
+	display: inline-block;
+	width: 0.55em;
+	height: 1.05em;
+	background: var(--accent);
+}
+
+.terminal .coche {
+	margin-left: auto;
+	font-size: 1.2em;
+}
+
+/* La fenêtre d'application claire, générique : une barre, trois feux, des onglets, un corps. Elle ne copie l'écran
+   d'aucun produit. */
+.fenetre {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	overflow: hidden;
+	border-radius: 0.9em;
+	border: 1px solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+	color: var(--encre);
+	font-family: var(--police-detail);
+}
+
+.fenetre__barre {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	padding: 0.7em 0.9em;
+	background: var(--papier-bord);
+}
+
+.fenetre__onglets {
+	display: flex;
+	gap: 0.35em;
+	margin: 0 auto;
+	color: var(--encre-douce);
+}
+
+.fenetre__onglets > span {
+	padding: 0.3em 0.8em;
+	border-radius: var(--rayon-pastille);
+}
+
+.fenetre__onglets > .fenetre__onglet--actif {
+	background: var(--papier);
+	color: var(--encre);
+	box-shadow: var(--ombre-pastille);
+}
+
+.fenetre__corps {
+	position: relative;
+	min-height: 0;
+}
+
+/* Le champ de saisie : un texte, et le bouton rond qui l'envoie. */
+.champ {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	min-height: 2.6em;
+	padding: 0.45em 0.5em 0.45em 0.9em;
+	border-radius: 0.8em;
+	border: 1px solid var(--papier-bord);
+	background: var(--blanc);
+	box-shadow: var(--ombre-panneau);
+	color: var(--encre);
+	font-family: var(--police-detail);
+	line-height: 1.2;
+}
+
+.champ__texte {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.champ__texte:empty::before {
+	content: attr(data-invite);
+	color: var(--encre-douce);
+	opacity: 0.6;
+}
+
+.champ__barre {
+	display: inline-block;
+	width: 0.09em;
+	height: 1.05em;
+	margin-left: 0.06em;
+	background: var(--accent);
+	vertical-align: text-bottom;
+}
+
+.champ__envoi {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.7em;
+	height: 1.7em;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.champ__envoi svg {
+	width: 56%;
+	height: 56%;
+	fill: none;
+	stroke: var(--blanc);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Le téléphone : un cadre sombre, une encoche, un écran où poser ce qu'on veut. Largeur : 1em × 9,4. */
+.telephone {
+	position: relative;
+	width: 9.4em;
+	aspect-ratio: 9.4 / 19;
+	padding: 0.36em;
+	border-radius: 1.5em;
+	background: var(--encre);
+	box-shadow: var(--ombre-carte), inset 0 0 0 0.08em var(--encre-douce);
+}
+
+.telephone__ecran {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 1.18em;
+	background: var(--fond);
+}
+
+.telephone__encoche {
+	position: absolute;
+	left: 50%;
+	top: 0.3em;
+	z-index: 1;
+	width: 2.5em;
+	height: 0.62em;
+	margin-left: -1.25em;
+	border-radius: var(--rayon-pastille);
+	background: var(--encre);
+}
+
+/* Le curseur : le visiteur. Une flèche blanche cernée d'encre. Taille : font-size. */
+.curseur {
+	display: block;
+	width: 1em;
+	height: 1em;
+	overflow: visible;
+	filter: drop-shadow(0 0.08em 0.1em rgba(21, 22, 26, 0.3));
+}
+
+.curseur path {
+	fill: var(--blanc);
+	stroke: var(--encre);
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+}

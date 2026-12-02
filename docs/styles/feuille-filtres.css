@@ -1,0 +1,131 @@
+/* La feuille des filtres sur un téléphone (js/catalogue/feuille.js) : elle monte du bas de l'écran, dans la couche fixe
+   de la page, au-dessus de tout, sur un voile qui couvre la page. Les tuiles qu'elle porte sont celles de filtres.css. */
+
+:root {
+	--feuille-voile: rgba(21, 22, 26, 0.32); /* le voile sur la page : la page reste devinée, la feuille ressort */
+	--feuille-haut: 56px; /* ce que la feuille laisse voir de la page au-dessus d'elle, au plus haut */
+	--feuille-debord: 64px; /* papier sous le bas de l'écran : quand la feuille dépasse sa place en montant, aucun jour */
+}
+
+.feuille {
+	position: absolute;
+	inset: 0;
+	pointer-events: auto;
+}
+
+.feuille__voile {
+	position: absolute;
+	inset: 0;
+	background: var(--feuille-voile);
+	touch-action: none;
+}
+
+.feuille__panneau {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	max-height: calc(100% - var(--feuille-haut));
+	border-radius: var(--rayon-carte) var(--rayon-carte) 0 0;
+	border: 1px solid var(--papier-bord);
+	border-bottom: 0;
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+	will-change: transform;
+}
+
+.feuille__panneau::after {
+	content: '';
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	top: 100%;
+	height: var(--feuille-debord);
+	background: var(--papier);
+}
+
+.feuille__tete {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px var(--marge) 6px;
+}
+
+.feuille__titre {
+	font-family: var(--police-cogne);
+	font-size: 1.75rem;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.feuille__fermer {
+	display: grid;
+	place-items: center;
+	width: var(--cible-tactile);
+	height: var(--cible-tactile);
+	border-radius: 50%;
+	border: 1px solid var(--papier-bord);
+	background: var(--fond);
+	box-shadow: var(--ombre-creux);
+}
+
+.feuille__croix {
+	width: 18px;
+	height: 18px;
+}
+
+.feuille__corps {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 8px var(--marge) 16px;
+}
+
+/* Dans la feuille, chaque groupe prend sa ligne : son nom au-dessus, ses tuiles dessous. */
+.feuille .filtres__tuiles {
+	gap: 18px;
+}
+
+.feuille .filtres__ligne {
+	display: grid;
+	gap: 18px;
+}
+
+/* Un menu par ligne, sur toute la largeur : le choix en cours passe à la ligne plutôt que d'être coupé. */
+.feuille .filtres__menus {
+	display: grid;
+}
+
+.feuille .filtre-menu {
+	flex-wrap: wrap;
+	column-gap: 6px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	white-space: normal;
+	text-align: left;
+}
+
+.feuille .filtre-menu__chevron {
+	margin-left: auto;
+}
+
+.feuille .filtres__terme {
+	flex-basis: 100%;
+}
+
+.feuille .filtre-remise {
+	justify-self: start;
+}
+
+.feuille__pied {
+	display: grid;
+	padding: 12px var(--marge) calc(14px + env(safe-area-inset-bottom, 0px));
+	border-top: 1px solid var(--trait);
+}
+
+.feuille__voir {
+	width: 100%;
+}

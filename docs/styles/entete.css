@@ -1,0 +1,117 @@
+/* L'en-tête : le titre à trois voix et une ligne en JetBrains Mono, au-dessus de sa scène (entete-scene.css). Le
+   titre et la ligne montent par des animations CSS, lancées dès que les polices sont là (.polices, posée dans
+   index.html) : la première seconde ne dépend pas de l'arrivée du moteur. js/entete les fait ressortir par le haut
+   quand on défile.
+
+   La mise en page est la sienne, posée ici en entier et non héritée de plans.css : le titre en haut, la scène sous
+   lui, sur toute la largeur. Sur téléphone, le titre est à gauche comme dans la vidéo ; dès 768 px il est centré au-dessus
+   de la scène, pour que le grand écran ne retombe pas dans le gabarit « texte à gauche, dessin à droite ». */
+
+.plan--entete .plan__plateau {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.plan--entete .plan__tete {
+	grid-column: 1;
+	grid-row: 1;
+	gap: 14px;
+	align-self: start;
+}
+
+.plan--entete .plan__scene {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+/* Épinglé : le titre prend sa hauteur, la scène tout le reste. « contain: size » l'empêche de peser en retour sur la
+   rangée dont elle tire sa propre taille ; « container-type » donne à sa scène une échelle juste dès la première
+   image, avant que js/plans/echelle.js ne pose la sienne (même calcul, mêmes valeurs de valeurs.css). */
+.vivant .plan--entete .plan__plateau {
+	grid-template-rows: auto minmax(0, 1fr);
+	align-content: stretch;
+	padding-left: max(var(--marge), calc((100vw - var(--largeur-max)) / 2));
+	padding-right: max(var(--marge), calc((100vw - var(--largeur-max)) / 2));
+}
+
+.vivant .plan--entete .plan__tete {
+	grid-row: 1;
+}
+
+/* Sur un téléphone haut, la scène (un carré, borné par la largeur) se tient au milieu de sa place : l'écran ne reste
+   pas vide sous elle. Les tuiles, elles, prennent toute cette place (js/entete/places.js). */
+.vivant .plan--entete .plan__scene {
+	grid-row: 2;
+	align-items: center;
+	contain: size;
+	container-type: size;
+}
+
+.vivant .plan--entete .scene {
+	--u: min(100cqw / var(--scene-largeur), 100cqh / var(--scene-hauteur), var(--scene-u-max) * 1px);
+}
+
+/* Le jambage du « p » de « par Claude », en italique agrandie, descend sous sa ligne : la ligne suivante s'en écarte
+   d'autant, à toutes les tailles du titre. */
+.entete__tete .titre {
+	padding-bottom: 0.12em;
+}
+
+/* La seule phrase de l'accueil, qui reprend la fin de la vidéo où l'on invite à commenter « GIVE ME MORE » : six mots
+   ou plus, donc 16 px au moins ; deux lignes équilibrées sur un téléphone. Son bloc est le cache d'où elle monte. */
+.entete__accroche {
+	overflow: hidden;
+	font-family: var(--police-detail);
+	font-size: max(1rem, var(--taille-texte));
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+	color: var(--encre-douce);
+}
+
+.entete__accroche-encre {
+	display: inline-block;
+	will-change: transform;
+}
+
+@media (min-width: 768px) {
+	.plan--entete .plan__tete {
+		justify-items: center;
+		text-align: center;
+	}
+}
+
+/* Les deux premières lignes du titre n'en font qu'une : « TES VIDÉOS COURTES, MONTÉES », puis « par Claude ». */
+@media (min-width: 960px) {
+	.entete__tete .titre .ligne:not(:last-child) {
+		display: inline;
+	}
+}
+
+@keyframes mot-monte {
+	from {
+		transform: translate3d(0, calc(var(--course-mot) * 1%), 0);
+	}
+}
+
+.vivant .entete__tete .mot__encre {
+	animation: mot-monte calc(var(--duree-mot) * 1ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	animation-delay: calc((var(--depart-titre) + var(--rang) * var(--ecart-mots)) * 1ms);
+}
+
+.vivant .entete__accroche-encre {
+	animation: mot-monte calc(var(--duree-bloc) * 1ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	animation-delay: calc((var(--depart-titre) + 7 * var(--ecart-mots)) * 1ms);
+}
+
+/* Tant que les polices du titre ne sont pas là, il attend sous ses caches. */
+.vivant:not(.polices) .entete__tete .mot__encre,
+.vivant:not(.polices) .entete__accroche-encre {
+	animation: none;
+	transform: translate3d(0, calc(var(--course-mot) * 1%), 0);
+}
+
+/* Ouverture tenue pour jouée (page rechargée plus bas que son début) : le titre est posé, sans rejouer sa montée. */
+.ent--jouee .entete__tete .mot__encre,
+.ent--jouee .entete__accroche-encre {
+	animation: none;
+}

@@ -1,0 +1,71 @@
+/* Les six tuiles d'étape de l'en-tête. Leur place et leur taille viennent de js/entete/places.js ; --ent-echelle
+   ramène leur contenu, dessiné pour une tuile de 28 em, à la taille qu'elles ont, et --ent-cote est leur largeur. Une
+   tuile a deux faces, échangées quand elle est vue par la tranche (js/entete/tuiles.js) : son dos est la tuile d'outil
+   qu'elle remplace, sa face porte son chiffre et son nom. */
+
+.ent-etape {
+	position: absolute;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.ent-etape__dos,
+.ent-etape__face {
+	position: absolute;
+	inset: 0;
+}
+
+.ent-etape__dos {
+	display: grid;
+	place-items: center;
+}
+
+.ent-etape__dos .tuile-outil {
+	--cote: var(--ent-cote);
+	font-size: 1em;
+}
+
+.ent-etape__face {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	justify-items: center;
+	align-items: center;
+	padding: calc(2em * var(--ent-echelle, 1)) 0 calc(3em * var(--ent-echelle, 1));
+}
+
+.ent-etape__fond {
+	position: absolute;
+	inset: 0;
+	border-radius: calc(4em * var(--ent-echelle, 1));
+	border: 1px solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-carte);
+}
+
+.ent-etape__chiffre,
+.ent-etape__cache {
+	position: relative;
+}
+
+.ent-etape__chiffre {
+	font-family: var(--police-cogne);
+	font-size: calc(15em * var(--ent-echelle, 1));
+	line-height: 1;
+	color: var(--accent);
+}
+
+.ent-etape__cache {
+	max-width: 100%;
+	overflow: hidden;
+	padding: 0 0.8em 0.4em;
+}
+
+.ent-etape__nom {
+	display: block;
+	font-family: var(--police-pose);
+	font-size: calc(4.3em * var(--ent-echelle, 1));
+	line-height: 1.1;
+	white-space: nowrap;
+	color: var(--encre);
+	will-change: transform;
+}

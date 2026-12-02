@@ -1,0 +1,83 @@
+/* Étape 3 : les cotes (cotes.js), comme sur un dessin technique : un trait, son repère sur la planche, et l'étiquette
+   qui porte la mesure. En em de la scène. */
+
+.s3-cote__trait {
+	width: 0.24em;
+	margin-left: -0.12em;
+	background: var(--encre-douce);
+	transform-origin: 0.12em 0;
+}
+
+.s3-cote__point {
+	position: absolute;
+	left: -0.6em;
+	top: -0.6em;
+	width: 1.2em;
+	height: 1.2em;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 0.24em var(--papier);
+}
+
+.s3-cote__zone,
+.s3-cote__fourche {
+	position: absolute;
+	border: 0.24em solid var(--encre-douce);
+	border-radius: 0.6em;
+}
+
+.s3-cote__fourche {
+	border-top: 0;
+	border-radius: 0 0 0.5em 0.5em;
+}
+
+.s3-cote__lettres {
+	position: absolute;
+	left: -0.9em;
+	top: -1.6em;
+	display: grid;
+	place-items: center;
+	width: 1.8em;
+	height: 1.45em;
+	border-radius: 0.3em;
+	background: var(--papier);
+	box-shadow: inset 0 0 0 0.03em var(--trait), var(--ombre-pastille);
+	color: var(--accent-sombre);
+	font-family: var(--police-pose);
+	font-size: 3.8em;
+	font-style: italic;
+	line-height: 1;
+	transform: rotate(-5deg);
+}
+
+/* Réduite à un point : ce qu'elle porte déborde autour, également de chaque côté. */
+.s3-cote__etiquette {
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 0;
+	height: 0;
+}
+
+/* La hauteur du badge (1,9 fois 3,4 em) tient dans l'interligne du fichier, où les étiquettes se rangent en colonne :
+   c'est le mot, dans son cache, qui grossit jusqu'à 3,9 em, au-dessus de 12 px sur un téléphone. */
+.s3-cote__etiquette .badge {
+	flex: none;
+	font-size: 3.4em;
+	box-shadow: inset 0 0 0 0.05em var(--trait), var(--ombre-pastille);
+}
+
+.s3-cote__cache {
+	display: block;
+	overflow: hidden;
+	font-size: 1.15em;
+	line-height: 1.5;
+}
+
+.s3-cote__mot {
+	display: block;
+	will-change: transform;
+}

@@ -1,0 +1,68 @@
+/* La tuile d'application et la carte d'un outil (js/pieces/cartes.js). */
+
+/* La tuile d'application : le logo, et le nom dessous. Côté : --cote. */
+.tuile-outil {
+	--cote: 15em;
+	position: relative;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	justify-items: center;
+	align-items: center;
+	width: var(--cote);
+	height: var(--cote);
+	padding: calc(var(--cote) * 0.1) calc(var(--cote) * 0.05) calc(var(--cote) * 0.12);
+	border-radius: calc(var(--cote) * 0.215);
+	border: 1px solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-carte);
+}
+
+.tuile-outil .logo {
+	font-size: calc(var(--cote) * 0.5);
+}
+
+.tuile-outil__nom {
+	max-width: 100%;
+	overflow: hidden;
+	font-family: var(--police-pose);
+	font-size: calc(var(--cote) * 0.2);
+	line-height: 1.05;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--encre);
+}
+
+.tuile-outil--nue {
+	grid-template-rows: minmax(0, 1fr);
+	padding: 0;
+}
+
+.tuile-outil--nue .logo {
+	font-size: calc(var(--cote) * 0.56);
+}
+
+/* La carte d'un outil : logo, nom, badge. Hauteur : 2,6 fois sa taille de police. */
+.carte-outil {
+	display: flex;
+	align-items: center;
+	gap: 0.44em;
+	height: 2.64em;
+	padding: 0 0.52em;
+	border-radius: 0.6em;
+	border: 1px solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+	font-family: var(--police-pose);
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--encre);
+}
+
+.carte-outil .logo {
+	font-size: 1.44em;
+}
+
+.carte-outil .badge {
+	margin-left: auto;
+	font-size: 0.4em;
+}

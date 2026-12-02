@@ -7,7 +7,7 @@ Une skill est un dossier d'instructions qui apprend un savoir-faire à Claude Co
 | Dossier | Contenu | Présent dans ce dépôt |
 |---|---|---|
 | [anti-slop/](anti-slop/SKILL.md) | Évite les tics d'écriture d'IA dans tes textes en français (voix off, légendes), avec un détecteur | oui, licence CC BY-SA 4.0 ([provenance](anti-slop/LICENCE.md)) |
-| [style-video-courte/](style-video-courte/SKILL.md) | Une direction visuelle déjà définie pour que Claude ne sorte pas une vidéo banale. Brouillon à relire | oui |
+| [style-video-courte/](style-video-courte/SKILL.md) | Un style visuel déjà défini, pour que Claude ne sorte pas une vidéo banale : la phrase dite sert de titre, un objet qui a l'air réel remplit la scène, un mouvement part de chaque mot, cinq façons de passer d'un plan à l'autre. Tiré d'une vidéo validée, à adapter à ton propre style | oui |
 | [remotion/](remotion/README.md) | Les bonnes pratiques de Remotion, écrites par l'éditeur | non : marche à suivre pour les installer depuis la source |
 | [melvynx/](melvynx/README.md) | `outliers`, `steal`, `studio-script` : trouver les vidéos qui marchent, mesurer un montage, écrire un script (en anglais, de Melvyn Malherbe) | oui, licence MIT ([LICENSE](melvynx/LICENSE)) |
 | [lemo-opuscar/](lemo-opuscar/README.md) | 99 styles vidéo déjà définis, avec une galerie | non : marche à suivre pour l'installer depuis la source |

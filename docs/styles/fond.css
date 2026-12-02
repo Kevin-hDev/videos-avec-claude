@@ -1,0 +1,36 @@
+/* Le fond de la vidéo : blanc cassé, quadrillage fin qui dérive, lumière qui tombe du haut, bords un peu assombris.
+   Une seule couche fixe sous toute la page ; le moteur ne déplace que son quadrillage, par transform. */
+
+.fond {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	background: var(--fond);
+}
+
+/* Le quadrillage déborde d'un pas de chaque côté : sa dérive, ramenée à un pas, ne découvre jamais le bord. */
+.fond__quadrillage {
+	position: absolute;
+	inset: calc(-1 * var(--pas-fond));
+	background-image:
+		linear-gradient(to right, var(--voile-encre-faible) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--voile-encre-faible) 1px, transparent 1px);
+	background-size: var(--pas-fond) var(--pas-fond);
+	will-change: transform;
+}
+
+.fond__lumiere {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%),
+		radial-gradient(ellipse 85% 75% at 50% 48%, rgba(21, 22, 26, 0) 55%, rgba(21, 22, 26, 0.08) 100%);
+}
+
+main,
+.pied {
+	position: relative;
+	z-index: 1;
+}

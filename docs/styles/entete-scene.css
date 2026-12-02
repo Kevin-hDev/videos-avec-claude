@@ -1,0 +1,101 @@
+/* La scène d'ouverture de la page : son cadre, sa forme, les tuiles d'outils et la place de la carte « le lien ».
+   Ses autres pièces ont chacune leur feuille, reliée juste après celle-ci dans index.html : le champ du commentaire
+   (entete-champ.css), la pastille (entete-pastille.css), les tuiles d'étape (entete-etapes.css), « 6 ÉTAPES »
+   (entete-six.css). La carte elle-même est la pièce commune (carte-lien.css).
+
+   Épinglée, la scène remplit toute la place que l'en-tête lui laisse, sans changer son em (js/plans/echelle.js) :
+   haute sur un téléphone, large sur un grand écran, où la composition s'étale au lieu de rester un carré au milieu du
+   vide. Sa forme est dite ici (--ent-forme), et js/entete/composition.js la lit. */
+
+.entete__scene {
+	/* L'ouverture en CSS, en millisecondes depuis l'arrivée des polices. --ent-lettres est posé dans index.html, à
+	   côté des lettres qu'il compte. */
+	--ent-frappe-depart: 120;
+	--ent-avant-envoi: 90;
+	--ent-avant-bascule: 120;
+	--ent-duree-bascule: 100;
+	--ent-duree-pastille: 520;
+	--ent-envoi: calc(var(--ent-frappe-depart) + var(--ent-lettres) * var(--frappe) + var(--ent-avant-envoi));
+	--ent-bascule: calc(var(--ent-envoi) + var(--ent-avant-bascule));
+	--ent-pastille: calc(var(--ent-bascule) + var(--ent-duree-bascule));
+	--ent-scene-plate: 70; /* à plat, la scène tient dans cette largeur, en part de la hauteur de l'écran */
+	--ent-hauteur-plate: 120; /* à plat, sa hauteur, en em : la composition haute y tient */
+}
+
+/* La forme et la taille des pièces placées par la feuille. Haute par défaut ; large dès que la place de la scène
+   l'est nettement (règle plus bas). */
+.entete__scene > .scene {
+	--ent-forme: haute;
+	--ent-milieu: 18%; /* le champ puis la pastille sont centrés à cette hauteur de la scène */
+	--ent-champ-largeur: 92em;
+	--ent-champ-hauteur: 34em;
+	--ent-champ-texte: 12em;
+	--ent-pastille-largeur: 84em;
+	--ent-pastille-hauteur: 18em;
+	--ent-pastille-texte: 9.6em;
+}
+
+@container (min-aspect-ratio: 3 / 2) {
+	.entete__scene > .scene {
+		--ent-forme: large;
+		--ent-milieu: 15%;
+		--ent-champ-largeur: 140em;
+		--ent-champ-hauteur: 32em;
+		--ent-champ-texte: 15em;
+		--ent-pastille-largeur: 110em;
+		--ent-pastille-texte: 11.4em;
+	}
+}
+
+/* Sans JavaScript, la scène n'aurait que le champ et la pastille, sans la carte ni les outils : elle se retire. */
+html:not(.scripts) .entete__scene {
+	display: none;
+}
+
+/* À plat (« moins de mouvement »), la scène n'est pas épinglée et sa largeur seule fait sa taille : sur un grand écran,
+   le carré serait plus haut que l'écran et la carte passerait sous le bas de la page. */
+html:not(.vivant) .entete__scene {
+	justify-self: center;
+	width: min(100%, calc(var(--ent-scene-plate) * var(--hv)));
+}
+
+html:not(.vivant) .entete__scene > .scene {
+	height: calc(var(--ent-hauteur-plate) * 1em);
+}
+
+.vivant .entete__scene > .scene {
+	width: 100%;
+	height: 100%;
+}
+
+.ent-outils,
+.ent-carte,
+.ent-outil {
+	position: absolute;
+	will-change: transform, opacity;
+}
+
+.ent-outils {
+	inset: 0;
+	will-change: auto;
+}
+
+/* Une tuile d'outil : sa place (son milieu) et son côté viennent de js/entete/decor.js. */
+.ent-outil {
+	width: 0;
+	height: 0;
+}
+
+.ent-outil .tuile-outil {
+	--cote: var(--ent-cote, 14em);
+	position: absolute;
+	left: calc(var(--cote) / -2);
+	top: calc(var(--cote) / -2);
+	font-size: 1em;
+}
+
+/* La place de la carte « le lien » ; sa taille est sa police (js/entete/decor.js), en em de la scène. */
+.ent-carte {
+	opacity: 0;
+	transform-origin: 50% 50%;
+}

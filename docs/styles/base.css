@@ -1,0 +1,236 @@
+/* Le socle de la page : remise à zéro, texte courant, liens, focus, titres à trois voix, boutons. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--fond);
+	color: var(--encre);
+	font-family: var(--police-texte);
+	font-size: var(--taille-texte);
+	line-height: var(--interligne-texte);
+	-webkit-font-smoothing: antialiased;
+	font-synthesis: none; /* aucune graisse ni italique simulée */
+}
+
+/* clip et non hidden : hidden ferait de body un conteneur de défilement et casserait les plans épinglés. */
+@supports (overflow: clip) {
+	body {
+		overflow-x: clip;
+	}
+}
+
+/* L'attribut hidden l'emporte sur tout display posé par une classe : sans cette règle, un groupe du catalogue vidé
+   par un filtre resterait affiché avec son titre et un zéro. */
+[hidden] {
+	display: none !important;
+}
+
+/* Une phrase qui parle de ce que seul JavaScript affiche (les tuiles) ne se montre pas sans lui. */
+html:not(.scripts) .avec-scripts {
+	display: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+svg {
+	display: block;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+}
+
+a {
+	color: var(--accent-sombre);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	color: var(--encre);
+}
+
+/* Le focus au clavier : un anneau orange décollé de l'élément, le même partout, sur le papier comme sur un terminal.
+   Une feuille qui déplace l'anneau sur un autre élément (le rail) reprend ces trois valeurs. */
+:focus-visible {
+	outline: var(--anneau-epaisseur) solid var(--anneau-focus);
+	outline-offset: var(--anneau-ecart);
+	border-radius: 4px;
+}
+
+.masque {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Les seules surfaces sombres de la page sont les fenêtres de terminal : le lien d'évitement est orange. */
+.evitement {
+	position: fixed;
+	left: var(--marge);
+	top: 8px;
+	z-index: 90;
+	padding: 10px 16px;
+	border-radius: var(--rayon-pastille);
+	background: var(--accent);
+	color: var(--encre);
+	box-shadow: var(--ombre-pastille);
+	transform: translateY(-200%);
+}
+
+.evitement:focus {
+	transform: none;
+	color: var(--encre);
+}
+
+/* Les trois voix d'un titre, comme dans la vidéo : mots posés en capitales à empattements, mots qui cognent en Anton,
+   mot fort en italique d'accent, plus grand. */
+.titre {
+	font-family: var(--police-pose);
+	font-size: var(--taille-titre);
+	font-weight: 400;
+	line-height: var(--interligne-titre);
+	letter-spacing: -0.012em;
+	text-transform: uppercase;
+}
+
+.titre--plan {
+	font-size: var(--taille-titre-plan);
+}
+
+.titre .cogne {
+	font-family: var(--police-cogne);
+	letter-spacing: 0;
+	font-size: 0.93em;
+}
+
+.titre em {
+	font-style: italic;
+	font-size: calc(1em * var(--rapport-mot-fort));
+	line-height: 0.9;
+	letter-spacing: -0.01em;
+	text-transform: none;
+	color: var(--accent);
+}
+
+.titre .ligne {
+	display: block;
+}
+
+.detail {
+	font-family: var(--police-detail);
+	font-size: var(--taille-detail);
+	line-height: 1.4;
+	color: var(--encre-douce);
+}
+
+.etiquette {
+	font-family: var(--police-detail);
+	font-size: var(--taille-etiquette);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--encre-douce);
+}
+
+/* Un mot qui monte derrière son cache. La marge du cache laisse passer l'accent d'une capitale et le débord d'une
+   italique ; la marge négative la rend à la mise en page. */
+.mot {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: bottom;
+	padding: 0.14em 0.09em 0.12em;
+	margin: -0.14em -0.09em -0.12em;
+}
+
+.mot__encre {
+	display: inline-block;
+	will-change: transform;
+}
+
+/* Les boutons : une pastille orange pour l'action qui doit ressortir (accent), ou une pastille de papier.
+   Aucune n'est noire : les seules surfaces sombres de la page sont les fenêtres de terminal. */
+.bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	min-height: var(--cible-tactile);
+	padding: 0 1.15em;
+	border-radius: var(--rayon-pastille);
+	font-family: var(--police-detail);
+	font-size: var(--taille-detail);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.bouton--papier {
+	background: var(--papier);
+	color: var(--encre);
+	border: 1px solid var(--papier-bord);
+	box-shadow: var(--ombre-panneau);
+}
+
+.bouton--papier:hover {
+	background: var(--blanc);
+	color: var(--encre);
+}
+
+.bouton--accent {
+	background: var(--accent);
+	color: var(--encre);
+	box-shadow: var(--ombre-pastille);
+}
+
+.bouton--accent:hover {
+	background: var(--accent-clair);
+	color: var(--encre);
+}
+
+.bouton svg {
+	width: 1.15em;
+	height: 1.15em;
+	fill: currentColor;
+	flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

@@ -22,11 +22,11 @@ Trois skills de ce dépôt servent aux étapes 2 à 4 du guide, et elles sont re
 2. Tu recopies le fichier `LICENSE` à côté, par exemple sous le nom `.claude/skills/LICENSE-video-agent-skills`. *Pourquoi : la licence MIT demande de garder sa notice avec chaque copie.*
 3. Tu ouvres une session Claude Code dans le projet et tu vérifies que `/skills` liste les trois skills.
 
-Les autres skills du dépôt (`insta-audit`, `short-editing`, `clips`, `broll`, `publish`, `studio-setup`, `vox`, `codex-images`, `short-translate`, `editing`) ne servent pas à la chaîne de ce guide, qui monte avec Remotion et publie avec Metricool. `outliers` renvoie à `/insta-audit setup` pour brancher Treg : l'étape 1 du guide le fait sans elle. Si tu veux une de ces skills, tu la prends sur la source, tu la lis avant de l'installer (si tu ne lis pas l'anglais, tu demandes à Claude de te la résumer et de te signaler toute commande qui installe un programme, envoie des données ou dépense de l'argent), et tu la recopies à la main. Le README de la source propose aussi `npx skills add` : la copie à la main te laisse lire avant d'installer.
+Les autres skills du dépôt (`insta-audit`, `short-editing`, `clips`, `broll`, `publish`, `studio-setup`, `vox`, `codex-images`, `short-translate`, `editing`) ne servent pas à la chaîne de ce guide, qui monte avec Remotion et publie avec Metricool. `outliers` renvoie à `/insta-audit setup` pour brancher Treg : les étapes 1 et 2 du guide le font sans elle. Si tu veux une de ces skills, tu la prends sur la source, tu la lis avant de l'installer (si tu ne lis pas l'anglais, tu demandes à Claude de te la résumer et de te signaler toute commande qui installe un programme, envoie des données ou dépense de l'argent), et tu la recopies à la main. Le README de la source propose aussi `npx skills add` : la copie à la main te laisse lire avant d'installer.
 
 ## Ce dont elles ont besoin
 
-- **Treg**, branché sur ton compte (étape 1 du guide). `outliers` lit les vidéos des autres comptes par Treg, et chaque lecture se paie sur ton solde.
+- **Treg**, installé à l'étape 1 du guide, puis relié à ton compte TikTok ou Instagram en lecture seule à l'étape 2. `outliers` lit les vidéos des autres comptes par Treg, et chaque lecture se paie sur ton solde.
 - **yt-dlp** et **ffmpeg** (étape 1), pour télécharger et mesurer les vidéos.
 - Elles rangent leur travail dans un dossier `video-agent/` à la racine de ton projet.
 

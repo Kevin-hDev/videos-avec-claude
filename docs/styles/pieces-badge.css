@@ -1,0 +1,96 @@
+/* Le badge et la coche (js/pieces/badge.js). Une scène qui pose un badge lui donne sa taille par font-size ; ailleurs
+   (catalogue, fin de page) il prend --pieces-badge-taille. */
+
+/* 13 px sur téléphone, 15 px à partir de 960 px de large : le seuil de lecture de la page est 12 et 14 px, et la
+   mesure rend un badge un peu plus petit que sa taille de police. */
+:root {
+	--pieces-badge-taille: 0.8125rem;
+}
+
+@media (min-width: 960px) {
+	:root {
+		--pieces-badge-taille: 0.9375rem;
+	}
+}
+
+/* Le badge : une pastille avec son libellé. Sa forme change avec ce qu'il dit, pas seulement sa couleur. */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	height: 1.9em;
+	padding: 0 0.78em;
+	border-radius: var(--rayon-pastille);
+	font-family: var(--police-detail);
+	font-size: var(--pieces-badge-taille);
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.badge--vert {
+	background: var(--vert);
+	color: var(--vert-encre);
+}
+
+.badge--papier {
+	background: var(--papier);
+	color: var(--encre);
+	box-shadow: inset 0 0 0 1px var(--trait);
+}
+
+.badge--encre {
+	background: var(--encre);
+	color: var(--fond);
+}
+
+.badge__forme {
+	flex: none;
+	width: 0.7em;
+	height: 0.7em;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.badge__forme--demi {
+	background: linear-gradient(to right, var(--vert) 50%, transparent 50%);
+	box-shadow: inset 0 0 0 1.5px var(--vert);
+}
+
+.badge__forme--anneau {
+	background: none;
+	box-shadow: inset 0 0 0 2px var(--accent-sombre);
+}
+
+.badge__forme--carre {
+	border-radius: 0.14em;
+}
+
+/* Payant : une pastille aux coins carrés et un carré orange, sans aplat sombre (seuls les terminaux sont sombres). */
+.badge--payant {
+	border-radius: 0.38em;
+}
+
+.badge--payant .badge__forme {
+	background: var(--accent);
+}
+
+/* La coche : un disque vert et son trait. Taille : font-size. */
+.coche {
+	display: block;
+	flex: none;
+	width: 1em;
+	height: 1em;
+}
+
+.coche circle {
+	fill: var(--vert);
+}
+
+.coche path {
+	fill: none;
+	stroke: var(--blanc);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

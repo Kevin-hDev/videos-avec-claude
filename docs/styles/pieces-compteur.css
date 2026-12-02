@@ -1,0 +1,31 @@
+/* Le compteur qui roule (js/moteur/compteur.js) : une fenêtre d'une ligne, et un rouleau de chiffres par colonne. */
+.compteur {
+	display: inline-block;
+	font-variant-numeric: tabular-nums;
+}
+
+.compteur__fenetre {
+	display: inline-flex;
+	height: 1em;
+	overflow: hidden;
+	line-height: 1;
+	vertical-align: baseline;
+}
+
+.compteur__colonne {
+	display: block;
+	height: 1em;
+}
+
+.compteur__rouleau {
+	display: flex;
+	flex-direction: column;
+	will-change: transform;
+}
+
+.compteur__rouleau > span {
+	display: block;
+	height: 1em;
+	line-height: 1;
+	text-align: center;
+}

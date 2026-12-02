@@ -1,0 +1,170 @@
+/* Le champ du commentaire, comme à la fin de la vidéo : un avatar sans visage, deux lignes de nom, le bouton d'envoi,
+   puis « GIVE ME MORE » qui se tape en Anton. Il est dans index.html et joue en CSS (frappe, appui, bascule par la
+   tranche) : il est là dès la première image, avant le moteur et avant les polices. Sa place et sa taille viennent
+   des valeurs de la scène (entete-scene.css). */
+
+.ent-commentaire {
+	position: absolute;
+	left: calc(50% - var(--ent-champ-largeur) / 2);
+	top: calc(var(--ent-milieu) - var(--ent-champ-hauteur) / 2);
+	width: var(--ent-champ-largeur);
+	height: var(--ent-champ-hauteur);
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	padding: 3em 3.4em 1.6em;
+	border-radius: 4.4em;
+	border: 1px solid var(--papier-bord);
+	background: var(--blanc);
+	box-shadow: var(--ombre-carte);
+	transform-origin: 50% 50%;
+	will-change: transform;
+}
+
+html:not(.vivant) .ent-commentaire {
+	display: none;
+}
+
+.ent-commentaire__tete {
+	display: flex;
+	align-items: center;
+	gap: 2.6em;
+	padding-bottom: 2.4em;
+	border-bottom: 1px solid var(--papier-bord);
+}
+
+.ent-commentaire__avatar {
+	flex: none;
+	width: 8.4em;
+	height: 8.4em;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle 1.7em at 50% 38%, var(--discret-carte) 96%, transparent),
+		radial-gradient(3.4em 2.6em at 50% 102%, var(--discret-carte) 96%, transparent),
+		var(--trait);
+}
+
+.ent-commentaire__nom {
+	display: grid;
+	flex: 1;
+	gap: 1.5em;
+}
+
+.ent-commentaire__nom > span {
+	width: 64%;
+	height: 2.2em;
+	border-radius: 1.1em;
+	background: var(--trait);
+}
+
+.ent-commentaire__nom > span + span {
+	width: 40%;
+	background: var(--papier-bord);
+}
+
+.ent-commentaire__envoi {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 8.4em;
+	height: 8.4em;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0.5em 1em var(--voile-encre-fort);
+}
+
+.ent-commentaire__envoi svg {
+	width: 56%;
+	height: 56%;
+	fill: none;
+	stroke: var(--blanc);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ent-commentaire__texte {
+	align-self: center;
+	overflow: hidden;
+	font-family: var(--police-cogne);
+	font-size: var(--ent-champ-texte);
+	line-height: 1.15;
+	white-space: nowrap;
+	color: var(--encre);
+}
+
+/* Une lettre tapée : elle prend sa place d'un coup, et le curseur qui la suit avance d'autant. */
+.ent-commentaire__texte > span {
+	display: inline-block;
+	max-width: 0;
+	overflow: hidden;
+	vertical-align: top;
+	white-space: pre;
+}
+
+.ent-commentaire__texte > .ent-commentaire__barre {
+	width: 0.07em;
+	max-width: none;
+	height: 0.9em;
+	margin: 0.12em 0 0 0.05em;
+	background: var(--accent);
+	animation: ent-clignote 0.9s steps(1) 8;
+}
+
+@keyframes ent-clignote {
+	50% {
+		visibility: hidden;
+	}
+}
+
+@keyframes ent-lettre {
+	from {
+		max-width: 0;
+	}
+
+	to {
+		max-width: 1em;
+	}
+}
+
+@keyframes ent-appui {
+	30% {
+		transform: scale(0.74);
+	}
+}
+
+/* Le champ bascule par la tranche ; arrivé de chant, il n'est plus là, et la pastille part de ce même chant. */
+@keyframes ent-bascule {
+	from {
+		transform: perspective(150em) rotateX(0deg);
+	}
+
+	to {
+		transform: perspective(150em) rotateX(88deg);
+		visibility: hidden;
+	}
+}
+
+.vivant.polices .ent-commentaire__texte > span:not(.ent-commentaire__barre) {
+	animation: ent-lettre 1ms linear both;
+	animation-delay: calc((var(--ent-frappe-depart) + var(--k) * var(--frappe)) * 1ms);
+}
+
+.vivant.polices .ent-commentaire__envoi {
+	animation: ent-appui 240ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+	animation-delay: calc(var(--ent-envoi) * 1ms);
+}
+
+.vivant.polices .ent-commentaire {
+	animation: ent-bascule calc(var(--ent-duree-bascule) * 1ms) cubic-bezier(0.55, 0, 1, 0.45) forwards;
+	animation-delay: calc(var(--ent-bascule) * 1ms);
+}
+
+/* Ouverture tenue pour jouée : le champ a déjà basculé. Le sélecteur reprend « .vivant.polices » pour l'emporter sur
+   celui qui lance l'animation. */
+.ent--jouee .ent-commentaire {
+	visibility: hidden;
+}
+
+.vivant.polices .ent--jouee .ent-commentaire {
+	animation: none;
+}

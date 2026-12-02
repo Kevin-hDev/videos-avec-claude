@@ -1,0 +1,15 @@
+/* Étape 4 : l'onde qui monte de la tranche de la feuille (tranche.js). Une barre fait 1 em de côté ; tranche.js
+   l'étire à la taille de la barre de la piste qu'elle annonce. */
+
+.s4-tranche {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1em;
+	height: 1em;
+	margin: -0.5em 0 0 -0.5em;
+	border-radius: 0.5em;
+	background: var(--accent);
+	opacity: 0;
+	will-change: transform, opacity;
+}

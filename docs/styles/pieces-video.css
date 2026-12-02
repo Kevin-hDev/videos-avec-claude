@@ -1,0 +1,200 @@
+/* La vidéo verticale (js/pieces/video.js) : une carte 9:16 au contenu abstrait. Taille : font-size, la carte fait
+   9 em sur 16. Ses trois compositions ne changent que la place de l'aplat et des traits ; ses variantes (fond, forme
+   de l'image, sous-titres, cœur, lecture, pastille « × N ») viennent après. */
+.video {
+	position: relative;
+	display: block;
+	flex: none;
+	width: 9em;
+	height: 16em;
+	overflow: hidden;
+	border-radius: 1.15em;
+	border: 1px solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-carte);
+}
+
+.video__aplat,
+.video__traits {
+	position: absolute;
+	left: 1em;
+	right: 1em;
+}
+
+.video__aplat {
+	height: 6.2em;
+	border-radius: 0.7em;
+	background: var(--accent);
+}
+
+.video__traits {
+	display: grid;
+	gap: 0.6em;
+}
+
+.video__traits > span {
+	height: 0.6em;
+	border-radius: var(--rayon-pastille);
+	background: var(--trait);
+}
+
+.video__traits > span:nth-child(2) {
+	width: 72%;
+}
+
+.video__traits > span:nth-child(3) {
+	width: 46%;
+}
+
+.video--haut .video__aplat {
+	top: 1.2em;
+}
+
+.video--haut .video__traits {
+	top: 10.4em;
+}
+
+.video--milieu .video__aplat {
+	top: 4.9em;
+}
+
+.video--milieu .video__traits {
+	top: 12.2em;
+}
+
+.video--bas .video__aplat {
+	top: 8.6em;
+}
+
+.video--bas .video__traits {
+	top: 2.2em;
+}
+
+.video__voile {
+	position: absolute;
+	inset: 0;
+	background: var(--fond);
+	opacity: 0;
+}
+
+/* Les fonds. Une vidéo de nuit est sombre comme un terminal : c'est une image, pas une surface de la page. */
+.video--sombre {
+	border-color: var(--carte-sombre-bord);
+	background: linear-gradient(165deg, var(--carte-sombre-bord), var(--carte-sombre));
+}
+
+.video--sombre .video__traits > span {
+	background: var(--discret-carte);
+}
+
+.video--orange {
+	border-color: var(--accent);
+	background: linear-gradient(165deg, var(--accent-clair), var(--accent));
+}
+
+.video--orange .video__aplat,
+.video--orange .video__traits > span {
+	background: var(--blanc);
+}
+
+.video--rose {
+	background: linear-gradient(165deg, var(--blanc), var(--accent-clair));
+}
+
+.video--rose .video__aplat {
+	background: var(--accent-sombre);
+}
+
+.video--rose .video__traits > span {
+	background: var(--blanc);
+}
+
+/* La forme de l'image : un sujet rond au milieu, ou une bande pleine largeur, bord à bord. */
+.video--image-rond .video__aplat {
+	left: 50%;
+	right: auto;
+	width: 5.6em;
+	height: 5.6em;
+	margin-left: -2.8em;
+	border-radius: 50%;
+}
+
+.video--image-plein .video__aplat {
+	left: 0;
+	right: 0;
+	height: 8.4em;
+	border-radius: 0;
+}
+
+.video--image-plein.video--haut .video__aplat {
+	top: 0;
+}
+
+.video--centres .video__traits {
+	justify-items: center;
+}
+
+/* Le cœur, en bas à droite, et le bouton de lecture, au milieu. */
+.video__marque {
+	position: absolute;
+	right: 0.7em;
+	bottom: 0.75em;
+	width: 2.1em;
+	height: 2.1em;
+	overflow: visible;
+}
+
+.video__marque path {
+	fill: var(--accent);
+}
+
+.video--orange .video__marque path,
+.video--rose .video__marque path {
+	fill: var(--blanc);
+}
+
+.video__marque--lecture {
+	left: 50%;
+	top: 50%;
+	right: auto;
+	bottom: auto;
+	width: 2.8em;
+	height: 2.8em;
+	margin: -1.4em 0 0 -1.4em;
+}
+
+.video__marque--lecture circle {
+	fill: var(--blanc);
+	opacity: 0.9;
+}
+
+/* La pastille « × N » des vidéos qui dépassent N fois la médiane de leur compte. Elle se lit sur un téléphone : à
+   2,1 em de la carte, dans une carte de 1,84 em de scène (étape 2), elle passe le seuil de 12 px. */
+.video__fois {
+	position: absolute;
+	left: 0.5em;
+	top: 0.5em;
+	display: flex;
+	align-items: center;
+	gap: 0.08em;
+	height: 1.4em;
+	padding: 0 0.34em 0 0.28em;
+	border-radius: var(--rayon-pastille);
+	background: var(--accent);
+	box-shadow: var(--ombre-pastille);
+	color: var(--blanc);
+	font-family: var(--police-cogne);
+	font-size: 2.1em;
+	line-height: 1;
+}
+
+.video--orange .video__fois {
+	background: var(--blanc);
+	color: var(--accent-sombre);
+}
+
+/* Anton dessine un signe « fois » trop maigre pour se lire en petit : celui de JetBrains Mono, au plus gras. */
+.video__fois-signe {
+	font-family: var(--police-detail);
+	font-weight: 800;
+}

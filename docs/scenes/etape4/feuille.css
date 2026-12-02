@@ -1,0 +1,94 @@
+/* Étape 4 : la feuille du script et la plume qui la tape (feuille.js). */
+
+/* ——— La feuille ——— */
+
+.s4-feuille {
+	perspective: 260em;
+	will-change: transform, opacity;
+}
+
+.s4-feuille__plan,
+.s4-page--dessus {
+	transform-style: preserve-3d;
+}
+
+.s4-feuille__plan {
+	will-change: transform;
+}
+
+.s4-page--dessous {
+	background: var(--papier);
+	box-shadow: inset 0 0 0 0.2em var(--papier-bord), var(--ombre-panneau);
+}
+
+.s4-onglet {
+	position: absolute;
+	left: var(--marge);
+	top: 5.4em;
+}
+
+.s4-onglet > span {
+	padding: 0.34em 0.7em;
+	border-radius: var(--rayon-pastille);
+	background: var(--fond);
+	box-shadow: inset 0 0 0 0.05em var(--trait);
+}
+
+/* Le papier est ligné : chaque ligne du script s'écrit sur sa règle. */
+.s4-regle {
+	position: absolute;
+	left: var(--marge);
+	right: var(--marge);
+	height: 0.3em;
+	margin-top: -0.15em;
+	border-radius: 0.15em;
+	background: var(--trait);
+}
+
+/* Une ligne du script, tapée derrière son cache (feuille.js) ; « top » est le milieu de la ligne. */
+.s4-ligne {
+	position: absolute;
+	left: var(--marge);
+	width: 0;
+	height: 0;
+}
+
+.s4-ligne__cache {
+	position: absolute;
+	left: 0;
+	top: -0.65em;
+	display: block;
+	overflow: hidden;
+	font-family: var(--police-detail);
+	font-size: var(--s4-taille);
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+	color: var(--encre);
+}
+
+.s4-ligne__encre {
+	display: block;
+}
+
+.s4-saisie {
+	width: 0.9em;
+	height: 5.4em;
+	margin: -2.7em 0 0 0.4em;
+	border-radius: 0.45em;
+	background: var(--accent);
+}
+
+.s4-plume {
+	will-change: transform;
+}
+
+/* 10 em : haute de moins que l'écart entre deux lignes du script, elle tient dans la ligne qu'elle tape sans toucher
+   celle du dessus (feuille.js, PLUME). */
+.s4-plume .tuile-outil {
+	--cote: 10em;
+	position: absolute;
+	left: -5em;
+	top: -5em;
+	font-size: 1em;
+}

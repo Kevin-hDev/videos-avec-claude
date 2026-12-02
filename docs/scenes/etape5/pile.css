@@ -1,0 +1,208 @@
+/* Étape 5 : la vidéo en pile de couches (pile.js). */
+
+/* ——— La pile : le cadre et ses feuilles, en volume. Une couche fait 9 em sur 16 dans son plan (3,75 em de la scène). ——— */
+
+.s5-espace {
+	position: absolute;
+	left: 50em;
+	top: 50em;
+	width: 0;
+	height: 0;
+	perspective: 300em;
+}
+
+.s5-pivot {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+.s5-couche {
+	position: absolute;
+	left: -16.875em;
+	top: -30em;
+	width: 33.75em;
+	height: 60em;
+	will-change: transform, opacity;
+}
+
+.s5-couche--feuille {
+	opacity: 0;
+}
+
+.s5-plan {
+	position: absolute;
+	inset: 0;
+	font-size: 3.75em;
+}
+
+/* L'image floue de la vidéo finie, au fond du cadre (pile.js) : les formes des couches à leur place (couches.css),
+   sans aucun mot, sous un flou fixe. Seule son opacité change, à mesure que les couches nettes se posent dessus. */
+.s5-flou {
+	position: absolute;
+	inset: 0;
+	filter: blur(0.3em);
+	will-change: opacity;
+}
+
+.s5-flou > span {
+	position: absolute;
+	display: block;
+}
+
+.s5-flou__titre {
+	left: 0.8em;
+	top: 1.05em;
+	width: 6.2em;
+	height: 1.15em;
+	border-radius: 0.3em;
+	background: var(--encre);
+}
+
+.s5-flou__titre-accent {
+	left: 0.8em;
+	top: 2.75em;
+	width: 4.4em;
+	height: 1.4em;
+	border-radius: 0.5em;
+	background: var(--accent);
+}
+
+.s5-flou__aplat {
+	left: 0.8em;
+	right: 0.8em;
+	top: 5.3em;
+	height: 5.4em;
+	border-radius: 0.7em;
+	background: linear-gradient(172deg, var(--accent) 62%, var(--accent-sombre) 62%);
+}
+
+.s5-flou__astre {
+	left: 2.3em;
+	top: 6.9em;
+	width: 2.5em;
+	height: 2.5em;
+	border-radius: 50%;
+	background: var(--papier);
+}
+
+/* Les trois tuiles de logos : 2,05 em, 0,5 em entre deux (couches.css, .s5-logos). */
+.s5-flou__logos {
+	left: 0.93em;
+	top: 9.7em;
+	width: 7.15em;
+	height: 2.05em;
+	background: repeating-linear-gradient(to right, var(--trait) 0 2.05em, transparent 2.05em 2.55em);
+}
+
+.s5-flou__soustitres {
+	left: 1.04em;
+	top: 12.5em;
+	width: 6.92em;
+	height: 0.66em;
+	border-radius: 0.33em;
+	background: var(--encre);
+}
+
+.s5-flou__egaliseur {
+	left: 2.4em;
+	top: 13.85em;
+	width: 4.2em;
+	height: 1.3em;
+	background: repeating-linear-gradient(to right, var(--encre-douce) 0 0.2em, transparent 0.2em 0.37em);
+}
+
+/* Le dos de papier d'une feuille, plein tant qu'elle n'a pas rejoint la pile. */
+.s5-papier {
+	position: absolute;
+	inset: 0;
+	border-radius: 1.15em;
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+	will-change: opacity;
+}
+
+/* Une feuille transparente, bordée de papier : pas de flou, on voit les couches du dessous à travers. Seul un reflet
+   étroit la traverse en biais. */
+.s5-verre {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 1.15em;
+	border: 0.07em solid var(--papier-bord);
+	box-shadow: var(--ombre-panneau);
+}
+
+.s5-verre::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(118deg, transparent 52%, var(--blanc) 55%, transparent 58%), linear-gradient(315deg, var(--blanc), transparent 16%);
+	opacity: 0.45;
+}
+
+/* L'onglet pend sous sa feuille ; sa place le long du bord vient de pile.js (ONGLET) : en éventail, chacun à la sienne,
+   ils ne se recouvrent pas. */
+.s5-onglet {
+	position: absolute;
+	top: 100%;
+	display: grid;
+	place-items: center;
+	width: 1.45em;
+	height: 1.75em;
+	border-radius: 0 0 0.5em 0.5em;
+	background: var(--accent);
+	box-shadow: var(--ombre-pastille);
+	font-family: var(--police-cogne);
+	line-height: 1;
+	color: var(--encre);
+	transform: scale(0);
+	transform-origin: 50% 0;
+	will-change: transform;
+}
+
+/* 1,08 em : le chiffre garde 12 px sur un téléphone de 360 tant que la pile est écartée ; resserrée, les onglets
+   rentrent sous leur feuille. */
+.s5-onglet > span {
+	font-size: 1.08em;
+}
+
+.s5-format {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 100%;
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	margin-bottom: 0.4em;
+	font-family: var(--police-detail);
+	font-size: 1.4em; /* 12 px sur un téléphone de 360 quand la pile attend, réduite à 0,72, pendant qu'on tape */
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--encre-douce);
+}
+
+.s5-format::before,
+.s5-format::after {
+	content: '';
+	flex: 1;
+	height: 0.08em;
+	background: var(--encre-douce);
+}
+
+.s5-ombre {
+	position: absolute;
+	left: -14em;
+	top: 25em;
+	width: 38em;
+	height: 9em;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--voile-encre-fort), transparent);
+	will-change: transform;
+}

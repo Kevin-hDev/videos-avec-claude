@@ -1,0 +1,75 @@
+/* Étape 5 : le terminal du rendu, le fichier et la coche (rendu.js, scene.js). */
+
+/* ——— Le rendu ——— */
+
+.s5-terminal {
+	position: absolute;
+	left: 4em;
+	top: 46.4em;
+	width: 92em;
+	/* Son axe de bascule est celui de la table, pour que l'une devienne l'autre sans saut. */
+	transform-origin: 50% 33.6em;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+/* Le recul se fait depuis le coin haut gauche (scene.js, RECUL). */
+.s5-terminal__recul {
+	position: relative;
+	transform-origin: 0 0;
+	will-change: transform;
+}
+
+/* 4,5 em : la commande se lit à 16 px sur un téléphone de 390 de large. */
+.s5-terminal__taille {
+	font-size: 4.5em;
+}
+
+/* Le fichier est posé sur la barre du terminal, après les trois feux, et dépasse un peu de son bord haut. 4,4 em : il se
+   lit encore à 12 px quand le terminal a reculé. */
+.s5-fichier {
+	position: absolute;
+	left: 22em;
+	top: -1.4em;
+	display: flex;
+	border-radius: var(--rayon-pastille);
+	box-shadow: var(--ombre-pastille);
+	opacity: 0;
+	transform-origin: 30% 50%;
+	will-change: transform, opacity;
+}
+
+.s5-fichier .badge {
+	font-size: 4.4em;
+}
+
+.s5-fichier__cache,
+.s5-fichier__plein {
+	position: absolute;
+	inset: 0;
+}
+
+.s5-fichier__plein {
+	display: flex;
+}
+
+.s5-fichier__cache {
+	overflow: hidden;
+	border-radius: var(--rayon-pastille);
+}
+
+/* La coche, sur le coin bas droit de la vidéo rendue (scene.js, RENDUE). */
+.s5-coche {
+	position: absolute;
+	left: 87em;
+	top: 50em;
+	border-radius: 50%;
+	box-shadow: var(--ombre-pastille);
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s5-coche__taille {
+	display: block;
+	font-size: 9.5em;
+}

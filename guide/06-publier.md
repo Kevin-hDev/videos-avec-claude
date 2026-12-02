@@ -2,7 +2,7 @@
 
 Tu relies Claude Code à Metricool, un service de programmation de publications. Tu y connectes ton compte Instagram et ton compte TikTok, puis Claude programme la vidéo à l'heure que tu choisis.
 
-**L'offre gratuite de Metricool**, au 1er décembre 2026 (page des prix) : une marque, 20 publications programmées par mois, tous les réseaux sauf LinkedIn et Twitter, et le « Metricool MCP » compris. L'aide de Metricool précise que le branchement à Claude marche avec toutes les offres, gratuite comprise. Côté Claude, il faut un abonnement qui comprend Claude Code (voir [outils.md](outils.md)).
+**L'offre gratuite de Metricool**, au 1er décembre 2026 (page des prix) : une marque, 20 publications programmées par mois, tous les réseaux sauf LinkedIn et Twitter, et le « Metricool MCP » compris. L'aide de Metricool précise que le branchement à Claude marche avec toutes les offres, gratuite comprise. Côté Claude, il faut un abonnement qui comprend Claude Code. Les prix des deux sont dans [outils.md](outils.md), qui fait foi.
 
 Publier ne se reprend pas : tu relis chaque publication avant de dire oui.
 
@@ -62,4 +62,4 @@ Juste après la programmation, tu dis à Claude :
 
 Une fois l'heure prévue passée, tu regardes la vidéo sur Instagram et sur TikTok, au format vertical, avec sa légende. Sur la chaîne d'origine, la vidéo est sortie cinq à sept minutes après l'heure programmée.
 
-C'est la dernière étape. Retour au [sommaire](../README.md).
+C'est la dernière étape de la vidéo. Si ta vidéo finit par « Commente … si tu veux le lien », la page suivante explique comment ce lien part tout seul : [envoyer le lien à ceux qui commentent](07-envoyer-le-lien.md). Retour au [sommaire](../README.md).

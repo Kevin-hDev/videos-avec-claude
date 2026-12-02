@@ -1,0 +1,75 @@
+/* Le portail du catalogue : le titre, trois nombres tirés du fichier, et le mur des outils (js/etapes/portail.js). Les
+   tailles de texte sont celles du catalogue (catalogue.css). */
+
+.portail__phrase {
+	max-width: 30ch;
+	font-family: var(--police-pose);
+	font-size: var(--taille-phrase);
+	line-height: 1.2;
+	color: var(--encre-douce);
+}
+
+.portail__comptes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 26px;
+	margin: 4px 0 0;
+}
+
+.portail__compte {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.portail__compte dd {
+	margin: 0;
+	font-family: var(--police-cogne);
+	font-size: clamp(2.4rem, 9vw, 3.6rem);
+	line-height: 1;
+	color: var(--encre);
+}
+
+.portail__compte dt {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-detail);
+	font-weight: 600;
+	color: var(--encre-douce);
+}
+
+/* ——— Le mur des outils, en em de la scène (carré de 100) ; places et côté dans js/etapes/portail.js ———
+   La case est tenue par js/catalogue/passage.js (la tuile part vers sa carte), son encre par le portail (l'onde et la
+   respiration). */
+
+.sp-mur {
+	position: absolute;
+	inset: 0;
+}
+
+.sp-case {
+	position: absolute;
+	width: 11em;
+	height: 11em;
+	will-change: transform;
+}
+
+.sp-encre {
+	will-change: transform;
+}
+
+.sp-encre .tuile-outil {
+	--cote: 11em;
+	font-size: 1em;
+}
+
+/* Sur un téléphone, le cadre de la scène va d'un bord de l'écran à l'autre. Il ne rogne rien : les tuiles en partent
+   vers la liste, en dessous. */
+.plan--portail .plan__scene {
+	margin: 0 calc(-1 * var(--marge));
+}
+
+@media (min-width: 960px) {
+	.plan--portail .plan__scene {
+		margin: 0;
+	}
+}

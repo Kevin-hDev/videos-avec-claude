@@ -1,0 +1,85 @@
+/* La pastille « GIVE ME MORE » de la vidéo : un bouton épais, sa tranche plus sombre dessous. Elle est dans index.html,
+   attend la bascule du champ (entete-champ.css) et se redresse de ce même chant, au même endroit. Sa place et sa
+   taille viennent des valeurs de la scène (entete-scene.css). */
+
+.ent-pastille {
+	position: absolute;
+	left: calc(50% - var(--ent-pastille-largeur) / 2);
+	top: calc(var(--ent-milieu) - var(--ent-pastille-hauteur) / 2);
+	width: var(--ent-pastille-largeur);
+	height: var(--ent-pastille-hauteur);
+	display: grid;
+	align-items: center;
+	transform-origin: 50% 50%;
+	will-change: transform, opacity;
+}
+
+.ent-pastille__corps {
+	display: grid;
+	place-items: center;
+	height: calc(var(--ent-pastille-hauteur) - 2em);
+	border-radius: 999em;
+	background: linear-gradient(to bottom, var(--accent-clair), var(--accent) 46%);
+	box-shadow: 0 1.9em 0 var(--accent-sombre), 0 3.4em 3.4em var(--voile-encre-fort);
+	color: var(--blanc);
+	white-space: nowrap;
+	transform-origin: 50% 50%;
+}
+
+.vivant .ent-pastille__corps {
+	visibility: hidden;
+}
+
+.ent--jouee .ent-pastille__corps {
+	visibility: visible;
+}
+
+.ent-pastille__corps > span {
+	font-family: var(--police-cogne);
+	font-size: var(--ent-pastille-texte);
+	line-height: 1;
+	text-shadow: 0 0.04em 0.06em var(--voile-encre-fort);
+}
+
+/* La pastille se redresse avec le rebond d'un ressort (celui de la vidéo, « claque »), relevé image par image. */
+@keyframes ent-pastille {
+	0% {
+		transform: perspective(150em) rotateX(-88deg);
+		visibility: hidden;
+	}
+
+	1% {
+		visibility: visible;
+	}
+
+	30% {
+		transform: perspective(150em) rotateX(13deg);
+	}
+
+	50% {
+		transform: perspective(150em) rotateX(-6deg);
+	}
+
+	68% {
+		transform: perspective(150em) rotateX(2.5deg);
+	}
+
+	84% {
+		transform: perspective(150em) rotateX(-1deg);
+	}
+
+	100% {
+		transform: perspective(150em) rotateX(0deg);
+		visibility: visible;
+	}
+}
+
+.vivant.polices .ent-pastille__corps {
+	animation: ent-pastille calc(var(--ent-duree-pastille) * 1ms) linear both;
+	animation-delay: calc(var(--ent-pastille) * 1ms);
+}
+
+/* Ouverture tenue pour jouée : la pastille est posée, sans rejouer son redressement. */
+.vivant.polices .ent--jouee .ent-pastille__corps {
+	animation: none;
+}

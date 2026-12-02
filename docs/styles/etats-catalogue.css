@@ -1,0 +1,110 @@
+/* Les états de la zone du catalogue autres que la liste : l'attente (js/catalogue/attente.js), la liste vide, l'erreur,
+   le fichier abîmé, et « aucun outil ne correspond » (js/catalogue/objets.js). Chacun est un objet posé sur le fond de
+   la page, sa phrase et le moyen d'en sortir : aucune boîte blanche autour. Tailles de texte : catalogue.css. */
+
+:root {
+	--etats-objet: 168px; /* largeur de l'objet d'un état */
+	--etats-tuile: 56px; /* côté le plus grand d'une tuile de l'attente */
+	--etats-ecart: 10px; /* entre deux tuiles de l'attente */
+}
+
+@media (min-width: 960px) {
+	:root {
+		--etats-objet: 216px;
+		--etats-tuile: 72px;
+		--etats-ecart: 14px;
+	}
+}
+
+.catalogue__panneau {
+	display: grid;
+	justify-items: center;
+	gap: 14px;
+	padding: 24px 0 40px;
+	text-align: center;
+}
+
+.catalogue__message {
+	max-width: 26ch;
+	font-family: var(--police-pose);
+	font-size: var(--taille-phrase);
+	line-height: 1.15;
+	color: var(--encre);
+}
+
+.catalogue__suite {
+	max-width: 36ch;
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-texte);
+	line-height: 1.3;
+	color: var(--encre-douce);
+}
+
+/* Sans JavaScript, la zone ne garde que le lien vers le tableau du guide. */
+.catalogue__sans-script {
+	max-width: 40ch;
+	padding: 8px 0 32px;
+	font-size: var(--catalogue-texte);
+	line-height: 1.3;
+}
+
+.catalogue__action {
+	margin-top: 4px;
+}
+
+/* overflow visible : l'ombre au sol et les étincelles dépassent un peu du dessin. */
+.etat-objet {
+	display: block;
+	width: var(--etats-objet);
+	height: auto;
+	overflow: visible;
+}
+
+/* ——— L'attente : des tuiles qui se retournent une à une ——— */
+
+.attente__rangee {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, var(--etats-tuile)));
+	justify-content: center;
+	gap: var(--etats-ecart);
+	width: 100%;
+	padding: 8px 0 6px;
+}
+
+/* preserve-3d : chaque face garde sa profondeur, et la face retournée cache l'autre (backface-visibility). */
+.attente__tuile {
+	position: relative;
+	aspect-ratio: 1;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+.attente__dos,
+.attente__face {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	border-radius: var(--rayon-tuile);
+	border: 1px solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-pastille);
+	backface-visibility: hidden;
+}
+
+.attente__face {
+	transform: rotateY(180deg);
+}
+
+.attente__face .logo {
+	width: 60%;
+	height: 60%;
+}
+
+.attente__creux {
+	width: 44%;
+	height: 44%;
+	border-radius: 30%;
+	background: var(--fond);
+	box-shadow: var(--ombre-creux);
+}

@@ -1,0 +1,151 @@
+/* Étape 5 : la table de montage (table.js). */
+
+/* ——— La table de montage ——— */
+
+.s5-table {
+	position: absolute;
+	left: 4em;
+	top: 62em;
+	display: grid;
+	grid-template-rows: 3.2em repeat(3, minmax(0, 1fr));
+	gap: 1.3em;
+	width: 92em;
+	height: 36em;
+	padding: 1.8em 2.4em 2.6em;
+	border-radius: 3em;
+	border: 0.15em solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-panneau);
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+/* 23 em : la place du nom de piste le plus long, « bruitages ». */
+.s5-regle,
+.s5-piste__couloir {
+	margin-left: 23em;
+}
+
+/* La règle : une graduation, sans nombre. */
+.s5-regle {
+	background: repeating-linear-gradient(to right, var(--trait) 0, var(--trait) 0.25em, transparent 0.25em, transparent 4.19em) 0 100% / 100% 45% no-repeat;
+}
+
+.s5-piste {
+	position: relative;
+	display: grid;
+	align-items: center;
+}
+
+/* 3,9 em : 12,5 px sur un téléphone de 360, la caméra au plus loin (scene.js, 0,975). */
+.s5-piste__nom {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	margin-top: -0.5em;
+	font-family: var(--police-detail);
+	font-size: 3.9em;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--encre-douce);
+}
+
+.s5-piste__couloir {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 1.2em;
+	background: var(--voile-encre-faible);
+}
+
+.s5-piste__couloir--marques {
+	overflow: visible;
+}
+
+.s5-trace {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.s5-trace rect {
+	fill: var(--trait);
+}
+
+.s5-trace--lue rect {
+	fill: var(--accent);
+}
+
+.s5-piste__cache,
+.s5-piste__lue {
+	position: absolute;
+	inset: 0;
+}
+
+.s5-piste__cache {
+	overflow: hidden;
+}
+
+.s5-marque {
+	position: absolute;
+	top: 50%;
+	width: 2.4em;
+	height: 2.4em;
+	margin: -1.2em 0 0 -1.2em;
+	overflow: hidden;
+	border-radius: 0.5em;
+	background: var(--trait);
+	transform: rotate(45deg);
+}
+
+.s5-marque__plein {
+	position: absolute;
+	inset: 0;
+	background: var(--accent);
+	transform: scale(0);
+}
+
+/* La tête de lecture court sur les couloirs : large comme eux, son trait à son bord gauche. Décalée de toute sa
+   largeur en fin de lecture, sa boîte dépasse de la scène et élargissait la page : la glissière la coupe, avec la marge
+   qu'il faut à la pastille du haut (1,5 em de chaque côté, 0,6 em au-dessus). */
+.s5-lecture {
+	position: absolute;
+	left: 23.9em;
+	right: 0.9em;
+	top: 2em;
+	bottom: 1.8em;
+	overflow: hidden;
+}
+
+.s5-tete {
+	position: absolute;
+	left: 1.5em;
+	right: 1.5em;
+	top: 0.6em;
+	bottom: 0;
+	will-change: transform;
+}
+
+.s5-tete::before {
+	content: '';
+	position: absolute;
+	left: -0.3em;
+	top: 0;
+	bottom: 0;
+	width: 0.6em;
+	border-radius: 0.3em;
+	background: var(--encre);
+}
+
+.s5-tete::after {
+	content: '';
+	position: absolute;
+	left: -1.5em;
+	top: -0.6em;
+	width: 3em;
+	height: 2.6em;
+	border-radius: 0.6em 0.6em 1.5em 1.5em;
+	background: var(--encre);
+	box-shadow: var(--ombre-pastille);
+}

@@ -1,6 +1,6 @@
 # Étape 4 : écrire le script et faire la voix
 
-Tu trouves une idée, tu écris le script avec Claude, puis tu fabriques la voix off de l'une de ces trois façons : ta propre voix enregistrée, ElevenLabs (payant, en ligne), ou VoiceStudio (gratuit, sur ton ordinateur).
+Tu trouves une idée, tu écris le script avec Claude, puis tu fabriques la voix off de l'une de ces trois façons : ta propre voix enregistrée, ElevenLabs (en ligne, gratuit dans une limite, puis payant), ou VoiceStudio (gratuit, sur ton ordinateur).
 
 ## 1. L'idée
 
@@ -29,6 +29,8 @@ ElevenLabs fabrique une voix de synthèse très naturelle, et peut cloner la tie
 - l'offre gratuite donne 10 000 crédits par mois ; sa liste ne mentionne ni licence commerciale ni clonage de voix ;
 - l'offre Starter, à 6 $ par mois, ajoute la licence commerciale et le clonage instantané ;
 - l'offre Creator, à 22 $ par mois, donne 121 000 crédits et ajoute le clonage professionnel.
+
+Ces montants changent : le tableau de [outils.md](outils.md) fait foi, avec la date de sa dernière vérification.
 
 Chaque génération se paie en crédits. Repère tiré de la chaîne d'origine, le 1er décembre 2026 : un texte d'environ 2 100 caractères, avec le modèle `eleven_v4`, a coûté 2 051 crédits.
 

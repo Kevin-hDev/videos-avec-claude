@@ -1,0 +1,192 @@
+/* Seule autorité sur les couleurs, les tailles, les durées et les ressorts de la page. Les feuilles de style les lisent
+   par var(), le JavaScript par js/valeurs.js : aucun de ces nombres n'est écrit ailleurs. Les couleurs, les ressorts et
+   le flottement sont ceux de la vidéo « de A à Z » ; les tailles sont ramenées d'une image de 1080 px à un téléphone. */
+
+:root {
+	color-scheme: light;
+
+	/* Couleurs */
+	--fond: #F2F0EA;
+	--encre: #15161A;
+	--encre-douce: #3A3B43;
+	--trait: #D9D5CB;
+	--blanc: #FFFFFF;
+	--papier: #FFFDF8;
+	--papier-bord: #E7E2D6;
+	--accent: #D97757;
+	--accent-clair: #E6A792; /* accent + 35 % de blanc */
+	--accent-sombre: #9E5A45; /* accent + 30 % d'encre : le seul accent assez contrasté pour du texte courant */
+	--vert: #12B76A; /* en aplat seulement, jamais en texte sur le fond clair */
+	--vert-encre: #06301D; /* le texte posé sur un aplat vert : le blanc n'y atteint pas le contraste demandé en petit corps */
+	--carte-sombre: #26272E;
+	--carte-sombre-bord: #3A3B43;
+	--texte-carte: #F5F5F7;
+	--discret-carte: #A4A5AF;
+	/* Le cadenas géant du volet vers le catalogue : un corps de papier en relief comme les tuiles, une anse d'acier. */
+	--papier-ombre: #E2DCCE; /* le bas du corps du cadenas, dans l'ombre : entre --papier-bord et --trait */
+	--vert-clair: #3DD68C;
+	--vert-sombre: #0A8A4F;
+	--acier-clair: #E9EAEE;
+	--acier: #A7A9B2;
+	--acier-sombre: #5B5D67;
+	--reflet: rgba(255, 255, 255, 0.36);
+	--feu-rouge: #FF5F57;
+	--feu-orange: #FEBC2E;
+	--feu-vert: #28C840;
+	/* Le carton : accent + 45 % du bord de papier, puis assombri ou éclairci par face, comme dans la vidéo. */
+	--carton-face: #DFA790;
+	--carton-flanc: #C3937F;
+	--carton-dedans: #A27C6D;
+	--carton-fond: #86675C;
+	--carton-rabat-dedans: #B78A78;
+	--carton-rabat-dessus: #E4B3A0;
+	--carton-tampon: #9E796A;
+
+	--voile-encre-faible: rgba(21, 22, 26, 0.045);
+	--voile-encre: rgba(21, 22, 26, 0.08);
+	--voile-encre-fort: rgba(21, 22, 26, 0.16);
+	/* L'anneau du focus au clavier, partout : orange, décollé de l'élément, jamais un cadre noir. */
+	--anneau-focus: var(--accent);
+	--anneau-epaisseur: 3px;
+	--anneau-ecart: 3px;
+
+	/* Matière : une couche serrée pose l'objet, les couches larges le décollent. */
+	--ombre-carte: 0 1px 2px rgba(21, 22, 26, 0.12), 0 6px 12px rgba(21, 22, 26, 0.13), 0 16px 30px rgba(21, 22, 26, 0.14), 0 30px 54px rgba(21, 22, 26, 0.1);
+	--ombre-panneau: 0 1px 2px rgba(21, 22, 26, 0.08), 0 5px 12px rgba(21, 22, 26, 0.09), 0 14px 28px rgba(21, 22, 26, 0.1);
+	--ombre-pastille: 0 1px 2px rgba(21, 22, 26, 0.18), 0 5px 11px rgba(21, 22, 26, 0.18);
+	--ombre-creux: inset 0 2px 3px rgba(21, 22, 26, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+	/* Le cadenas géant : une ombre serrée qui le pose, une large qui le décolle, comme --ombre-carte. */
+	--filtre-cadenas-geant: drop-shadow(0 calc(0.5 * var(--hv)) calc(0.8 * var(--hv)) rgba(21, 22, 26, 0.16)) drop-shadow(0 calc(2.6 * var(--hv)) calc(3.6 * var(--hv)) rgba(21, 22, 26, 0.2));
+
+	/* Polices : les trois de la vidéo, et aucune de l'ordinateur (décision du 02/12). Le texte courant prend la voix
+	   posée ; les noms de repli ne servent que le temps que les fichiers arrivent. */
+	--police-pose: 'Instrument Serif', 'Times New Roman', serif;
+	--police-cogne: 'Anton', 'Arial Narrow', Impact, sans-serif;
+	--police-detail: 'JetBrains Mono', ui-monospace, Consolas, 'Courier New', monospace;
+	--police-texte: var(--police-pose);
+
+	/* Aucun texte à lire sous 12 px sur un téléphone ni sous 14 px sur grand écran (décision du 02/12) : les tailles
+	   de détail et d'étiquette remontent à 960 px de large (plus bas). */
+	--taille-texte: 1rem;
+	--taille-detail: 0.8125rem;
+	--taille-etiquette: 0.75rem;
+	--taille-marque: 0.8125rem; /* le nom du dépôt, au-dessus du rail */
+	--taille-lien-etape: 0.75rem; /* la ligne des liens sous une scène : à 12 px, les deux liens tiennent sur une ligne dès 390 px de large */
+	--taille-titre: clamp(2.35rem, 11.4vw, 5.25rem);
+	--taille-titre-plan: clamp(2.1rem, 10.2vw, 4.75rem);
+	--taille-phrase: clamp(1.3rem, 1.05rem + 0.75vw, 1.7rem); /* la phrase d'une étape, en Instrument Serif : sous 20 px elle se lit mal */
+	--rapport-mot-fort: 1.26; /* le mot fort, en italique d'accent, est plus grand que les mots posés */
+	--interligne-titre: 0.98;
+	--interligne-texte: 1.5;
+
+	/* Mise en page */
+	--marge: clamp(16px, 4.2vw, 56px);
+	--largeur-max: 1240px;
+	--rail-hauteur: 58px;
+	--rail-segment: 22px;
+	--rayon-carte: 18px;
+	--rayon-tuile: 14px;
+	--rayon-segment: 6px;
+	--rayon-pastille: 999px;
+	--cible-tactile: 44px;
+	--cible-souris: 32px; /* une rangée de liens à la souris : assez haute pour se viser, sans espacer les rangées */
+	--pas-fond: 24px;
+	--scene-largeur: 100; /* une scène se dessine en em : un carré de 100 em de côté */
+	--scene-hauteur: 100;
+	--u: min(calc((100vw - 2 * var(--marge)) / 100), 5.6px); /* repli sans JavaScript ; le moteur pose la valeur exacte par scène */
+	--scene-u-max: 10; /* pixels : l'em le plus grand d'une scène, pour qu'un écran géant ne l'agrandisse pas sans fin */
+	/* Sur grand écran, une étape se lit de haut en bas comme la vidéo : titre, scène, phrase, liens. La scène prend
+	   toute la hauteur que laissent les trois lignes de texte : à 1440 × 900, son em ne descend pas sous 5,8 px. */
+	--taille-titre-etape: clamp(3rem, min(5.2vw, 8.6 * var(--hv)), 5.5rem); /* sur une ligne : « 6 : LA PUBLICATION programmée », 12,6 fois cette taille, tient dès 960 px */
+	--taille-phrase-etape: 1.25rem; /* la phrase sous la scène, sur une ligne */
+	--taille-lien-etape-large: 0.9375rem;
+	--ecart-etape: 10px; /* entre le titre, la scène, la phrase et les liens */
+	--scene-plat-max: 720px; /* à plat (moins de mouvement), la largeur du cadre d'une scène : son em vaut 7,2 px */
+
+	/* Défilement : longueurs en centièmes de la hauteur visible. */
+	--volet: 80; /* course du chiffre géant entre deux plans */
+	--duree-entete: 140;
+	--duree-etape: 150;
+	--duree-portail: 55;
+	--repos-etape: 0.14; /* où mène l'ancre d'un plan : à cette part de sa durée, plan posé et scène à peine commencée */
+	--repos-portail: 0.45;
+	--taille-volet: 0.84; /* taille de police du chiffre géant, en part de la hauteur visible */
+	--capitale-cogne: 0.73; /* hauteur d'une capitale d'Anton, en part de sa taille de police */
+	--centre-cogne: 0.558; /* où tombe le milieu d'une capitale d'Anton dans sa ligne d'interligne 1 */
+	/* Sur un écran plus large que haut, le volet file de droite à gauche et couvre toute la hauteur : la couture,
+	   verticale, reste sous lui d'un bord à l'autre. Plus haut que large, il monte, à la taille de --taille-volet. */
+	--volet-couverture: 1.1; /* hauteur d'encre du chiffre qui file, en part de la hauteur visible */
+	--volet-etirement: 0.16; /* étirement du chiffre lancé à pleine vitesse, en part de sa longueur */
+	--volet-traine-max: 0.9; /* longueur maximale de la traîne, en part du chiffre */
+	--volet-lissage: 45; /* millisecondes : la vitesse du volet est lissée sur ce temps, une image sans défilement ne la fait pas tomber */
+	--volet-flou-bord: 0.014; /* flou fixe de la copie qui adoucit les bords, en part de la taille de police */
+	--volet-flou-traine: 0.032; /* flou fixe de la traîne, en part de la taille de police */
+	--cadenas-geant-couverture: 1.06; /* le cadenas qui file : hauteur, en part de la hauteur visible */
+	--cadenas-geant-largeur: 1.04; /* le cadenas qui monte : largeur, en part de la largeur visible */
+	--cadenas-levee: 5; /* unités du dessin (grille de 30 × 38) : l'anse sort du corps de cette hauteur en s'ouvrant */
+	--cadenas-tour: 0.4; /* l'anse tourne autour de sa longue branche : largeur apparente qu'elle garde à la fin du tour */
+	--cadenas-attarde: 0.9; /* de 0 à 1 : combien le cadenas ralentit au milieu de sa course, le temps de s'ouvrir */
+	--attente-arret: 250; /* millisecondes sans défilement au milieu d'un passage avant que la page glisse jusqu'à un plan posé */
+	--duree-glissement: 560; /* millisecondes : ce glissement, départ et arrivée en douceur */
+	--seuil-brille: 0.9; /* part de l'étape 6 à partir de laquelle le cadenas du rail brille, prêt à s'ouvrir */
+	--brille-periode: 1.3; /* secondes : le battement du cadenas du rail qui brille */
+	--brille-rayon: 9; /* pixels : son halo au plus fort */
+
+	/* Mouvement : durées en millisecondes ; ressorts « amortissement raideur masse », ceux de la vidéo. */
+	--duree-mot: 130;
+	--course-mot: 132; /* d'où monte un mot, en % de sa hauteur : assez pour que l'accent d'une capitale reste sous le cache */
+	--ecart-mots: 62;
+	--duree-bloc: 260;
+	--cadence-claque: 55;
+	--frappe: 42;
+	--ressort-elan: 12 190 0.8;
+	--ressort-claque: 9 320 0.7;
+	--ressort-retour: 14 160 0.9;
+	--ressort-pose: 22 210 0.9; /* un déplacement sans dépassement : le réagencement d'une grille */
+	--flottement-amplitude: 4;
+	--flottement-periodes: 3.23 5.03; /* secondes : 97 et 151 images de la vidéo */
+	--derive-fond: 1.4 2.8; /* pixels par seconde, en x et en y */
+	--traine-volet: 2.4; /* longueur de la traîne du chiffre géant, en images de son déplacement */
+	--duree-compteur: 900;
+	--duree-valide: 270;
+	--attente-polices: 900; /* au-delà, le titre monte avec la police qu'il a */
+	--attente-moteur: 20000; /* dernier recours : au-delà, sans moteur, la page revient à plat (voir index.html) */
+	--depart-titre: 60; /* le titre part juste après la première image */
+}
+
+/* Un centième de la hauteur visible. svh ne change pas quand les barres du navigateur d'Instagram se replient : la
+   mise en page ne saute pas. vh sert de repli aux navigateurs qui ne connaissent pas svh. */
+:root {
+	--hv: 1vh;
+}
+
+@supports (height: 1svh) {
+	:root {
+		--hv: 1svh;
+	}
+}
+
+@media (min-width: 720px) {
+	:root {
+		--rail-hauteur: 66px;
+		--rail-segment: 26px;
+		--rayon-carte: 22px;
+		--rayon-tuile: 16px;
+		--pas-fond: 30px;
+		--taille-texte: 1.0625rem;
+		--flottement-amplitude: 5;
+	}
+}
+
+/* L'en-tête et le portail restent sur deux colonnes, où le texte n'a que 40 % de la largeur : la taille du titre en est
+   tirée, pour que sa ligne la plus longue (« COURTES, MONTÉES », 6,8 fois la taille de police) tienne sans se couper.
+   Les étapes ont leur propre taille (--taille-titre-etape). */
+@media (min-width: 960px) {
+	:root {
+		--taille-titre: clamp(3.2rem, 5.6vw, 4.75rem);
+		--taille-titre-plan: clamp(3rem, 5.5vw, 4.7rem);
+		--taille-detail: 0.875rem;
+		--taille-etiquette: 0.875rem;
+		--taille-marque: 0.9375rem;
+	}
+}

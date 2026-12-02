@@ -1,0 +1,42 @@
+/* « 6 ÉTAPES » : posé par-dessus le plateau de l'en-tête, hors de son flux, en deux pièces (le chiffre qui roule, le
+   mot) dont js/entete/texte.js donne la place et la taille. Chaque pièce est le cache d'où son encre monte. Au-dessus
+   des tuiles : si l'une passait près de lui, le texte resterait lisible.
+
+   Pas de « will-change » sur les pièces ni sur leur encre : leur échelle change d'un facteur quatre, et une couche
+   figée à sa première échelle rendrait le 6 géant flou. Sans lui, le navigateur redessine le texte à chaque taille. */
+
+/* Sa marge intérieure borne le dessin final : tout l'écran moins la marge de la page, plus large que le titre sur un
+   très grand écran, où le titre s'arrête à --largeur-max et laissait « 6 ÉTAPES » sur un quart de l'écran à 1920.
+   js/entete/texte.js la lit ; elle ne déplace pas les pièces, posées depuis le bord du plateau. */
+.ent-six {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	margin: 0;
+	padding-inline: var(--marge);
+	font-family: var(--police-cogne);
+	text-transform: uppercase;
+	color: var(--encre);
+	pointer-events: none;
+}
+
+html:not(.vivant) .ent-six {
+	display: none;
+}
+
+.ent-six__piece {
+	position: absolute;
+	display: block;
+	overflow: hidden;
+	line-height: 1.12; /* INTERLIGNE de js/entete/dessinSix.js */
+	white-space: nowrap;
+	transform-origin: 0 0;
+}
+
+.ent-six__encre {
+	display: inline-block;
+}
+
+.ent-six__chiffre .compteur {
+	color: var(--accent);
+}

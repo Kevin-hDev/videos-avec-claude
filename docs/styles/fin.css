@@ -1,0 +1,80 @@
+/* La fin de page : ses jetons et sa mise en page. Les murs des prix sont dans fin-murs.css, la liste du dépôt et le
+   terminal dans fin-contenu.css, la dernière image (pastille, carte « le lien », tuiles) dans fin-finale.css, le pied de
+   page dans pied.css ; index.html les lie juste après celle-ci. Les mouvements sont dans js/fin/ ; ces feuilles donnent
+   la place finale de chaque objet, celle qui reste sans mouvement. */
+
+:root {
+	--fin-mur-ecart: 6px;
+	/* Sept tuiles par rangée sur un téléphone : le mur des gratuits prend toute la largeur. */
+	--fin-tuile: min(52px, (100vw - 2 * var(--marge) - 6 * var(--fin-mur-ecart)) / 7);
+	--fin-outil: 50px; /* côté d'une tuile autour de la carte « le lien » */
+	--fin-outil-ecart: 8px;
+	--fin-carte-police-max: 4.6px; /* la carte « le lien » est dessinée en em de sa police (styles/carte-lien.css) */
+	--fin-pastille-largeur: 560px;
+	--fin-pastille-hauteur: clamp(64px, 17vw, 104px);
+	--fin-tranche: calc(var(--fin-pastille-hauteur) * 0.125);
+	--fin-ombre-pastille: 0 16px 26px var(--voile-encre-fort);
+	--fin-carte-sombre-max: 640px;
+}
+
+@media (min-width: 720px) {
+	:root {
+		--fin-outil: 66px;
+		--fin-outil-ecart: 12px;
+		--fin-carte-police-max: 6.2px;
+	}
+}
+
+/* Grand écran : la conclusion garde la taille d'une scène, elle ne se tasse pas au milieu. La carte, ses tuiles, la
+   pastille et le pied de page tiennent ensemble dans le dernier écran (1440 × 900). */
+@media (min-width: 1200px) {
+	:root {
+		--fin-tuile: 60px;
+		--fin-mur-ecart: 8px;
+		--fin-outil: 80px;
+		--fin-outil-ecart: 14px;
+		--fin-carte-police-max: 7px;
+		--fin-pastille-largeur: 600px;
+		--fin-pastille-hauteur: 104px;
+	}
+}
+
+/* Le haut de la section passe sous le rail : à l'arrêt en haut de la fin, son titre se lit en entier sous lui. */
+.fin {
+	padding: calc(var(--rail-hauteur) + env(safe-area-inset-top, 0px) + 28px) var(--marge) 40px;
+}
+
+.fin__cadre {
+	display: grid;
+	gap: 88px;
+	max-width: var(--largeur-max);
+	margin: 0 auto;
+}
+
+.fin__prix,
+.fin__depot {
+	display: grid;
+	gap: 18px;
+	justify-items: start;
+	min-width: 0;
+}
+
+.fin__mention,
+.fin__phrase {
+	max-width: 52ch;
+	color: var(--encre-douce);
+}
+
+.fin code {
+	font-family: var(--police-detail);
+	font-size: 0.92em;
+}
+
+/* Sur grand écran, la fin se centre : c'est la conclusion, pas une page de plus. */
+@media (min-width: 960px) {
+	.fin__prix,
+	.fin__depot {
+		justify-items: center;
+		text-align: center;
+	}
+}

@@ -2,225 +2,413 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tes vidéos courtes, montées par Claude</title>
   <meta name="description" content="Six étapes pour faire fabriquer tes vidéos Instagram et TikTok par Claude Code : tous les outils avec leurs liens officiels, leurs prix, et des skills prêtes à installer.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13110F" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F2F0EA">
   <meta property="og:title" content="Tes vidéos courtes, montées par Claude">
   <meta property="og:description" content="Six étapes, tous les outils avec leurs liens officiels, et des skills prêtes à installer.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2471A'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23F2F0EA'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2F0EA'/%3E%3Cpath d='M19.5 14V9.5a4.5 4.5 0 0 0-9 0' fill='none' stroke='%2315161A' stroke-width='2.6' stroke-linecap='round' transform='rotate(-24 19.5 14)'/%3E%3Crect x='8' y='14' width='16' height='12' rx='3' fill='%2312B76A'/%3E%3C/svg%3E">
+  <!-- Le papier dès la première peinture, avant toute feuille de style. La couleur recopie --fond de styles/valeurs.css,
+       qui seule fait foi : à changer avec elle (et avec theme-color et l'icône ci-dessus). -->
+  <style>html{background-color:#F2F0EA}</style>
+  <link rel="preload" href="polices/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="polices/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="polices/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles/valeurs.css">
+  <link rel="stylesheet" href="styles/polices.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/fond.css">
+  <link rel="stylesheet" href="styles/rail.css">
+  <link rel="stylesheet" href="styles/plans.css">
+  <link rel="stylesheet" href="styles/pieces.css">
+  <link rel="stylesheet" href="styles/pieces-cartes.css">
+  <link rel="stylesheet" href="styles/pieces-badge.css">
+  <link rel="stylesheet" href="styles/pieces-compteur.css">
+  <link rel="stylesheet" href="styles/pieces-video.css">
+  <link rel="stylesheet" href="styles/fenetres.css">
+  <link rel="stylesheet" href="styles/entete.css">
+  <link rel="stylesheet" href="styles/entete-scene.css">
+  <link rel="stylesheet" href="styles/entete-champ.css">
+  <link rel="stylesheet" href="styles/entete-pastille.css">
+  <link rel="stylesheet" href="styles/entete-etapes.css">
+  <link rel="stylesheet" href="styles/entete-six.css">
+  <link rel="stylesheet" href="styles/carte-lien.css">
+  <link rel="stylesheet" href="styles/etapes.css">
+  <link rel="stylesheet" href="styles/portail.css">
+  <link rel="stylesheet" href="styles/catalogue.css">
+  <link rel="stylesheet" href="styles/etats-catalogue.css">
+  <link rel="stylesheet" href="styles/filtres.css">
+  <link rel="stylesheet" href="styles/feuille-filtres.css">
+  <link rel="stylesheet" href="styles/tuile.css">
+  <link rel="stylesheet" href="styles/fin.css">
+  <link rel="stylesheet" href="styles/fin-murs.css">
+  <link rel="stylesheet" href="styles/fin-contenu.css">
+  <link rel="stylesheet" href="styles/fin-finale.css">
+  <link rel="stylesheet" href="styles/pied.css">
+  <link rel="stylesheet" href="scenes/etape1/scene.css">
+  <link rel="stylesheet" href="scenes/etape2/scene.css">
+  <link rel="stylesheet" href="scenes/etape3/scene.css">
+  <link rel="stylesheet" href="scenes/etape3/cotes.css">
+  <link rel="stylesheet" href="scenes/etape3/commande.css">
+  <link rel="stylesheet" href="scenes/etape3/fichier.css">
+  <link rel="stylesheet" href="scenes/etape4/scene.css">
+  <link rel="stylesheet" href="scenes/etape4/feuille.css">
+  <link rel="stylesheet" href="scenes/etape4/flux.css">
+  <link rel="stylesheet" href="scenes/etape4/sources.css">
+  <link rel="stylesheet" href="scenes/etape4/piste.css">
+  <link rel="stylesheet" href="scenes/etape4/tranche.css">
+  <link rel="stylesheet" href="scenes/etape5/scene.css">
+  <link rel="stylesheet" href="scenes/etape5/editeur.css">
+  <link rel="stylesheet" href="scenes/etape5/pile.css">
+  <link rel="stylesheet" href="scenes/etape5/couches.css">
+  <link rel="stylesheet" href="scenes/etape5/table.css">
+  <link rel="stylesheet" href="scenes/etape5/rendu.css">
+  <link rel="stylesheet" href="scenes/etape6/scene.css">
+  <link rel="stylesheet" href="scenes/etape6/plateau.css">
+  <link rel="stylesheet" href="scenes/etape6/poste.css">
+  <link rel="stylesheet" href="scenes/etape6/drapeau.css">
+  <link rel="stylesheet" href="scenes/etape6/colis.css">
+  <link rel="stylesheet" href="scenes/etape6/destinations.css">
+  <link rel="stylesheet" href="scenes/etape6/tampon.css">
+  <script>
+    /* Posé avant la première image : la mise en page épinglée s'applique d'emblée, sans saut, et le titre monte dès
+       que ses polices sont là (ou au bout de --attente-polices), sans attendre le moteur. Si le moteur n'a pas démarré
+       quand la page a fini de charger (module absent ou en erreur), elle revient à plat, entièrement lisible. Ce n'est
+       pas un délai fixe : sur une connexion lente, le moteur arrive tard sans être en panne. --attente-moteur ne sert
+       que si le chargement ne finit jamais. */
+    (function (racine) {
+      var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var capable = 'noModule' in HTMLScriptElement.prototype && window.CSS && CSS.supports('position', 'sticky');
+      var polices = function () { racine.classList.add('polices'); };
+      racine.classList.add('scripts');
+      if (capable && !reduit) racine.classList.add('vivant');
+      if (document.fonts && document.fonts.load) {
+        Promise.all(['1em Anton', '1em "Instrument Serif"', 'italic 1em "Instrument Serif"'].map(function (police) {
+          return document.fonts.load(police);
+        })).then(polices, polices);
+      }
+      var attente = function (nom) { return parseFloat(getComputedStyle(racine).getPropertyValue(nom)); };
+      var repli = function () {
+        if (!racine.classList.contains('pret')) racine.classList.remove('vivant', 'scripts');
+      };
+      window.setTimeout(polices, attente('--attente-polices'));
+      window.addEventListener('load', repli);
+      window.setTimeout(repli, attente('--attente-moteur'));
+    })(document.documentElement);
+  </script>
+  <!-- Les modules du démarrage, annoncés d'un coup : sans cette liste le navigateur les découvre un étage après l'autre. -->
+  <link rel="modulepreload" href="js/catalogue/arrivee.js">
+  <link rel="modulepreload" href="js/catalogue/attente.js">
+  <link rel="modulepreload" href="js/catalogue/carte.js">
+  <link rel="modulepreload" href="js/catalogue/catalogue.js">
+  <link rel="modulepreload" href="js/catalogue/contenu.js">
+  <link rel="modulepreload" href="js/catalogue/copie.js">
+  <link rel="modulepreload" href="js/catalogue/deroule.js">
+  <link rel="modulepreload" href="js/catalogue/feuille.js">
+  <link rel="modulepreload" href="js/catalogue/filtres.js">
+  <link rel="modulepreload" href="js/catalogue/glissement.js">
+  <link rel="modulepreload" href="js/catalogue/menu.js">
+  <link rel="modulepreload" href="js/catalogue/objets.js">
+  <link rel="modulepreload" href="js/catalogue/passage.js">
+  <link rel="modulepreload" href="js/catalogue/rangement.js">
+  <link rel="modulepreload" href="js/catalogue/retournement.js">
+  <link rel="modulepreload" href="js/catalogue/tetes.js">
+  <link rel="modulepreload" href="js/catalogue/tuile.js">
+  <link rel="modulepreload" href="js/donnees/dates.js">
+  <link rel="modulepreload" href="js/donnees/logos.js">
+  <link rel="modulepreload" href="js/donnees/outils.js">
+  <link rel="modulepreload" href="js/donnees/texte.js">
+  <link rel="modulepreload" href="js/entete/composition.js">
+  <link rel="modulepreload" href="js/entete/decor.js">
+  <link rel="modulepreload" href="js/entete/dessinSix.js">
+  <link rel="modulepreload" href="js/entete/entete.js">
+  <link rel="modulepreload" href="js/entete/envol.js">
+  <link rel="modulepreload" href="js/entete/geste.js">
+  <link rel="modulepreload" href="js/entete/ouverture.js">
+  <link rel="modulepreload" href="js/entete/places.js">
+  <link rel="modulepreload" href="js/entete/texte.js">
+  <link rel="modulepreload" href="js/entete/tuiles.js">
+  <link rel="modulepreload" href="js/etapes/etapes.js">
+  <link rel="modulepreload" href="js/etapes/portail.js">
+  <link rel="modulepreload" href="js/etapes/registre.js">
+  <link rel="modulepreload" href="js/etapes/sceneDefaut.js">
+  <link rel="modulepreload" href="js/fin/contenu.js">
+  <link rel="modulepreload" href="js/fin/fin.js">
+  <link rel="modulepreload" href="js/fin/finale.js">
+  <link rel="modulepreload" href="js/fin/invite.js">
+  <link rel="modulepreload" href="js/fin/murs.js">
+  <link rel="modulepreload" href="js/fin/visible.js">
+  <link rel="modulepreload" href="js/fond.js">
+  <link rel="modulepreload" href="js/moteur/boucle.js">
+  <link rel="modulepreload" href="js/moteur/compteur.js">
+  <link rel="modulepreload" href="js/moteur/courbes.js">
+  <link rel="modulepreload" href="js/moteur/declencheur.js">
+  <link rel="modulepreload" href="js/moteur/defilement.js">
+  <link rel="modulepreload" href="js/moteur/mots.js">
+  <link rel="modulepreload" href="js/moteur/style.js">
+  <link rel="modulepreload" href="js/pieces/badge.js">
+  <link rel="modulepreload" href="js/pieces/cadenas.js">
+  <link rel="modulepreload" href="js/pieces/carteLien.js">
+  <link rel="modulepreload" href="js/pieces/cartes.js">
+  <link rel="modulepreload" href="js/pieces/element.js">
+  <link rel="modulepreload" href="js/pieces/fenetres.js">
+  <link rel="modulepreload" href="js/pieces/logo.js">
+  <link rel="modulepreload" href="js/pieces/pictos.js">
+  <link rel="modulepreload" href="js/plans/arret.js">
+  <link rel="modulepreload" href="js/plans/cadenasVolet.js">
+  <link rel="modulepreload" href="js/plans/chiffreVolet.js">
+  <link rel="modulepreload" href="js/plans/echelle.js">
+  <link rel="modulepreload" href="js/plans/encre.js">
+  <link rel="modulepreload" href="js/plans/navigation.js">
+  <link rel="modulepreload" href="js/plans/plans.js">
+  <link rel="modulepreload" href="js/plans/titre.js">
+  <link rel="modulepreload" href="js/plans/volet.js">
+  <link rel="modulepreload" href="js/rail/rail.js">
+  <link rel="modulepreload" href="js/valeurs.js">
+  <script type="module" src="js/principal.js"></script>
 </head>
 <body>
-  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <a class="evitement" href="#etape-1">Aller aux étapes</a>
 
-  <header class="entete">
-    <div class="cadre entete__ligne">
-      <span class="marque">De A à Z <em>avec Claude</em></span>
-      <nav aria-label="Sections de la page">
-        <ul class="entete__liens">
-          <li><a href="#etapes">Étapes</a></li>
-          <li><a href="#outils">Outils</a></li>
-          <li><a href="#depot">Guide</a></li>
-        </ul>
+  <div class="fond" aria-hidden="true">
+    <div class="fond__quadrillage"></div>
+    <div class="fond__lumiere"></div>
+  </div>
+
+  <header class="rail">
+    <div class="rail__cadre">
+      <a class="rail__marque" href="#haut">videos-avec-claude</a>
+      <nav class="rail__nav" aria-label="Les 6 étapes et les outils">
+        <ol class="rail__segments">
+          <li><a class="rail__segment" href="#etape-1" data-etape="1"><span class="masque">Étape 1&nbsp;: installer les outils</span><span class="rail__barre" aria-hidden="true"><span class="rail__plein"></span><span class="rail__chiffre">1</span><span class="rail__vert"><span class="rail__chiffre">1</span><svg class="rail__coche" viewBox="0 0 12 12" focusable="false"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li><a class="rail__segment" href="#etape-2" data-etape="2"><span class="masque">Étape 2&nbsp;: trouver ton style</span><span class="rail__barre" aria-hidden="true"><span class="rail__plein"></span><span class="rail__chiffre">2</span><span class="rail__vert"><span class="rail__chiffre">2</span><svg class="rail__coche" viewBox="0 0 12 12" focusable="false"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li><a class="rail__segment" href="#etape-3" data-etape="3"><span class="masque">Étape 3&nbsp;: décortiquer 1 ou 2 vidéos</span><span class="rail__barre" aria-hidden="true"><span class="rail__plein"></span><span class="rail__chiffre">3</span><span class="rail__vert"><span class="rail__chiffre">3</span><svg class="rail__coche" viewBox="0 0 12 12" focusable="false"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li><a class="rail__segment" href="#etape-4" data-etape="4"><span class="masque">Étape 4&nbsp;: le script et la voix</span><span class="rail__barre" aria-hidden="true"><span class="rail__plein"></span><span class="rail__chiffre">4</span><span class="rail__vert"><span class="rail__chiffre">4</span><svg class="rail__coche" viewBox="0 0 12 12" focusable="false"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li><a class="rail__segment" href="#etape-5" data-etape="5"><span class="masque">Étape 5&nbsp;: le montage</span><span class="rail__barre" aria-hidden="true"><span class="rail__plein"></span><span class="rail__chiffre">5</span><span class="rail__vert"><span class="rail__chiffre">5</span><svg class="rail__coche" viewBox="0 0 12 12" focusable="false"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li><a class="rail__segment" href="#etape-6" data-etape="6"><span class="masque">Étape 6&nbsp;: la publication</span><span class="rail__barre" aria-hidden="true"><span class="rail__plein"></span><span class="rail__chiffre">6</span><span class="rail__vert"><span class="rail__chiffre">6</span><svg class="rail__coche" viewBox="0 0 12 12" focusable="false"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li class="rail__bout">
+            <a class="rail__cadenas" href="#outils">
+              <span class="masque">Tous les outils</span>
+              <span class="rail__anneau" aria-hidden="true"></span>
+              <svg class="cadenas" viewBox="0 0 30 38" aria-hidden="true" focusable="false">
+                <g class="cadenas__anse"><path d="M6 17V10a9 9 0 0 1 18 0v7" fill="none" stroke-width="4.5" stroke-linecap="round"/></g>
+                <rect class="cadenas__corps" x="0" y="15" width="30" height="23" rx="6"/>
+                <rect class="cadenas__corps cadenas__corps--ouvert" x="0" y="15" width="30" height="23" rx="6"/>
+                <circle class="cadenas__serrure" cx="15" cy="25" r="3.2"/>
+                <rect class="cadenas__serrure" x="13.4" y="25" width="3.2" height="6" rx="1.6"/>
+              </svg>
+            </a>
+          </li>
+        </ol>
       </nav>
     </div>
   </header>
 
-  <main id="contenu">
-    <section class="ouverture cadre" aria-labelledby="titre-page">
-      <div class="ouverture__texte">
-        <p class="surtitre">Guide gratuit · Claude Code · Instagram et TikTok</p>
-        <h1 id="titre-page">Tes vidéos courtes, montées <em>par Claude</em></h1>
-        <p class="chapeau">Six étapes, du premier outil installé à la vidéo programmée. Chaque outil avec son lien officiel et son prix, et des skills prêtes à installer.</p>
-        <div class="actions">
-          <a class="bouton bouton--plein" href="#etapes">Voir les 6 étapes</a>
-          <a class="bouton bouton--contour" href="https://github.com/Kevin-hDev/videos-avec-claude">Le guide détaillé sur GitHub</a>
+  <main>
+    <section class="plan plan--entete" id="haut" data-plan="entete" aria-labelledby="titre-page">
+      <div class="plan__plateau">
+        <div class="plan__tete entete__tete">
+          <h1 class="titre" id="titre-page">
+            <span class="ligne"><span class="mot"><span class="mot__encre" style="--rang:0">Tes</span></span> <span class="mot"><span class="mot__encre" style="--rang:1">vidéos</span></span></span>
+            <span class="ligne cogne"><span class="mot"><span class="mot__encre" style="--rang:2">courtes,</span></span> <span class="mot"><span class="mot__encre" style="--rang:3">montées</span></span></span>
+            <span class="ligne"><em><span class="mot"><span class="mot__encre" style="--rang:4">par</span></span> <span class="mot"><span class="mot__encre" style="--rang:5">Claude</span></span></em></span>
+          </h1>
+          <p class="entete__accroche"><span class="entete__accroche-encre">Tu as commenté «&nbsp;GIVE&nbsp;ME&nbsp;MORE&nbsp;»&nbsp;: voici le lien.</span></p>
         </div>
-      </div>
-
-      <div class="telephone" aria-hidden="true">
-        <div class="telephone__ecran">
-          <div class="telephone__progression"><span></span></div>
-          <p class="telephone__repere">étape 5 / 6</p>
-          <p class="telephone__titre">LE MONTAGE <em>en code</em></p>
-          <div class="telephone__carte">
-            <span class="ligne-code"><b>&lt;Sequence</b> from={42}<b>&gt;</b></span>
-            <span class="ligne-code ligne-code--retrait">&lt;Titre mot="code" /&gt;</span>
-            <span class="ligne-code"><b>&lt;/Sequence&gt;</b></span>
+        <div class="plan__scene entete__scene" aria-hidden="true" style="--ent-lettres:12">
+          <div class="scene" data-scene="entete">
+            <div class="ent-commentaire">
+              <div class="ent-commentaire__tete">
+                <span class="ent-commentaire__avatar"></span>
+                <span class="ent-commentaire__nom"><span></span><span></span></span>
+                <span class="ent-commentaire__envoi"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></svg></span>
+              </div>
+              <p class="ent-commentaire__texte"><span style="--k:0">G</span><span style="--k:1">I</span><span style="--k:2">V</span><span style="--k:3">E</span><span style="--k:4"> </span><span style="--k:5">M</span><span style="--k:6">E</span><span style="--k:7"> </span><span style="--k:8">M</span><span style="--k:9">O</span><span style="--k:10">R</span><span style="--k:11">E</span><span class="ent-commentaire__barre"></span></p>
+            </div>
+            <div class="ent-pastille"><span class="ent-pastille__corps"><span>GIVE ME MORE</span></span></div>
           </div>
-          <div class="telephone__onde">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <p class="telephone__pastille">rendu 1080 × 1920</p>
         </div>
       </div>
     </section>
 
-    <section id="etapes" class="bloc cadre" aria-labelledby="titre-etapes">
-      <h2 id="titre-etapes">Les 6 étapes</h2>
-      <ol class="etapes">
-        <li class="etape">
-          <span class="etape__numero" aria-hidden="true">1</span>
-          <div><h3>Installer les outils</h3><p>Claude Code, ffmpeg, yt-dlp, Treg et les skills : une commande et une vérification pour chacun.</p></div>
-        </li>
-        <li class="etape">
-          <span class="etape__numero" aria-hidden="true">2</span>
-          <div><h3>Trouver ton style</h3><p>La skill outliers et Treg te sortent les vidéos qui marchent le mieux dans ta niche.</p></div>
-        </li>
-        <li class="etape">
-          <span class="etape__numero" aria-hidden="true">3</span>
-          <div><h3>Décortiquer 1 ou 2 vidéos</h3><p>Claude les mesure avec ffmpeg, coupe par coupe, puis tu valides ton style avec lui.</p></div>
-        </li>
-        <li class="etape">
-          <span class="etape__numero" aria-hidden="true">4</span>
-          <div><h3>Le script et la voix</h3><p>Tu écris le script avec Claude ; la voix vient de toi, d'ElevenLabs ou de VoiceStudio.</p></div>
-        </li>
-        <li class="etape">
-          <span class="etape__numero" aria-hidden="true">5</span>
-          <div><h3>Le montage</h3><p>Claude écrit tout en code avec Remotion : animations, musique, bruitages.</p></div>
-        </li>
-        <li class="etape">
-          <span class="etape__numero" aria-hidden="true">6</span>
-          <div><h3>La publication</h3><p>Branché sur Metricool, Claude programme tes vidéos sur Instagram et TikTok.</p></div>
-        </li>
-      </ol>
+    <section class="plan plan--etape" id="etape-1" data-plan="etape" data-etape="1" data-court="Installer" aria-labelledby="titre-etape-1">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-etape-1" data-mots>
+            <span class="ligne"><span class="cogne">1&nbsp;:</span> Installer</span>
+            <span class="ligne"><em>les outils</em></span>
+          </h2>
+          <p class="etape__phrase" data-bloc>Claude Code, ffmpeg, yt-dlp, Treg et les skills&nbsp;: une commande et une vérification pour chacun.</p>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="1"></div></div>
+        <div class="plan__pied etape__liens" data-bloc>
+          <a class="etape__lien etape__lien--outils" href="#catalogue" data-outils-etape="1">Les outils de l'étape</a>
+          <a class="etape__lien etape__guide" href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/01-installer-les-outils.md">Le guide<span class="masque"> de l'étape 1</span></a>
+        </div>
+      </div>
     </section>
 
-    <section id="outils" class="bloc cadre" aria-labelledby="titre-outils">
-      <h2 id="titre-outils">Les outils</h2>
-      <p class="note">Prix et offres lus sur les pages officielles le 1er décembre 2026. Ils peuvent changer : la page de l'outil fait foi.</p>
-
-      <h3 class="groupe">Les outils de la chaîne</h3>
-      <ul class="cartes">
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>
-          <p class="carte__etape">Étapes 1 à 6</p>
-          <h4>Claude Code</h4>
-          <p>L'agent qui fait tout : recherche, analyse, script, montage et publication.</p>
-          <p class="prix prix--payant"><span class="prix__mot">Payant</span> abonnement Pro dès 17&nbsp;$ par mois à l'année ; l'offre gratuite ne le comprend pas</p>
-          <a class="lien-officiel" href="https://code.claude.com/docs/en/setup">Site officiel <span class="masque">de Claude Code</span></a>
-        </li>
-        <li class="carte">
-          <p class="carte__etape">Étape 2</p>
-          <h4>Skill outliers</h4>
-          <p>Trouve les vidéos qui font au moins 3 fois la médiane des vues de leur compte.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span> licence MIT ; les lectures Treg qu'elle lance sont payantes</p>
-          <a class="lien-officiel" href="https://github.com/Melvynx/video-agent-skills">Dépôt officiel <span class="masque">de la skill outliers</span></a>
-        </li>
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.655 0L9.972 0C10.887 0 11.628 0.741 11.628 1.655L11.628 9.972C11.628 10.887 10.887 11.628 9.972 11.628L1.655 11.628C0.741 11.628 0 10.887 0 9.972L0 1.655C0 0.741 0.741 0 1.655 0ZM14.028 12.372L22.345 12.372C23.259 12.372 24 13.113 24 14.028L24 22.345C24 23.259 23.259 24 22.345 24L14.028 24C13.113 24 12.372 23.259 12.372 22.345L12.372 14.028C12.372 13.113 13.113 12.372 14.028 12.372Z"/></svg>
-          <p class="carte__etape">Étapes 2 et 6</p>
-          <h4>Treg</h4>
-          <p>Lit pour Claude les vidéos et les chiffres des comptes TikTok et Instagram.</p>
-          <p class="prix prix--appel"><span class="prix__mot">À l'appel</span> 1&nbsp;$ offert, puis quelques fractions de centime par appel</p>
-          <a class="lien-officiel" href="https://treg.to">Site officiel <span class="masque">de Treg</span></a>
-        </li>
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.72 17.91V6.5l-.53-.49L9.05 18.52l-1.29-.06L24 1.53l-.33-.95-11.93 1-5.75 6.6v-.23l4.7-5.39-1.38-.77-9.11.77v2.85l1.91.46v.01l.19-.01-.56.66v10.6c.609-.126 1.22-.241 1.83-.36L14.12 5.22l.83-.04L0 21.44l9.67.82 1.35-.77 6.82-6.74v2.15l-5.72 5.57 11.26.95.35-.94v-3.16l-3.29-.18c.434-.403.858-.816 1.28-1.23z"/></svg>
-          <p class="carte__etape">Étape 3</p>
-          <h4>ffmpeg</h4>
-          <p>Découpe et mesure les vidéos : coupes à la seconde, zooms, son.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span> logiciel libre</p>
-          <a class="lien-officiel" href="https://ffmpeg.org/download.html">Site officiel <span class="masque">de ffmpeg</span></a>
-        </li>
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/></svg>
-          <p class="carte__etape">Étape 4</p>
-          <h4>ElevenLabs</h4>
-          <p>Une voix de synthèse très naturelle, ou le clone de ta propre voix.</p>
-          <p class="prix prix--limite"><span class="prix__mot">Gratuit limité</span> 10&nbsp;000 crédits par mois, puis offres dès 6&nbsp;$ par mois</p>
-          <a class="lien-officiel" href="https://elevenlabs.io/pricing">Site officiel <span class="masque">d'ElevenLabs</span></a>
-        </li>
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.128 12.974Q1.368 12.974 2.056 12.011Q3.419 10.103 4.821 10.103Q6.187 10.103 6.974 11.605Q7.309 12.246 7.751 13.793Q8.178 15.287 8.387 15.694Q8.487 15.487 8.592 15.157Q8.85 14.346 9.247 12.063Q9.671 9.628 9.976 8.67Q10.697 6.41 12.205 6.41Q13.76 6.41 14.45 9.047Q14.749 10.187 15.168 13.122Q15.569 15.93 15.835 16.945Q15.926 17.291 16.016 17.54Q16.199 16.797 16.635 14.507Q17.061 12.271 17.371 11.384Q17.922 9.807 18.895 9.413C18.375 8.189 17.306 7.358 15.897 7.128C17.662 6.841 18.892 5.61 19.179 3.846C19.467 5.61 20.697 6.841 22.462 7.128C21.103 7.349 20.061 8.13 19.522 9.283Q19.556 9.282 19.59 9.282Q21.169 9.282 22.494 11.954Q22.867 12.706 23.033 12.933Q23.054 12.962 23.071 12.984Q24 13.079 24 14.103Q24 15.231 22.872 15.231Q21.601 15.231 20.473 12.956Q19.769 11.538 19.59 11.538Q19.498 11.538 18.852 14.929Q18.426 17.165 18.116 18.051Q17.382 20.154 15.897 20.154Q14.343 20.154 13.652 17.517Q13.354 16.377 12.934 13.442Q12.533 10.634 12.268 9.619Q12.214 9.416 12.162 9.247Q12.144 9.3 12.126 9.356Q11.868 10.167 11.47 12.45Q11.047 14.885 10.742 15.843Q10.021 18.103 8.513 18.103Q7.146 18.103 6.36 16.6Q6.024 15.96 5.582 14.413Q4.995 12.359 4.821 12.359Q4.581 12.359 3.892 13.322Q2.529 15.231 1.128 15.231Q0 15.231 0 14.103Q0 12.974 1.128 12.974Z"/></svg>
-          <p class="carte__etape">Étape 4</p>
-          <h4>VoiceStudio</h4>
-          <p>La voix et le clonage calculés sur ton ordinateur, sans compte.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span> licence AGPL-3.0 ; vérifie la licence de chaque modèle</p>
-          <a class="lien-officiel" href="https://github.com/debpalash/VoiceStudio/releases/latest">Dépôt officiel <span class="masque">de VoiceStudio</span></a>
-        </li>
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.619 0.002C5.783 -0.006 6.097 0.012 6.328 0.043C7.8 0.242 9.539 0.64 10.944 1.098C11.608 1.316 12.159 1.516 12.719 1.744C15.301 2.798 17.614 4.221 19.561 5.956C20.817 7.075 21.847 8.227 22.776 9.549C23.028 9.909 23.14 10.098 23.258 10.361C23.502 10.907 23.616 11.441 23.616 12.042C23.617 12.686 23.483 13.263 23.2 13.843C23.09 14.067 22.979 14.246 22.76 14.552C21.813 15.873 20.738 17.05 19.477 18.144C18.211 19.244 16.9 20.15 15.365 20.987C12.942 22.308 10.271 23.232 7.378 23.747C6.737 23.862 5.947 23.968 5.549 23.994C5.261 24.013 4.871 23.987 4.574 23.929C3.96 23.809 3.406 23.565 2.917 23.202C2.188 22.66 1.676 21.921 1.425 21.052C1.302 20.625 1.09 19.684 0.958 18.983C0.632 17.253 0.452 15.556 0.395 13.676C0.381 13.231 0.381 12.156 0.395 11.704C0.481 8.869 0.882 6.19 1.589 3.74C1.695 3.373 1.86 2.841 1.921 2.674C2.226 1.83 2.812 1.106 3.581 0.624C3.765 0.508 4.099 0.341 4.302 0.265C4.711 0.109 5.116 0.029 5.619 0.002Z"/></svg>
-          <p class="carte__etape">Étape 5</p>
-          <h4>Remotion</h4>
-          <p>Le montage écrit en code : animations, texte, musique et bruitages.</p>
-          <p class="prix prix--limite"><span class="prix__mot">Gratuit sous conditions</span> particulier, entreprise de 3 personnes au plus ou association</p>
-          <a class="lien-officiel" href="https://www.remotion.dev">Site officiel <span class="masque">de Remotion</span></a>
-        </li>
-        <li class="carte">
-          <svg class="carte__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.153 6.459L5.929 6.459L5.929 6.529L6.565 6.529L6.565 6.6L7.2 6.671L7.2 6.741L7.412 6.741L7.412 6.812L7.553 6.812L7.553 6.882L7.765 6.882L7.765 6.953L8.118 7.024L8.188 7.165L8.329 7.165L8.329 7.235L8.612 7.306L8.753 7.518L8.894 7.518L9.035 7.729L9.176 7.729L9.176 7.8L9.247 7.8L9.247 7.871L9.318 7.871L9.318 7.941L9.388 7.941L9.388 8.012L9.459 8.012L9.459 8.082L9.529 8.082L9.529 8.153L9.812 8.365L9.812 8.506L10.024 8.647L10.024 8.788L10.235 8.929L10.235 9.071L10.306 9.071L10.376 9.353L10.518 9.424L10.518 9.565L10.588 9.565L10.588 9.706L10.659 9.706L10.659 9.918L10.729 9.918L10.729 10.129L10.8 10.129L10.8 10.341L10.871 10.341L10.871 10.553L10.941 10.553L10.941 10.906L11.012 10.906L11.012 11.047L11.082 11.047L11.224 10.835L11.365 10.835L11.365 10.765L11.435 10.765L11.435 10.694L11.506 10.694L11.506 10.624L11.576 10.624L11.576 10.553L11.647 10.553L11.859 10.271L12 10.271L12 10.2L12.071 10.2L12.071 10.129L12.141 10.129L12.141 10.059L12.212 10.059L12.424 9.776L12.565 9.776L12.565 9.706L12.635 9.706L12.847 9.424L12.988 9.424L12.988 9.353L13.059 9.353L13.059 9.282L13.129 9.282L13.129 9.212L13.2 9.212L13.412 8.929L13.553 8.929L13.553 8.859L13.624 8.859L13.835 8.576L13.976 8.576L13.976 8.506L14.047 8.506L14.047 8.435L14.118 8.435L14.118 8.365L14.188 8.365L14.188 8.294L14.259 8.294L14.471 8.012L14.612 8.012L14.824 7.729L14.965 7.729L14.965 7.659L15.035 7.659L15.106 7.518L15.247 7.518L15.388 7.306L15.671 7.235L15.741 7.094L15.882 7.094L15.882 7.024L16.024 7.024L16.024 6.953L16.235 6.953L16.235 6.882L16.376 6.882L16.376 6.812L16.588 6.812L16.588 6.741L16.8 6.741L16.8 6.671L17.082 6.671L17.082 6.6L17.435 6.6L17.435 6.529L18.071 6.529L18.071 6.459L19.482 6.529L19.482 6.6L19.835 6.6L19.835 6.671L20.118 6.671L20.118 6.741L20.329 6.741L20.329 6.812L20.471 6.812L20.471 6.882L20.894 6.953L20.894 7.024L21.035 7.024L21.106 7.165L21.247 7.165L21.247 7.235L21.529 7.306L21.529 7.376L21.6 7.376L21.671 7.518L21.812 7.518L21.882 7.659L22.024 7.659L22.024 7.729L22.094 7.729L22.094 7.8L22.165 7.8L22.165 7.871L22.235 7.871L22.235 7.941L22.306 7.941L22.306 8.012L22.376 8.012L22.376 8.082L22.447 8.082L22.447 8.153L22.729 8.365L22.729 8.506L23.012 8.718L23.082 9L23.224 9.071L23.224 9.212L23.365 9.282L23.365 9.424L23.435 9.424L23.435 9.565L23.506 9.565L23.506 9.706L23.576 9.706L23.576 9.918L23.647 9.918L23.647 10.129L23.718 10.129L23.718 10.341L23.788 10.341L23.788 10.624L23.859 10.624L23.859 10.835L23.929 10.835L23.929 11.329L24 11.329L24 12.6L23.929 12.6L23.929 13.165L23.859 13.165L23.859 13.376L23.788 13.376L23.788 13.659L23.718 13.659L23.647 14.082L23.576 14.082L23.576 14.224L23.506 14.224L23.506 14.365L23.435 14.365L23.435 14.506L23.365 14.506L23.365 14.718L23.224 14.788L23.224 14.929L23.153 14.929L23.153 15L23.082 15L23.082 15.141L22.941 15.212L22.941 15.353L22.871 15.353L22.871 15.424L22.659 15.565L22.659 15.706L22.588 15.706L22.588 15.776L22.518 15.776L22.518 15.847L22.447 15.847L22.235 16.129L22.094 16.129L21.882 16.412L21.741 16.412L21.6 16.624L21.459 16.624L21.459 16.694L21.318 16.694L21.247 16.835L21.106 16.835L21.106 16.906L20.965 16.906L20.965 16.976L20.753 16.976L20.753 17.047L20.612 17.047L20.612 17.118L20.471 17.118L20.471 17.188L19.976 17.259L19.976 17.329L19.694 17.329L19.694 17.4L19.271 17.4L19.271 17.471L17.647 17.471L17.647 17.4L16.941 17.329L16.941 17.259L16.447 17.188L16.447 17.118L16.306 17.118L16.306 17.047L16.165 17.047L16.165 16.976L15.953 16.976L15.953 16.906L15.671 16.835L15.6 16.694L15.318 16.624L15.176 16.412L15.035 16.412L14.894 16.2L14.753 16.2L14.753 16.129L14.682 16.129L14.682 16.059L14.612 16.059L14.612 15.988L14.541 15.988L14.541 15.918L14.259 15.706L14.259 15.565L13.976 15.353L13.976 15.212L13.765 15.071L13.765 14.929L13.694 14.929L13.624 14.647L13.482 14.576L13.482 14.435L13.412 14.435L13.412 14.294L13.341 14.294L13.341 14.082L13.271 14.082L13.271 13.871L13.2 13.871L13.2 13.659L13.129 13.659L13.129 13.447L13.059 13.447L13.059 13.094L12.988 13.094L12.988 12.953L12.918 12.953L12.847 13.094L12.706 13.094L12.706 13.165L12.635 13.165L12.635 13.235L12.565 13.235L12.565 13.306L12.494 13.306L12.282 13.588L12.141 13.588L12.141 13.659L12.071 13.659L12.071 13.729L12 13.729L11.788 14.012L11.647 14.012L11.647 14.082L11.576 14.082L11.576 14.153L11.506 14.153L11.294 14.435L11.153 14.435L11.153 14.506L11.082 14.506L11.082 14.576L11.012 14.576L10.8 14.859L10.659 14.859L10.659 14.929L10.588 14.929L10.588 15L10.518 15L10.518 15.071L10.447 15.071L10.235 15.353L10.094 15.353L10.094 15.424L10.024 15.424L9.812 15.706L9.671 15.706L9.671 15.776L9.6 15.776L9.6 15.847L9.529 15.847L9.529 15.918L9.459 15.918L9.247 16.2L9.106 16.2L9.106 16.271L9.035 16.271L8.965 16.412L8.824 16.412L8.682 16.624L8.4 16.694L8.329 16.835L8.188 16.835L8.188 16.906L8.047 16.906L8.047 16.976L7.906 16.976L7.906 17.047L7.694 17.047L7.694 17.118L7.341 17.188L7.341 17.259L7.129 17.259L7.129 17.329L6.776 17.329L6.776 17.4L6.424 17.4L6.424 17.471L5.647 17.471L5.647 17.541L5.435 17.541L5.435 17.471L4.659 17.471L4.659 17.4L3.953 17.329L3.953 17.259L3.529 17.188L3.529 17.118L3.388 17.118L3.388 17.047L3.176 17.047L3.176 16.976L3.035 16.976L3.035 16.906L2.753 16.835L2.682 16.694L2.4 16.624L2.4 16.553L2.329 16.553L2.188 16.341L2.047 16.341L1.906 16.129L1.765 16.129L1.765 16.059L1.694 16.059L1.694 15.988L1.624 15.988L1.624 15.918L1.553 15.918L1.553 15.847L1.271 15.635L1.271 15.494L0.988 15.282L0.918 15L0.706 14.859L0.706 14.718L0.635 14.718L0.635 14.576L0.565 14.576L0.565 14.365L0.494 14.365L0.494 14.294L0.424 14.294L0.424 14.153L0.353 14.153L0.353 13.871L0.282 13.871L0.212 13.376L0.141 13.376L0.141 13.094L0.071 13.094L0.071 12.6L0 12.6L0 11.329L0.071 11.329L0.071 10.835L0.141 10.835L0.141 10.553L0.212 10.553L0.212 10.341L0.282 10.341L0.353 9.847L0.424 9.847L0.424 9.706L0.494 9.706L0.494 9.565L0.565 9.565L0.565 9.424L0.635 9.424L0.706 9.141L0.847 9.071L0.847 8.929L0.988 8.859L0.988 8.718L1.271 8.506L1.271 8.365L1.341 8.365L1.341 8.294L1.412 8.294L1.412 8.224L1.482 8.224L1.482 8.153L1.553 8.153L1.553 8.082L1.624 8.082L1.624 8.012L1.694 8.012L1.694 7.941L1.765 7.941L1.976 7.659L2.118 7.659L2.118 7.588L2.188 7.588L2.188 7.518L2.329 7.518L2.471 7.306L2.612 7.306L2.612 7.235L2.894 7.165L2.894 7.094L2.965 7.094L2.965 7.024L3.106 7.024L3.106 6.953L3.318 6.953L3.318 6.882L3.529 6.882L3.529 6.812L3.671 6.812L3.671 6.741L4.165 6.671L4.165 6.6L4.518 6.6L4.518 6.529L5.153 6.529ZM6.212 8.859L4.871 8.859L4.871 8.929L4.659 8.929L4.659 9L4.518 9L4.518 9.071L4.165 9.141L4.094 9.282L3.953 9.282L3.882 9.424L3.741 9.424L3.741 9.494L3.671 9.494L3.671 9.565L3.6 9.565L3.6 9.635L3.529 9.635L3.529 9.706L3.247 9.918L3.247 10.059L3.106 10.129L3.106 10.271L3.035 10.271L3.035 10.412L2.965 10.412L2.965 10.553L2.894 10.553L2.824 10.976L2.753 10.976L2.753 11.329L2.682 11.329L2.682 12.671L2.753 12.671L2.753 12.953L2.824 12.953L2.894 13.447L2.965 13.447L2.965 13.588L3.035 13.588L3.106 13.871L3.247 13.941L3.247 14.082L3.318 14.082L3.318 14.153L3.388 14.153L3.388 14.224L3.459 14.224L3.671 14.506L3.812 14.506L3.953 14.718L4.094 14.718L4.094 14.788L4.235 14.788L4.235 14.859L4.376 14.859L4.376 14.929L4.518 14.929L4.518 15L4.729 15L4.729 15.071L5.082 15.071L5.082 15.141L6 15.141L6 15.071L6.353 15.071L6.353 15L6.565 15L6.565 14.929L6.706 14.929L6.706 14.859L6.847 14.859L6.847 14.788L7.129 14.718L7.271 14.506L7.412 14.506L7.412 14.435L7.624 14.294L7.624 14.153L7.694 14.153L7.694 14.082L7.835 14.012L7.835 13.871L7.976 13.8L7.976 13.659L8.047 13.659L8.047 13.518L8.118 13.518L8.118 13.306L8.188 13.306L8.188 13.165L8.259 13.165L8.329 12.6L8.4 12.6L8.4 11.329L8.329 11.329L8.329 11.047L8.259 11.047L8.259 10.835L8.188 10.835L8.188 10.624L8.118 10.624L8.118 10.482L8.047 10.482L7.976 10.2L7.835 10.129L7.765 9.847L7.694 9.847L7.694 9.776L7.553 9.776L7.553 9.635L7.482 9.635L7.412 9.494L7.271 9.494L7.271 9.424L7.2 9.424L7.129 9.282L6.988 9.282L6.918 9.141L6.565 9.071L6.565 9L6.212 8.929ZM19.129 8.859L17.859 8.859L17.859 8.929L17.576 8.929L17.576 9L17.435 9L17.435 9.071L17.224 9.071L17.224 9.141L16.941 9.212L16.8 9.424L16.659 9.424L16.659 9.494L16.588 9.494L16.588 9.565L16.518 9.565L16.518 9.635L16.447 9.635L16.447 9.706L16.165 9.918L16.094 10.2L15.953 10.271L15.953 10.412L15.882 10.412L15.882 10.553L15.812 10.553L15.812 10.765L15.741 10.765L15.741 10.976L15.671 10.976L15.671 11.259L15.6 11.259L15.6 12.741L15.671 12.741L15.671 13.024L15.741 13.024L15.741 13.235L15.812 13.235L15.812 13.376L15.882 13.376L15.953 13.729L16.094 13.8L16.165 14.082L16.235 14.082L16.235 14.153L16.306 14.153L16.306 14.224L16.376 14.224L16.376 14.294L16.447 14.294L16.659 14.576L16.8 14.576L16.8 14.647L16.871 14.647L16.871 14.718L17.012 14.718L17.082 14.859L17.294 14.859L17.294 14.929L17.647 15L17.647 15.071L18 15.071L18 15.141L18.918 15.141L18.918 15.071L19.271 15.071L19.271 15L19.482 15L19.482 14.929L19.624 14.929L19.624 14.859L19.765 14.859L19.765 14.788L20.047 14.718L20.259 14.435L20.4 14.435L20.4 14.365L20.471 14.365L20.471 14.224L20.541 14.224L20.541 14.153L20.753 14.012L20.753 13.871L20.894 13.8L20.894 13.659L20.965 13.659L20.965 13.518L21.035 13.518L21.035 13.376L21.106 13.376L21.106 13.165L21.176 13.165L21.176 12.882L21.247 12.882L21.247 12.529L21.318 12.529L21.318 11.4L21.247 11.4L21.247 11.118L21.176 11.118L21.106 10.624L21.035 10.624L21.035 10.482L20.965 10.482L20.965 10.341L20.894 10.341L20.824 10.059L20.753 10.059L20.753 9.988L20.541 9.847L20.541 9.706L20.471 9.706L20.329 9.494L20.188 9.494L20.047 9.282L19.906 9.282L19.835 9.141L19.482 9.071L19.482 9L19.341 9L19.341 8.929L19.129 8.929Z"/></svg>
-          <p class="carte__etape">Étape 6</p>
-          <h4>Metricool</h4>
-          <p>Programme tes publications Instagram et TikTok, branché sur Claude Code.</p>
-          <p class="prix prix--limite"><span class="prix__mot">Gratuit limité</span> 1 marque, 20 publications programmées par mois</p>
-          <a class="lien-officiel" href="https://metricool.com/pricing/">Site officiel <span class="masque">de Metricool</span></a>
-        </li>
-        <li class="carte">
-          <p class="carte__etape">Pour s'inspirer</p>
-          <h4>Lemo-Opuscar</h4>
-          <p>99 styles vidéo déjà définis, à parcourir dans une galerie.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span> fiches sous licence non commerciale</p>
-          <a class="lien-officiel" href="https://lemomo-ai.github.io/lemo-opuscar/">Galerie officielle <span class="masque">de Lemo-Opuscar</span></a>
-        </li>
-      </ul>
-
-      <h3 class="groupe">Les bases à installer</h3>
-      <ul class="cartes cartes--compactes">
-        <li class="carte">
-          <h4>Node.js</h4>
-          <p>Fait tourner Remotion. Prends la version LTS.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span></p>
-          <a class="lien-officiel" href="https://nodejs.org/en/download">Site officiel <span class="masque">de Node.js</span></a>
-        </li>
-        <li class="carte">
-          <h4>Python 3.13</h4>
-          <p>Fait tourner Treg, qui refuse Python 3.14 et plus récent.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span></p>
-          <a class="lien-officiel" href="https://www.python.org/downloads/">Site officiel <span class="masque">de Python</span></a>
-        </li>
-        <li class="carte">
-          <h4>yt-dlp</h4>
-          <p>Télécharge les vidéos que Claude va étudier.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span></p>
-          <a class="lien-officiel" href="https://github.com/yt-dlp/yt-dlp">Dépôt officiel <span class="masque">de yt-dlp</span></a>
-        </li>
-        <li class="carte">
-          <h4>Git pour Windows</h4>
-          <p>Donne à Claude Code son outil Bash sous Windows.</p>
-          <p class="prix prix--gratuit"><span class="prix__mot">Gratuit</span></p>
-          <a class="lien-officiel" href="https://git-scm.com/downloads/win">Site officiel <span class="masque">de Git</span></a>
-        </li>
-      </ul>
+    <section class="plan plan--etape" id="etape-2" data-plan="etape" data-etape="2" data-court="Ton style" aria-labelledby="titre-etape-2">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-etape-2" data-mots>
+            <span class="ligne"><span class="cogne">2&nbsp;:</span> Trouver</span>
+            <span class="ligne"><em>ton style</em></span>
+          </h2>
+          <p class="etape__phrase" data-bloc>La skill outliers et Treg te sortent les vidéos qui marchent le mieux dans ta niche.</p>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="2"></div></div>
+        <div class="plan__pied etape__liens" data-bloc>
+          <a class="etape__lien etape__lien--outils" href="#catalogue" data-outils-etape="2">Les outils de l'étape</a>
+          <a class="etape__lien etape__guide" href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/02-trouver-son-style.md">Le guide<span class="masque"> de l'étape 2</span></a>
+        </div>
+      </div>
     </section>
 
-    <section id="depot" class="bloc cadre" aria-labelledby="titre-depot">
-      <div class="depot">
-        <div class="depot__texte">
-          <h2 id="titre-depot">Le guide complet et les skills</h2>
-          <p>Sur GitHub, chaque étape est détaillée : quoi installer, quoi dire à Claude, comment vérifier que ça a marché.</p>
-          <ul class="depot__liste">
+    <section class="plan plan--etape" id="etape-3" data-plan="etape" data-etape="3" data-court="Décortiquer" aria-labelledby="titre-etape-3">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-etape-3" data-mots>
+            <span class="ligne"><span class="cogne">3&nbsp;:</span> Décortiquer</span>
+            <span class="ligne"><em>1 ou 2 vidéos</em></span>
+          </h2>
+          <p class="etape__phrase" data-bloc>Claude les mesure avec ffmpeg, coupe par coupe, puis tu valides ton style avec lui.</p>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="3"></div></div>
+        <div class="plan__pied etape__liens" data-bloc>
+          <a class="etape__lien etape__lien--outils" href="#catalogue" data-outils-etape="3">Les outils de l'étape</a>
+          <a class="etape__lien etape__guide" href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/03-decortiquer-les-videos.md">Le guide<span class="masque"> de l'étape 3</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan plan--etape" id="etape-4" data-plan="etape" data-etape="4" data-court="Script, voix" aria-labelledby="titre-etape-4">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-etape-4" data-mots>
+            <span class="ligne"><span class="cogne">4&nbsp;:</span> Le script</span>
+            <span class="ligne"><em>et la voix</em></span>
+          </h2>
+          <p class="etape__phrase" data-bloc>Tu écris le script avec Claude&nbsp;; la voix vient de toi, d'ElevenLabs ou de VoiceStudio.</p>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="4"></div></div>
+        <div class="plan__pied etape__liens" data-bloc>
+          <a class="etape__lien etape__lien--outils" href="#catalogue" data-outils-etape="4">Les outils de l'étape</a>
+          <a class="etape__lien etape__guide" href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/04-script-et-voix.md">Le guide<span class="masque"> de l'étape 4</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan plan--etape" id="etape-5" data-plan="etape" data-etape="5" data-court="Montage" aria-labelledby="titre-etape-5">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-etape-5" data-mots>
+            <span class="ligne"><span class="cogne">5&nbsp;:</span> Le montage</span>
+            <span class="ligne"><em>en code</em></span>
+          </h2>
+          <p class="etape__phrase" data-bloc>Claude écrit tout en code avec Remotion&nbsp;: animations, musique, bruitages.</p>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="5"></div></div>
+        <div class="plan__pied etape__liens" data-bloc>
+          <a class="etape__lien etape__lien--outils" href="#catalogue" data-outils-etape="5">Les outils de l'étape</a>
+          <a class="etape__lien etape__guide" href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/05-montage.md">Le guide<span class="masque"> de l'étape 5</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan plan--etape" id="etape-6" data-plan="etape" data-etape="6" data-court="Publier" aria-labelledby="titre-etape-6">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-etape-6" data-mots>
+            <span class="ligne"><span class="cogne">6&nbsp;:</span> La publication</span>
+            <span class="ligne"><em>programmée</em></span>
+          </h2>
+          <p class="etape__phrase" data-bloc>Branché sur Metricool, Claude programme tes vidéos sur Instagram et TikTok.</p>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="6"></div></div>
+        <div class="plan__pied etape__liens" data-bloc>
+          <a class="etape__lien etape__lien--outils" href="#catalogue" data-outils-etape="6">Les outils de l'étape</a>
+          <a class="etape__lien etape__guide" href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/06-publier.md">Le guide<span class="masque"> de l'étape 6</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan plan--portail" id="outils" data-plan="portail" aria-labelledby="titre-outils">
+      <div class="plan__plateau">
+        <div class="plan__tete">
+          <h2 class="titre titre--plan" id="titre-outils" data-mots>
+            <span class="ligne cogne">Tous</span>
+            <span class="ligne"><em>les outils</em></span>
+          </h2>
+          <p class="portail__phrase" data-bloc>Chaque outil a son rôle, son prix, sa licence et son lien officiel.<span class="avec-scripts"> Touche une tuile pour l'ouvrir.</span></p>
+          <dl class="portail__comptes" data-bloc data-comptes></dl>
+        </div>
+        <div class="plan__scene" aria-hidden="true"><div class="scene" data-scene="portail"></div></div>
+      </div>
+    </section>
+
+    <section class="catalogue" id="catalogue" aria-label="Le catalogue des outils">
+      <div class="catalogue__barre" data-filtres hidden></div>
+      <div class="catalogue__zone" data-catalogue data-etat="attente">
+        <p class="catalogue__sans-script">La liste des outils s'affiche avec JavaScript. Sans lui, elle est sur GitHub&nbsp;: <a href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/outils.md">tous les outils, leurs prix et leurs licences</a>.</p>
+      </div>
+    </section>
+
+    <section class="fin" id="fin" aria-labelledby="titre-prix">
+      <div class="fin__cadre">
+        <div class="fin__prix">
+          <h2 class="titre titre--plan" id="titre-prix" data-mots>
+            <span class="ligne">Ce qui est gratuit,</span>
+            <span class="ligne"><em>ce qui se paie</em></span>
+          </h2>
+          <div class="fin__tarifs" data-tarifs>
+            <p class="fin__repli">Le détail des prix est dans <a href="https://github.com/Kevin-hDev/videos-avec-claude/blob/main/guide/outils.md">le tableau des outils</a>, sur GitHub.</p>
+          </div>
+          <p class="fin__mention">Les prix changent. <span data-verifie></span>La page officielle de chaque outil fait foi.</p>
+        </div>
+
+        <div class="fin__depot" id="depot">
+          <h2 class="titre titre--plan" id="titre-depot" data-mots>
+            <span class="ligne">Le guide complet</span>
+            <span class="ligne"><em>et les skills</em></span>
+          </h2>
+          <p class="fin__phrase">Sur GitHub, chaque étape est détaillée&nbsp;: quoi installer, quoi dire à Claude, comment vérifier que ça a marché.</p>
+          <ul class="fin__liste" data-contenu>
             <li>Le guide pas à pas, écrit pour Windows, avec les différences pour macOS et Linux quand la documentation officielle les donne.</li>
+            <li>Deux chapitres après les six étapes&nbsp;: envoyer le lien en message privé à ceux qui commentent, et les outils essayés qui n'ont pas servi dans la vidéo.</li>
             <li>La skill <code>anti-slop</code>, qui chasse les tics d'écriture d'IA dans tes textes.</li>
-            <li>La skill <code>style-video-courte</code>, une direction visuelle déjà définie, encore en brouillon.</li>
+            <li>La skill <code>style-video-courte</code>, un style visuel tiré d'une vidéo validée, à adapter au tien.</li>
             <li>Les skills <code>outliers</code>, <code>steal</code> et <code>studio-script</code>, recopiées avec leur licence.</li>
             <li>La marche à suivre pour installer les skills Remotion et Lemo-Opuscar depuis leur source.</li>
           </ul>
-          <a class="bouton bouton--clair" href="https://github.com/Kevin-hDev/videos-avec-claude">Ouvrir le dépôt</a>
-        </div>
-        <div class="depot__phrase">
-          <p class="depot__etiquette">Ou donne-le directement à Claude Code :</p>
-          <p class="phrase"><code>Lis le README du dépôt https://github.com/Kevin-hDev/videos-avec-claude et aide-moi à suivre l'étape 1.</code></p>
+
+          <div class="fin__invite" data-invite>
+            <p class="fin__invite-titre">Donne-le directement à Claude Code</p>
+            <p class="fin__phrase-a-copier"><code data-phrase>Lis le README du dépôt https://github.com/Kevin-hDev/videos-avec-claude et aide-moi à suivre l'étape 1.</code></p>
+          </div>
+
+          <div class="fin__scene" data-finale>
+            <div class="fin__pastille" aria-hidden="true"><span class="fin__pastille-corps"><span>GIVE ME MORE</span></span></div>
+            <div class="fin__socle">
+              <div class="fin__outils" aria-hidden="true" data-finale-outils></div>
+              <div class="fin__carte" data-carte>
+                <a class="bouton bouton--accent fin__ouvrir" href="https://github.com/Kevin-hDev/videos-avec-claude">Ouvrir le dépôt</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pied cadre">
-    <p>Page sans publicité ni mesure d'audience. Non affiliée à Anthropic ni aux outils cités ; les noms et marques restent à leurs propriétaires.</p>
-    <p>Police : Instrument Serif, sous <a href="polices/OFL-InstrumentSerif.txt">licence SIL Open Font License</a>.</p>
+  <footer class="pied">
+    <p>Page sans publicité ni mesure d'audience. Non affiliée à Anthropic ni aux outils cités&nbsp;: leurs noms, marques et logos restent à leurs propriétaires et ne servent qu'à désigner chaque outil.</p>
+    <p>Polices sous licence SIL Open Font License&nbsp;: <a href="polices/OFL-InstrumentSerif.txt">Instrument Serif</a>, <a href="polices/OFL-Anton.txt">Anton</a>, <a href="polices/OFL-JetBrainsMono.txt">JetBrains Mono</a>.</p>
   </footer>
+
+  <div class="volets" aria-hidden="true" data-volets></div>
+  <div class="couche" data-couche></div>
 </body>
 </html>

@@ -1,0 +1,105 @@
+/* Ce que contient le dépôt, en lignes cochées (js/fin/contenu.js), puis le seul passage sombre de la fin : le terminal
+   où se tape la phrase à donner à Claude Code (js/fin/invite.js). Jetons --fin-* en tête de fin.css. */
+
+.fin__liste {
+	display: grid;
+	gap: 14px;
+	max-width: 58ch;
+	margin-top: 6px;
+	text-align: left;
+}
+
+/* Sans JavaScript, une puce carrée ; avec, la coche verte de la carte « le lien ». */
+.fin__liste li {
+	position: relative;
+	padding-left: 22px;
+}
+
+.fin__liste li::before {
+	content: '';
+	position: absolute;
+	left: 2px;
+	top: 0.62em;
+	width: 9px;
+	height: 9px;
+	border-radius: 2px;
+	background: var(--accent);
+}
+
+.fin__liste .fin__ligne {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 12px;
+	align-items: start;
+	padding-left: 0;
+}
+
+.fin__liste .fin__ligne::before {
+	content: none;
+}
+
+.fin__ligne .coche {
+	font-size: 1.4em;
+	margin-top: 0.05em;
+}
+
+.fin__ligne-texte {
+	will-change: transform;
+}
+
+.fin__invite {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+	width: 100%;
+	max-width: var(--fin-carte-sombre-max);
+	margin-top: 22px;
+	padding: 16px 20px 20px;
+	border-radius: var(--rayon-carte);
+	border: 1px solid var(--carte-sombre-bord);
+	background: var(--carte-sombre);
+	box-shadow: var(--ombre-carte);
+	color: var(--texte-carte);
+	text-align: left;
+}
+
+.fin__invite-titre,
+.fin__retour {
+	color: var(--discret-carte);
+}
+
+/* Une phrase à lire, pas une étiquette : elle prend le corps du texte courant. */
+.fin__invite-titre,
+.fin__retour {
+	font-family: var(--police-detail);
+	font-size: max(1rem, var(--taille-texte));
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.fin__invite :focus-visible {
+	outline-color: var(--texte-carte);
+}
+
+.fin__phrase-a-copier {
+	overflow-wrap: anywhere;
+	line-height: 1.55;
+}
+
+.fin__phrase-a-copier code {
+	font-size: max(1rem, var(--taille-texte));
+}
+
+/* Le curseur ne prend pas de place : la phrase garde ses retours à la ligne pendant la frappe. */
+.fin__curseur {
+	margin-right: -0.55em;
+	vertical-align: -0.15em;
+}
+
+.fin__reste {
+	visibility: hidden;
+}
+
+.fin__retour {
+	min-height: 1.5em;
+}

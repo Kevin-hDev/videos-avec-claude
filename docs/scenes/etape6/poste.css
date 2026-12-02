@@ -1,0 +1,73 @@
+/* Étape 6 : le poste de Metricool (poste.js). */
+
+.s6-poste__carte {
+	left: 0;
+	bottom: 0;
+	display: grid;
+	width: var(--s6-carte);
+	will-change: transform;
+}
+
+/* Ce qui est debout sur le semainier (la carte, la tuile, le drapeau) porte une ombre courte : une ombre longue
+   tomberait dans leur plan, donc à travers le semainier, et se verrait coupée net sur lui. */
+.s6-poste__carte .carte-outil {
+	font-size: 4.6em;
+	box-shadow: var(--ombre-pastille);
+}
+
+.s6-poste__temoin {
+	position: absolute;
+	right: 2.6em;
+	top: 50%;
+	width: 1.8em;
+	height: 1.8em;
+	margin-top: -0.9em;
+	border-radius: 50%;
+	background: var(--trait);
+	box-shadow: var(--ombre-creux);
+}
+
+.s6-poste__temoin > span {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: var(--vert);
+	opacity: 0;
+}
+
+.s6-poste__tuile {
+	right: 0;
+	bottom: 0.55em;
+	width: var(--s6-tuile);
+	height: var(--s6-tuile);
+	will-change: transform;
+}
+
+.s6-poste__tuile .tuile-outil {
+	--cote: var(--s6-tuile);
+	font-size: 1em;
+	box-shadow: var(--ombre-pastille);
+}
+
+/* Le câble va de la tuile de Claude à la carte de Metricool : leurs largeurs viennent de poste.js. */
+.s6-poste__cable {
+	left: var(--s6-carte);
+	right: var(--s6-tuile);
+	bottom: 5.6em;
+	height: 0.9em;
+	border-radius: 0.45em;
+	background: var(--encre);
+	transform-origin: 100% 50%;
+	will-change: transform;
+}
+
+.s6-poste__fiche {
+	left: calc(var(--s6-carte) - 1.4em);
+	bottom: 4.75em;
+	width: 3.8em;
+	height: 2.6em;
+	border-radius: 0.7em;
+	background: var(--encre);
+	box-shadow: inset -0.6em 0 0 var(--encre-douce);
+	will-change: transform;
+}

@@ -1,0 +1,132 @@
+/* Étape 6 : les deux réseaux (destinations.js). */
+
+/* ——— Les deux réseaux ——— */
+
+.s6-cable {
+	border-radius: 0.45em;
+	background: var(--encre);
+	will-change: transform;
+}
+
+.s6-cable--bas {
+	transform-origin: 50% 0;
+}
+
+.s6-cable--gauche {
+	transform-origin: 100% 50%;
+}
+
+.s6-cable--droite {
+	transform-origin: 0 50%;
+}
+
+.s6-plaque {
+	display: flex;
+	align-items: center;
+	border-radius: 2.2em;
+	border: 0.14em solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-carte);
+	transform-origin: 50% 0;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+/* La fente est du côté du milieu, sous la branche du câble ; sa place, celle de la prise et la réserve --s6-fente
+   que le texte lui laisse viennent de destinations.js. */
+.s6-plaque--gauche {
+	padding: 0 var(--s6-fente) 0 2.6em;
+}
+
+.s6-plaque--droite {
+	padding: 0 2.6em 0 var(--s6-fente);
+}
+
+.s6-plaque__fente,
+.s6-plaque__prise,
+.s6-plaque__coche {
+	position: absolute;
+}
+
+.s6-plaque__fente {
+	border-radius: 1.4em;
+	background: var(--fond);
+	box-shadow: var(--ombre-creux);
+}
+
+.s6-plaque__prise {
+	border-radius: 0.6em 0.6em 0 0;
+	background: var(--encre);
+}
+
+/* La coche se pose à cheval sur le coin extérieur de la plaque. */
+.s6-plaque__coche {
+	top: -2.4em;
+	will-change: transform;
+}
+
+.s6-plaque--gauche .s6-plaque__coche {
+	left: -2.4em;
+}
+
+.s6-plaque--droite .s6-plaque__coche {
+	right: -2.4em;
+}
+
+.s6-plaque__coche .coche {
+	font-size: 6.6em;
+	filter: drop-shadow(0 0.04em 0.06em var(--voile-encre-fort));
+}
+
+.s6-plaque__textes {
+	display: grid;
+	gap: 0.6em;
+	min-width: 0;
+}
+
+/* Le nom écrit, puis le logo qui le remplace, tiennent dans la même boîte de 1,5 em de haut : l'arrivée du logo ne
+   déplace rien. */
+.s6-plaque__nom {
+	display: flex;
+	align-items: center;
+	height: 1.5em;
+	font-family: var(--police-pose);
+	font-size: 6em;
+	color: var(--encre);
+}
+
+.s6-plaque__nom .s6-mot__encre {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
+
+.s6-plaque__nom--logo .logo {
+	font-size: 1.5em;
+	filter: drop-shadow(0 0.04em 0.06em var(--voile-encre-fort));
+}
+
+/* En Instrument Serif : « avec un titre » tient à côté de la fente, à 4,2 em (15 px sur un téléphone). */
+.s6-plaque__detail {
+	font-family: var(--police-pose);
+	font-size: 4.2em;
+	font-style: italic;
+	color: var(--encre-douce);
+}
+
+.s6-copie {
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+/* La copie fait 10,3 em sur 18,2, comme la vidéo posée dans sa case (colis.js), et son milieu est sur son trajet. */
+.s6-copie__face {
+	position: absolute;
+	left: -4.5em;
+	top: -8em;
+	font-size: 1.14em;
+}

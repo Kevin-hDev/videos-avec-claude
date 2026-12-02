@@ -1,0 +1,54 @@
+/* Étape 6 : le point de vue et ce que les objets partagent. Chaque objet a sa feuille voisine (plateau, poste,
+   drapeau, colis, destinations, tampon), reliée juste après celle-ci dans index.html. En em de la scène (carré de
+   100). Les objets posés sur le semainier reçoivent leur place de mesures.js, par leur attribut style ; les feuilles
+   ne disent que leur dessin. Les étagements (translateZ) laissent toujours un écart entre deux plans : deux plans
+   confondus scintilleraient. */
+
+/* Le point de vue, au milieu de la scène. */
+.s6-espace {
+	position: absolute;
+	left: 50em;
+	top: 50em;
+	width: 0;
+	height: 0;
+	perspective: 260em;
+}
+
+.s6-monde,
+.s6-plateau,
+.s6-colis {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	transform-style: preserve-3d;
+	will-change: transform;
+}
+
+.s6-plateau > *,
+.s6-colis > *,
+.s6-poste > * {
+	position: absolute;
+}
+
+.s6-poste,
+.s6-drapeau {
+	transform-origin: 50% 100%;
+	will-change: transform;
+}
+
+/* Un texte derrière son cache (cache.js). La marge du bas laisse passer les jambages sans décaler la ligne. */
+.s6-mot {
+	display: block;
+	overflow: hidden;
+	margin-bottom: -0.14em;
+	padding-bottom: 0.14em;
+	line-height: 1.12;
+	white-space: nowrap;
+}
+
+.s6-mot__encre {
+	display: block;
+	will-change: transform;
+}

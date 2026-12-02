@@ -1,0 +1,107 @@
+/* Étape 6 : le semainier (plateau.js). */
+
+/* ——— Le semainier ——— */
+
+.s6-sol {
+	left: -51em;
+	top: -25em;
+	width: 102em;
+	height: 52em;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--voile-encre-fort), transparent);
+	transform: translateZ(-7em);
+}
+
+.s6-tranche,
+.s6-dessus {
+	border-radius: 2.2em;
+}
+
+.s6-tranche {
+	background: var(--papier-bord);
+	box-shadow: inset 0 0 0 0.14em var(--voile-encre);
+}
+
+.s6-dessus {
+	border: 0.14em solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+}
+
+.s6-case {
+	overflow: hidden;
+	border-radius: 1.4em;
+	background: var(--fond);
+	box-shadow: var(--ombre-creux);
+	transform: translateZ(0.1em);
+}
+
+.s6-case__lueur {
+	position: absolute;
+	inset: 0;
+	background: var(--accent-clair);
+	opacity: 0;
+	will-change: opacity;
+}
+
+.s6-case__validee {
+	position: absolute;
+	inset: 0;
+	background: var(--vert);
+	transform: scaleY(0);
+	transform-origin: 50% 100%;
+	will-change: transform;
+}
+
+/* La lettre du jour se tient debout sur le bord haut de sa case, face à nous (plateau.js) ; calée en bas de sa boîte,
+   elle reste sous le poste de Metricool quand le semainier est vu de biais. */
+.s6-jour {
+	display: grid;
+	place-items: end center;
+	padding-bottom: 0.6em;
+	font-family: var(--police-detail);
+	font-weight: 700;
+	color: var(--encre-douce);
+	transform-origin: 50% 100%;
+	will-change: transform, opacity;
+}
+
+.s6-jour > span {
+	font-size: 4.2em;
+	line-height: 1;
+}
+
+/* Une vidéo déjà programmée, couchée dans sa case : 10,3 em sur 18,2, comme la nouvelle une fois posée (colis.js). */
+.s6-deja {
+	position: absolute;
+	left: 0.35em;
+	top: 2.9em;
+}
+
+.s6-deja .video {
+	font-size: 1.14em;
+	box-shadow: var(--ombre-pastille);
+}
+
+.s6-deja__coche {
+	position: absolute;
+	right: 0.5em;
+	bottom: 0.5em;
+}
+
+.s6-deja__coche .coche {
+	font-size: 3.4em;
+}
+
+.s6-anneau {
+	border: 0.6em solid var(--accent);
+	border-radius: 2.2em;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s6-ombre-video {
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--voile-encre-fort), transparent);
+	opacity: 0;
+	will-change: transform, opacity;
+}

@@ -1,0 +1,58 @@
+/* Étape 6 : « programmée » (tampon.js). */
+
+/* ——— « programmée » ——— */
+
+/* Le point de frappe, sur les cases de gauche ; le tampon et ses éclats sont centrés sur lui. */
+.s6-frappe {
+	left: -25em;
+	top: 2.4em;
+	width: 0;
+	height: 0;
+	transform-style: preserve-3d;
+}
+
+.s6-tampon {
+	position: absolute;
+	left: 0;
+	top: 0;
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.s6-tampon .badge {
+	position: absolute;
+	font-size: 4.6em;
+	box-shadow: var(--ombre-carte);
+	transform: translate(-50%, -50%);
+}
+
+.s6-tampon .badge .coche {
+	font-size: 1.25em;
+	margin-left: -0.45em;
+}
+
+.s6-eclat {
+	position: absolute;
+	left: -0.9em;
+	top: -0.9em;
+	width: 1.8em;
+	height: 1.8em;
+	border-radius: 0.4em;
+	transform: scale(0);
+	will-change: transform;
+}
+
+.s6-eclat--accent {
+	background: var(--accent);
+}
+
+.s6-eclat--vert {
+	background: var(--vert);
+	border-radius: 50%;
+}
+
+.s6-eclat--encre {
+	width: 1.2em;
+	height: 2.6em;
+	background: var(--encre);
+}

@@ -1,0 +1,67 @@
+/* Étape 6 : le drapeau de demain et la roue des heures (drapeau.js, heure.js). */
+
+/* ——— Le drapeau de demain ——— */
+
+.s6-drapeau {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	justify-items: center;
+	opacity: 0;
+}
+
+.s6-drapeau__carte {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 0.2em;
+	width: 100%;
+	border-radius: 2em;
+	border: 0.14em solid var(--papier-bord);
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: var(--ombre-pastille);
+}
+
+.s6-drapeau__pied {
+	width: 0.9em;
+	height: 1.6em;
+	border-radius: 0 0 0.45em 0.45em;
+	background: var(--encre);
+}
+
+.s6-drapeau__jour {
+	font-family: var(--police-pose);
+	font-size: 5.8em;
+	font-style: italic;
+	color: var(--accent);
+}
+
+/* La roue des heures : une fenêtre d'une ligne, large de deux chiffres, les heures calées à droite contre le « h ». */
+.s6-heure {
+	display: flex;
+	align-items: center;
+	gap: 0.16em;
+	font-family: var(--police-cogne);
+	font-size: 9.6em;
+	line-height: 1;
+	color: var(--encre);
+}
+
+.s6-heure__fenetre {
+	display: block;
+	width: 1.04em;
+	height: 1em;
+	overflow: hidden;
+}
+
+.s6-heure__roue {
+	display: flex;
+	flex-direction: column;
+	will-change: transform;
+}
+
+.s6-heure__roue > span {
+	display: block;
+	height: 1em;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}

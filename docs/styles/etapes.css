@@ -1,0 +1,158 @@
+/* Le texte d'une étape, la ligne de ses liens, et la scène par défaut (js/etapes/sceneDefaut.js). */
+
+/* La phrase d'une étape, dans la voix posée de la vidéo (Instrument Serif). */
+.etape__phrase {
+	max-width: 30ch;
+	font-family: var(--police-pose);
+	font-size: var(--taille-phrase);
+	line-height: 1.16;
+	color: var(--encre-douce);
+}
+
+/* Sous la scène, une seule ligne en JetBrains Mono : les outils de l'étape (le catalogue réduit à elle, où chaque
+   outil a sa carte et son lien) et le guide de l'étape sur GitHub. Chaque lien garde une cible de 44 px de haut au
+   doigt. Le second lien ne montre que « Le guide » (le numéro de l'étape reste pour les lecteurs d'écran) : avec
+   « … de l'étape 5 », la ligne passait à deux rangées sous 390 px de large (essai à 375 px du 02/12). Plus étroite
+   encore, elle passe à deux rangées, sans rien couper.
+   Posée au-dessus de la scène : une scène peut déborder de son carré (le plateau de la scène 3, à plat, recouvrait
+   le haut des deux liens et prenait le doigt, essai du 02/12). Les volets restent au-dessus, dans leur couche fixe. */
+.etape__liens {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 1em;
+	min-width: 0;
+	font-size: var(--taille-lien-etape);
+}
+
+.etape__lien {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--cible-tactile);
+	font-family: var(--police-detail);
+	font-size: 1em;
+	font-weight: 400;
+	white-space: nowrap;
+	color: var(--encre-douce);
+	text-decoration: underline dotted;
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.32em;
+}
+
+.etape__lien:hover {
+	color: var(--accent-sombre);
+	text-decoration-style: solid;
+}
+
+/* Le lien vers les outils mène plus loin dans la page : en orange sombre, il se distingue du lien qui en sort. */
+.etape__lien--outils {
+	color: var(--accent-sombre);
+}
+
+.etape__guide::after {
+	content: '↗' / '';
+	margin-left: 0.45em;
+	text-decoration: none;
+}
+
+@media (min-width: 960px) {
+	.etape__liens {
+		justify-content: center;
+		column-gap: 2.4em;
+		font-size: var(--taille-lien-etape-large);
+	}
+}
+
+/* À la souris, la ligne se resserre : 44 px de haut ne servent qu'au doigt. */
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+	.etape__lien {
+		min-height: var(--cible-souris);
+	}
+}
+
+/* ——— La scène par défaut, en em de la scène (carré de 100) ——— */
+
+.sd-page,
+.sd-tuile,
+.sd-bilan {
+	position: absolute;
+	will-change: transform, opacity;
+}
+
+.sd-page {
+	left: 29em;
+	top: 24em;
+	width: 42em;
+	height: 52em;
+	display: grid;
+	align-content: space-between;
+	padding: 5em;
+	border-radius: 3.6em;
+	border: 1px solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+}
+
+.sd-page__chiffre {
+	font-family: var(--police-cogne);
+	font-size: 22em;
+	line-height: 0.9;
+	color: var(--accent);
+}
+
+.sd-page__lignes {
+	display: grid;
+	gap: 1.6em;
+}
+
+.sd-page__lignes > span {
+	height: 2.4em;
+	border-radius: 1.2em;
+	background: var(--trait);
+}
+
+.sd-tuile {
+	left: 50em;
+	top: 50em;
+	width: 0;
+	height: 0;
+	opacity: 0;
+}
+
+.sd-tuile .tuile-outil {
+	--cote: 15em;
+	position: absolute;
+	left: -7.5em;
+	top: -7.5em;
+	font-size: 1em;
+}
+
+/* Posé sur le bas de la page du guide, au-dessus de l'orbite des tuiles : aucune ne passe dessous. */
+.sd-bilan {
+	left: 50%;
+	bottom: 5.2em;
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	margin-left: -4.2em;
+	padding: 0.34em 0.62em 0.34em 0.4em;
+	border-radius: var(--rayon-pastille);
+	border: 1px solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-pastille);
+	color: var(--encre);
+	font-family: var(--police-detail);
+	font-size: 4.2em;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	opacity: 0;
+}
+
+.sd-bilan .coche {
+	font-size: 1.2em;
+}

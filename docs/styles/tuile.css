@@ -1,0 +1,228 @@
+/* La carte d'un outil dans le catalogue, et la fiche qu'elle devient retournée (js/catalogue/tuile.js, carte.js). Son
+   papier est une couche à part (tuile__fond), qui s'allonge depuis la tuile d'application à l'arrivée
+   (js/catalogue/deroule.js) ; la tête et la fiche sont posées dessus. Tailles de texte : catalogue.css. */
+
+:root {
+	--tuile-logo: 56px; /* côté de la tuile d'application posée sur la carte */
+	--tuile-tranche: 0 4px 0 var(--trait); /* l'épaisseur de la carte, vue par son bord bas */
+	--tuile-retrait-fiche: 86px; /* la fiche s'aligne sur le nom : marge + tuile d'application + écart */
+}
+
+/* transform-origin : le retournement (retournement.js) compose lui-même son pivot. */
+.tuile {
+	position: relative;
+	height: 100%;
+	transform-origin: 0 0;
+	/* Une ancre « #outil-… » arrive sous le rail et la barre de filtres. */
+	scroll-margin-top: calc(var(--rail-hauteur) + 84px);
+}
+
+.tuile__fond {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--rayon-carte);
+	border: 1px solid var(--papier-bord);
+	background: linear-gradient(170deg, var(--blanc), var(--papier) 60%);
+	box-shadow: var(--tuile-tranche), var(--ombre-panneau);
+}
+
+.tuile__tete {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 14px;
+	width: 100%;
+	height: 100%;
+	padding: 16px 14px 18px 16px;
+	border-radius: var(--rayon-carte);
+	text-align: left;
+}
+
+/* L'origine en haut à gauche : la tuile qui descend du mur se règle sur ce coin (passage.js). */
+.tuile__tete > .tuile-outil {
+	--cote: var(--tuile-logo);
+	transform-origin: 0 0;
+}
+
+.tuile__textes {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+.tuile__nom {
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-nom);
+	line-height: 1.02;
+	overflow-wrap: anywhere;
+}
+
+.tuile__role {
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-texte);
+	line-height: 1.22;
+	color: var(--encre-douce);
+}
+
+/* Un passage de code dans un texte des données (js/donnees/texte.js) : une commande, un nom de fichier. Il se
+   distingue par sa police et par son fond, et se coupe où il faut plutôt que d'élargir la carte. */
+.tuile code {
+	padding: 0.1em 0.34em;
+	border-radius: var(--rayon-segment);
+	background: var(--voile-encre);
+	font-family: var(--police-detail);
+	/* Plus petit que le texte qui l'entoure, jamais sous la taille des détails : dans une ligne déjà en lettres de
+	   code, 0,78 em tomberait à 10 px. */
+	font-size: max(0.78em, var(--catalogue-detail));
+	overflow-wrap: anywhere;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+.tuile__marques {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin-top: 4px;
+}
+
+.tuile__statut {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-etiquette);
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--encre-douce);
+}
+
+/* Le signe qui dit qu'une carte se retourne : un plus dans un disque, qui devient une croix sur la fiche. */
+.tuile__signe {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 1px solid var(--papier-bord);
+	background: var(--fond);
+	box-shadow: var(--ombre-creux);
+	color: var(--encre-douce);
+}
+
+.tuile__tete[aria-expanded='true'] .tuile__plus {
+	transform: rotate(45deg);
+}
+
+/* Une carte qui attend sa tuile (js/catalogue/passage.js) : seule la tuile d'application se voit, son papier et ses
+   textes sont repliés. Le bouton reste atteignable au clavier : le focus la pose aussitôt. */
+.passage-attend .tuile__fond {
+	clip-path: inset(50%);
+}
+
+.passage-attend :is(.tuile__nom, .tuile__role, .tuile__marques, .tuile__signe) {
+	visibility: hidden;
+}
+
+/* ——— La fiche : la carte retournée, sur toute la largeur de la liste ——— */
+
+.tuile--carte {
+	height: auto;
+}
+
+.tuile--carte .tuile__fond {
+	box-shadow: var(--tuile-tranche), var(--ombre-carte);
+}
+
+.tuile--carte .tuile__tete {
+	height: auto;
+}
+
+.fiche {
+	position: relative;
+	display: grid;
+	gap: 16px;
+	justify-items: start;
+	padding: 4px 16px 20px;
+}
+
+.fiche__detail {
+	max-width: 40ch;
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-texte);
+	line-height: 1.3;
+}
+
+.fiche__lignes {
+	display: grid;
+	gap: 12px;
+	justify-self: stretch;
+	margin: 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--trait);
+}
+
+.fiche__ligne {
+	display: grid;
+	gap: 2px;
+}
+
+.fiche__ligne dt {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-etiquette);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--encre-douce);
+}
+
+.fiche__ligne dd {
+	margin: 0;
+	max-width: 52ch;
+	overflow-wrap: anywhere;
+}
+
+.fiche__ligne--phrase dd {
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-texte);
+	line-height: 1.25;
+}
+
+.fiche__ligne--detail dd {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-detail);
+	line-height: 1.45;
+}
+
+.fiche__liens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Le nom d'un lien vient des données et peut faire une phrase : il se lit au corps du texte, sur plusieurs lignes. */
+.fiche__lien {
+	max-width: 100%;
+	font-size: var(--taille-texte);
+	line-height: 1.3;
+	white-space: normal;
+	text-align: left;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	overflow-wrap: anywhere;
+}
+
+.fiche__refermer {
+	font-size: var(--catalogue-detail);
+}
+
+@media (min-width: 640px) {
+	.fiche__ligne {
+		grid-template-columns: 9.5rem minmax(0, 1fr);
+		gap: 14px;
+		align-items: baseline;
+	}
+
+	.fiche {
+		padding: 4px 22px 24px var(--tuile-retrait-fiche);
+	}
+}

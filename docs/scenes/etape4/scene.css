@@ -1,0 +1,60 @@
+/* Étape 4 : ce que les objets partagent. Chaque objet a sa feuille voisine (feuille, flux, sources, piste), reliée
+   juste après celle-ci dans index.html. Tout est en em de la scène (carré de 100). Les tailles que le JavaScript doit
+   connaître (feuille, piste, barres, taille du texte) sont posées par lui en propriétés (--l, --h…) : elles ne sont
+   écrites qu'une fois. */
+
+.s4-monde {
+	position: absolute;
+	inset: 0;
+	will-change: transform;
+}
+
+.s4-feuille,
+.s4-feuille__plan,
+.s4-piste,
+.s4-source,
+.s4-pastille,
+.s4-ou,
+.s4-plume,
+.s4-brin,
+.s4-saisie {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.s4-feuille,
+.s4-feuille__plan,
+.s4-piste,
+.s4-source,
+.s4-pastille,
+.s4-ou,
+.s4-plume {
+	width: 0;
+	height: 0;
+}
+
+/* Une carte de papier, centrée sur son point : les pages de la feuille, puis la carte de la piste. */
+.s4-page,
+.s4-piste__carte {
+	position: absolute;
+	left: calc(var(--l) / -2);
+	top: calc(var(--h) / -2);
+	width: var(--l);
+	height: var(--h);
+	border-radius: 3.5em;
+	background: linear-gradient(165deg, var(--blanc), var(--papier));
+	box-shadow: inset 0 0 0 0.2em var(--papier-bord), var(--ombre-carte);
+}
+
+/* Les deux noms de fichier, celui du script et celui de la voix, sont écrits de la même main. */
+.s4-onglet > span,
+.s4-nom__encre {
+	display: block;
+	font-family: var(--police-detail);
+	font-size: 4.7em;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+	color: var(--encre);
+}

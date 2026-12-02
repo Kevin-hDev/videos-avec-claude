@@ -1,0 +1,121 @@
+/* La carte « le lien » (js/pieces/carteLien.js), la même à l'ouverture et en fin de page. Tout est en em de sa propre
+   taille de police : qui s'en sert lui donne sa taille par font-size, la carte garde ses proportions. Repliée, elle
+   n'est plus que son en-tête, avec ses quatre coins et son ombre ; le corps se déplie dessous par sa hauteur, posée
+   par le module. */
+
+/* Sa largeur, en em de sa police : la seule valeur que lisent aussi js/entete/composition.js (par entete.js) et la fin
+   de page (styles/fin-finale.css) pour lui faire sa place. */
+:root {
+	--carte-lien-largeur: 56;
+}
+
+.carte-lien {
+	--cl-largeur: calc(var(--carte-lien-largeur) * 1em);
+	--cl-rayon: 4.2em;
+	--cl-marge: 4.6em 5em;
+	--cl-disque: 12.4em;
+	--cl-nom: 10.6em;
+	--cl-cadenas: 9em;
+	--cl-ecart-corps: 3.6em;
+	--cl-ecart-lignes: 1.6em;
+	--cl-coche: 3.8em;
+	--cl-barre: 2.6em;
+	position: relative;
+	display: grid;
+	width: var(--cl-largeur);
+	padding: var(--cl-marge);
+	border-radius: var(--cl-rayon);
+	border: 1px solid var(--papier-bord);
+	background: var(--papier);
+	box-shadow: var(--ombre-carte);
+	color: var(--encre);
+	text-align: left;
+}
+
+.carte-lien__tete {
+	display: flex;
+	align-items: center;
+	gap: 2.6em;
+}
+
+.carte-lien__disque {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--cl-disque);
+	height: var(--cl-disque);
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0.4em 0 var(--accent-sombre);
+}
+
+.carte-lien__disque svg {
+	width: 52%;
+	height: 52%;
+	fill: none;
+	stroke: var(--blanc);
+	stroke-width: 2.3;
+	stroke-linecap: round;
+}
+
+.carte-lien__nom {
+	font-family: var(--police-pose);
+	font-style: italic;
+	font-size: var(--cl-nom);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.carte-lien__cadenas {
+	flex: none;
+	width: var(--cl-cadenas);
+	margin-left: auto;
+	padding-top: 2.4em;
+}
+
+.carte-lien__cadenas .cadenas {
+	margin: 0;
+}
+
+.carte-lien__cadenas .cadenas__serrure {
+	fill: var(--papier);
+}
+
+/* « position: relative » : les lignes mesurent leur place depuis le haut du corps (offsetTop). */
+.carte-lien__corps {
+	position: relative;
+	overflow: hidden;
+}
+
+.carte-lien__corps--ouvert {
+	overflow: visible;
+}
+
+.carte-lien__contenu {
+	display: grid;
+	gap: var(--cl-ecart-corps);
+	padding-top: var(--cl-ecart-corps);
+}
+
+.carte-lien__lignes {
+	display: grid;
+	gap: var(--cl-ecart-lignes);
+}
+
+.carte-lien__ligne {
+	display: flex;
+	align-items: center;
+	gap: 2.2em;
+}
+
+.carte-lien__ligne .coche {
+	font-size: var(--cl-coche);
+}
+
+.carte-lien__barre {
+	max-width: 100%;
+	height: var(--cl-barre);
+	border-radius: calc(var(--cl-barre) / 2);
+	background: var(--trait);
+	transform-origin: left center;
+}

@@ -1,0 +1,12 @@
+/* Étape 4 : les brins de la voix (flux.js). */
+
+/* ——— Les brins ——— */
+
+.s4-brin {
+	width: 1em;
+	height: 1em;
+	margin: -0.5em 0 0 -0.5em;
+	border-radius: 0.36em;
+	background: var(--accent);
+	opacity: 0;
+}

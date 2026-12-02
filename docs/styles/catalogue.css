@@ -1,0 +1,182 @@
+/* Le catalogue : sa section, les groupes par catégorie, leur grille et les copies qui jouent les sorties. La barre de
+   filtres est dans filtres.css et feuille-filtres.css, la carte dans tuile.css, les quatre états de la zone (attente,
+   vide, erreur, fichier abîmé) dans etats-catalogue.css. Toutes les tailles de texte du catalogue et du portail sont
+   ici : aucun texte sous 12 px sur un téléphone, ni sous 14 px sur grand écran. */
+
+:root {
+	--catalogue-nom: 1.75rem; /* le nom d'une carte, en Instrument Serif */
+	--catalogue-texte: 1.25rem; /* les descriptions et les phrases, en Instrument Serif : sous 17 px elles se lisent mal */
+	--catalogue-detail: 0.8125rem; /* les détails en lettres de code : prix, licence, statut, compte */
+	--catalogue-etiquette: 0.75rem; /* les étiquettes en capitales de code (PRIX, LICENCE) */
+	--catalogue-ecart: 14px; /* entre deux cartes */
+	--catalogue-colonnes: 1;
+	--catalogue-largeur: var(--largeur-max);
+	--catalogue-ombre: 48px; /* place laissée aux ombres par les caches ; même valeur que OMBRE de glissement.js */
+}
+
+@media (min-width: 640px) {
+	:root {
+		--catalogue-colonnes: 2;
+	}
+}
+
+@media (min-width: 960px) {
+	:root {
+		--catalogue-detail: 0.9375rem;
+		/* 15 px et non 14 : à 14 px tout juste, une étiquette aux bords fractionnaires se lit sous le seuil. */
+		--catalogue-etiquette: 0.9375rem;
+	}
+}
+
+@media (min-width: 1020px) {
+	:root {
+		--catalogue-colonnes: 3;
+	}
+}
+
+/* Sur un très grand écran, la liste s'élargit au-delà du rail pour poser quatre cartes par rangée. */
+@media (min-width: 1600px) {
+	:root {
+		--catalogue-colonnes: 4;
+		--catalogue-largeur: 1640px;
+	}
+}
+
+.catalogue {
+	position: relative;
+	max-width: calc(var(--catalogue-largeur) + 2 * var(--marge));
+	margin: 0 auto;
+	padding: 0 var(--marge) 56px;
+	font-family: var(--police-pose);
+	scroll-margin-top: var(--rail-hauteur);
+}
+
+/* À plat, le catalogue suit le portail sans plan épinglé : il lui faut son air. */
+html:not(.vivant) .catalogue {
+	padding-top: 8px;
+}
+
+/* isolate : les copies qui tombent (.sortant) passent sous les cartes qui restent, sans passer sous le fond. Pendant
+   que les tuiles du mur descendent vers leurs cartes (js/catalogue/passage.js), la zone passe au-dessus de la barre de
+   filtres, qu'elles traversent ; la barre n'est pas encore collée sous le rail à ce moment-là. */
+.catalogue__zone {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-content: start;
+	gap: 14px;
+	/* Jamais plus courte qu'un écran : un filtre qui ne garde que deux outils ne fait pas sauter la page. */
+	min-height: calc(100 * var(--hv) - var(--rail-hauteur) - 70px);
+}
+
+.catalogue__zone--vol {
+	z-index: 31;
+}
+
+/* ——— Les copies (js/catalogue/copie.js) ——— */
+
+.copie {
+	position: absolute;
+	margin: 0;
+	pointer-events: none;
+}
+
+.copie__encre {
+	width: 100%;
+	height: 100%;
+}
+
+/* Une carte ou un titre qu'un filtre retire : la copie, sous ce qui reste, bascule et tombe par une trappe ouverte à
+   son bord bas ; le haut et les côtés laissent passer l'ombre. */
+.sortant {
+	z-index: -1;
+	clip-path: inset(calc(-1 * var(--catalogue-ombre)) calc(-1 * var(--catalogue-ombre)) 0 calc(-1 * var(--catalogue-ombre)));
+}
+
+.sortant > .copie__encre {
+	transform-origin: 50% 100%;
+	will-change: transform;
+}
+
+/* La face qui se retourne quand une fiche s'ouvre ou se ferme : au-dessus de la carte. */
+.retourne {
+	z-index: 6;
+	transform-origin: 0 0;
+	will-change: transform, clip-path;
+}
+
+/* ——— Le compte des outils montrés ——— */
+
+.catalogue__bilan {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-detail);
+	font-weight: 700;
+}
+
+.catalogue__ecartes {
+	font-family: var(--police-detail);
+	font-size: var(--catalogue-detail);
+	color: var(--encre-douce);
+}
+
+/* ——— Les groupes ——— */
+
+.groupe {
+	display: grid;
+	gap: 12px;
+	padding-top: 14px;
+}
+
+.groupe__tete {
+	display: grid;
+	grid-template-columns: minmax(0, auto) 1fr;
+	align-items: baseline;
+	column-gap: 12px;
+	row-gap: 2px;
+}
+
+.groupe__nom {
+	font-family: var(--police-pose);
+	font-size: clamp(1.9rem, 7.6vw, 2.6rem);
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+/* inline-block : le compte se découvre derrière son cache comme un bloc (js/catalogue/tetes.js). */
+.groupe__compte {
+	display: inline-block;
+	justify-self: start;
+	font-family: var(--police-cogne);
+	font-size: 1.5rem;
+	line-height: 1;
+	color: var(--accent);
+}
+
+.groupe__resume {
+	grid-column: 1 / -1;
+	max-width: 46ch;
+	font-family: var(--police-pose);
+	font-size: var(--catalogue-texte);
+	line-height: 1.25;
+	color: var(--encre-douce);
+}
+
+/* La grille : des rangées de --catalogue-colonnes cartes. Les cartes d'une rangée incomplète s'élargissent pour la
+   remplir ; une fiche ouverte prend toute une rangée (tuile.css) et pousse les cartes qui la suivent. Le demi-pixel
+   retiré à chaque carte garde la rangée pleine malgré les arrondis. relative : les mesures des cartes s'y font. */
+.grille {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--catalogue-ecart);
+}
+
+.grille__case {
+	flex: 1 1 calc((100% - (var(--catalogue-colonnes) - 1) * var(--catalogue-ecart)) / var(--catalogue-colonnes) - 0.5px);
+	min-width: 0;
+}
+
+.grille__case--ouverte {
+	flex-basis: 100%;
+}
