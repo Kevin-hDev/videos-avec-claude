@@ -56,7 +56,7 @@
 	padding-bottom: 0.12em;
 }
 
-/* La seule phrase de l'accueil, qui reprend la fin de la vidéo où l'on invite à commenter « GIVE ME MORE » : six mots
+/* La seule phrase de l'accueil, qui reprend la fin des vidéos où l'on invite à commenter un mot (il change à chaque vidéo, la phrase n'en nomme aucun) : six mots
    ou plus, donc 16 px au moins ; deux lignes équilibrées sur un téléphone. Son bloc est le cache d'où elle monte. */
 .entete__accroche {
 	overflow: hidden;

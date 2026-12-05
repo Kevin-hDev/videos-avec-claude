@@ -1,4 +1,4 @@
-// La dernière image de la page reprend la dernière image de la vidéo. La pastille « GIVE ME MORE » bascule par la
+// La dernière image de la page reprend la dernière image de la vidéo. La pastille « MERCI » bascule par la
 // tranche puis s'enfonce comme un bouton qu'on presse ; la carte « le lien » (js/pieces/carteLien.js) arrive par son
 // en-tête seul, son cadenas s'ouvre en vert, son corps se déplie avec ses lignes cochées et le bouton du dépôt ; les
 // tuiles d'outils se déploient de derrière elle. Le même rythme qu'à l'ouverture (js/entete/ouverture.js).

@@ -1,4 +1,4 @@
-// Les objets de la scène d'ouverture : le champ où s'écrit le commentaire et la pastille « GIVE ME MORE » (déjà dans
+// Les objets de la scène d'ouverture : le champ où s'écrit le commentaire et la pastille « MERCI » (déjà dans
 // index.html, où ils jouent en CSS dès la première image), la carte « le lien » (js/pieces/carteLien.js), les tuiles
 // d'outils autour d'elle, puis les six tuiles d'étape. Une tuile d'étape a deux faces : son dos est la tuile d'outil
 // qu'elle remplace, sa face porte son chiffre et son nom. Ce module fabrique et pose les places ;
